@@ -1,101 +1,66 @@
-/* ── Sketch rebuild (2026) ─────────────────────────────────────────────────────
-   The visual source of truth is the "Sketch rebuild" page of the Claude Design
-   canvas (boards Sk*; SkSystem sets out the system). Butter paper, white panels,
-   black ink and one grey. A hairline and a heavy rule. Twenty columns and nine
-   sizes, in Writer and Neue York (Pangram Pangram). Cyan and magenta mark the two
-   halves of the work: editorial and brand.
+/* ── Portfolio redesign (2027) ────────────────────────────────────────────────
+   Source of truth: the Figma file "Portfolio-Redesign-2027" (frames "Portfolio
+   Home · Desktop" and "Project Article · Desktop", drawn at 1920px).
 
-   Layout: the phone's values apply below 900px, the desktop's from 900px up. The
-   desktop margin is 8.33% of the window and the content stops at 1440px; the
-   title and statement sizes scale with the window down to 900px. Text sits on
-   its measure optically: a role's --trim is the space between its line box and
-   its cap top (or baseline), and spacing subtracts it. */
+   A pink sidebar holds still on the left: the bio, the ways to reach Mig, and
+   the name across its foot. The page scrolls beside it on white: the projects
+   on Home, one project per article page. FreeSerif for reading, JetBrains Mono
+   for the small uppercase labels.
+
+   The sidebar is 600px of the 1920px design (31.25%). From 900px up it keeps
+   that share of the window (never under 360px, never over 600px), and its
+   insides scale with it. Below 900px it stacks above the page. */
 @font-face {
-  font-family: 'Writer';
-  src: url('../assets/fonts/writer-text-400.woff2') format('woff2');
+  font-family: 'FreeSerif';
+  src: url('../assets/fonts/free-serif-400.woff2') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Writer';
-  src: url('../assets/fonts/writer-400-italic.woff2') format('woff2');
+  font-family: 'FreeSerif';
+  src: url('../assets/fonts/free-serif-400-italic.woff2') format('woff2');
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Neue York';
-  src: url('../assets/fonts/neue-york-500.woff2') format('woff2');
-  font-weight: 500;
+  font-family: 'FreeSerif';
+  src: url('../assets/fonts/free-serif-700.woff2') format('woff2');
+  font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Neue York Narrow';
-  src: url('../assets/fonts/neue-york-narrow-800.woff2') format('woff2');
-  font-weight: 800;
+  font-family: 'JetBrains Mono';
+  src: url('../assets/fonts/jetbrains-mono-400.woff2') format('woff2');
+  font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 
 /* ── Tokens ──────────────────────────────────────────────────────────────── */
 :root {
-  --paper: #f8f5d7;
-  --white: #fff;
+  --pink: #fae1fa;
+  --paper: #fff;
   --ink: #000;
-  /* The paper's own hue at 9% saturation, darkened: 4.0:1 on paper. */
-  --grey: #79786e;
-  --cyan: #00aeef;
-  --magenta: #ec008c;
+  /* The design's #808080, a shade darker so the small mono text passes WCAG AA
+     on white (4.5:1). */
+  --grey: #767676;
+  /* Where a picture hasn't loaded yet. */
+  --placeholder: #d9d9d9;
 
-  --serif: 'Writer', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --sans: 'Neue York', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --narrow: 'Neue York Narrow', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+  --serif: 'FreeSerif', 'Times New Roman', Times, serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
-  --hair: 1px;
-  --heavy: 6px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
 
-  /* Phone: six columns, 20px margins, 12px gutters; Home's hero, panels and the
-     footer stand at an inner margin twice as far in. */
-  --cols: 6;
-  --m: 20px;
-  --mi: calc(2 * var(--m));
-  --g: 12px;
-  /* One column and its gutter. */
-  --pitch: calc((100vw - 2 * var(--m) + var(--g)) / 6);
-  --navh: 40px;
-  /* Where Home's nav lands on arrival, as the masthead's rule. */
-  --navl: 30svh;
-  --inset: 22px;
-  --sec: 72px;
-  /* 1% of the window, up to 1728px wide (where the 1440px measure stops). */
-  --u: min(1vw, 17.28px);
-
-  --s-title: 56px;
-  --s-head: 32px;
-  --s-state: 24px;
-  --s-card: 24px;
-  --s-lead: 20px;
-  --trim-s: calc(var(--s-state) * 0.23);
+  /* The sidebar's width; on phones it spans the screen. */
+  --sb: 100vw;
 }
 @media (min-width: 900px) {
   :root {
-    --cols: 20;
-    --m: max(8.333vw, calc((100vw - 1440px) / 2));
-    --g: 20px;
-    --pitch: calc((100vw - 2 * var(--m) + var(--g)) / 20);
-    --navh: var(--pitch);
-    --inset: var(--pitch);
-    --sec: calc(2 * var(--pitch));
-    /* 98px and 35.5px at 1366. */
-    --s-title: calc(7.17 * var(--u));
-    --s-state: calc(2.6 * var(--u));
-    --s-head: var(--s-state);
-    --s-card: 20px;
-    --s-lead: 24px;
+    --sb: clamp(360px, 31.25vw, 600px);
   }
 }
 
@@ -107,408 +72,206 @@
 
 html {
   background: var(--paper);
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--navh) + 24px);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-}
-/* The site script eases the wheel itself (site.ts). */
-html.has-smooth {
-  scroll-behavior: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {
   margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
   font-size: 16px;
   font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
+  line-height: 1.33;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
 h3,
-p {
+p,
+ul,
+ol,
+figure {
   margin: 0;
+}
+h1,
+h2,
+h3 {
   font-weight: 400;
 }
 
 a {
   color: inherit;
+  text-decoration: none;
 }
-
-::selection {
-  background: var(--ink);
-  color: var(--paper);
+:focus-visible {
+  outline: 1px solid var(--ink);
+  outline-offset: 3px;
 }
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-img,
-video,
-picture,
-svg,
-canvas {
+img {
   display: block;
   max-width: 100%;
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  border-radius: 0;
-}
-
-main {
-  display: block;
-  flex: 1 0 auto;
-}
-
-/* The two halves of the work. */
-.is-editorial {
-  --accent: var(--cyan);
-}
-.is-brand {
-  --accent: var(--magenta);
-}
-
-/* ── Text roles ──────────────────────────────────────────────────────────── */
-/* Page titles: Neue York Normal Medium, 98px at 1366, 56px on the phone. */
-.t-title {
-  --lh: 0.94;
-  --trim: calc(var(--s-title) * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: var(--s-title);
-  line-height: var(--lh);
-  letter-spacing: -0.012em;
-}
-/* Statements: Writer, set tight; emphasis in Neue York Narrow Extrabold. */
-.t-state {
-  --lh: 1.167;
-  --trim: calc(var(--s-state) * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: var(--s-state);
-  line-height: var(--lh);
-  letter-spacing: -0.05em;
-}
-.t-state strong,
-.x,
-.words .hl {
-  font-family: var(--narrow);
-  font-weight: 800;
-  letter-spacing: -0.008em;
-}
-/* A post's deck; Work's card titles. */
-.t-lead {
-  --lh: 1.25;
-  --trim: calc(var(--s-lead) * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: var(--s-lead);
-  line-height: var(--lh);
-  letter-spacing: -0.02em;
-}
-.t-body {
-  --lh: 1.5;
-  --trim: calc(16px * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: 16px;
-  line-height: var(--lh);
-  letter-spacing: -0.03em;
-}
-/* Home's body copy and card titles, the footer's ways to reach Mig. */
-.t-copy {
-  --lh: 1.375;
-  --trim: calc(16px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: var(--lh);
-  letter-spacing: -0.02em;
-}
-.t-nav {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-.t-label {
-  --lh: 1.2;
-  --trim: calc(10px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
+/* The small uppercase mono line: labels, links, tags. */
+.mono {
+  font-family: var(--mono);
   font-size: 10px;
-  line-height: var(--lh);
+  line-height: 1.2;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-/* The cards' kickers; the footer's last line. */
-.t-small {
-  --lh: 1.2;
-  --trim: calc(8px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 8px;
-  line-height: var(--lh);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-/* Statements break where the sketches break them, from 900px; on the phone the
-   lines wrap freely. */
-@media (max-width: 899px) {
-  .lb {
-    display: none;
-  }
 }
 
-/* ── Layout ──────────────────────────────────────────────────────────────── */
-.wrap {
-  padding-inline: var(--m);
-}
-/* Work, Thoughts, a post and the 404: columns 2–19 from 900px. */
-.pg {
-  padding-top: 40px;
-  padding-bottom: 96px;
-}
-@media (min-width: 900px) {
-  .pg {
-    padding-top: calc(99px - var(--s-title) * (0.94 - 0.714) / 2);
-    padding-bottom: calc(3 * var(--pitch));
-  }
-  .pg-col {
-    margin-inline: calc((100% + var(--g)) / 20);
-  }
-}
-.pg-title {
-  margin-left: -0.045em;
-}
-
-.rule {
-  height: var(--hair);
-  background: var(--ink);
-}
-.rule-h {
-  height: var(--heavy);
-  background: var(--ink);
-}
-
-/* ── Panels: white, framed by 6px bars on one or two sides that meet at a
-   corner and end at the panel's edges. The bars draw in as the panel arrives,
-   along one side to the corner and on along the other. ── */
-.panel {
-  position: relative;
-  background: var(--white);
-}
-.panel::before,
-.panel::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  background: var(--ink);
-  pointer-events: none;
-}
-.panel::before {
-  left: 0;
-  right: 0;
-  height: var(--heavy);
-}
-.panel::after {
-  top: 0;
-  bottom: 0;
-  width: var(--heavy);
-}
-.panel.bt::before {
-  top: 0;
-}
-.panel.bb::before {
-  bottom: 0;
-}
-.panel.br::after {
-  right: 0;
-}
-.panel.bl::after {
-  left: 0;
-}
-.panel:not(.bt):not(.bb)::before,
-.panel:not(.bl):not(.br)::after {
-  display: none;
-}
-.panel::before {
-  transform-origin: 0 50%;
-}
-.panel::after {
-  transform-origin: 50% 0;
-}
-.panel.bt.bl::before,
-.panel.bb.br::before {
-  transform-origin: 100% 50%;
-}
-.js .panel[data-frame]::before,
-.js .panel[data-frame]::after {
-  transition: transform 0.75s var(--ease-io);
-}
-.js .panel.bt[data-frame]::after,
-.js .panel.bb[data-frame]::before {
-  transition-delay: 0.6s;
-}
-.js .panel[data-frame]:not(.is-in)::before {
-  transform: scaleX(0);
-}
-.js .panel[data-frame]:not(.is-in)::after {
-  transform: scaleY(0);
-}
-
-/* ── Utilities ───────────────────────────────────────────────────────────── */
-.nw {
-  white-space: nowrap;
-}
-.me-sr {
+/* Read aloud, not shown. */
+.vh {
   position: absolute;
   width: 1px;
   height: 1px;
-  margin: -1px;
-  padding: 0;
   overflow: hidden;
-  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
   white-space: nowrap;
-  border: 0;
-}
-/* Inline links in copy. */
-a.ul {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: text-decoration-color 0.25s ease;
-}
-a.ul:hover {
-  text-decoration-color: currentColor;
 }
 
-/* ── The button: 12px capitals, then a 32px hairline ring with an arrow. Under
-   the pointer the ring fills with the colour of the work it leads to, the arrow
-   turns white and steps on, and the words underline. ── */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: inherit;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-  white-space: nowrap;
-  text-decoration: none;
+/* ── Skip link ─────────────────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
 }
-.cta-ring {
+.skip-link:focus {
+  left: 8px;
+  top: 8px;
+}
+
+/* ── Sidebar ───────────────────────────────────────────────────────────────
+   On the design's 600px: 80px in from each side, the bio at 32px, a hairline
+   40px under it, the links 40px under that, and the name, 64px, across the
+   foot. Every length below is that number as a share of the sidebar. */
+.sb {
+  --sbp: calc(var(--sb) * 80 / 600);
   display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: var(--hair) solid currentColor;
-  border-radius: 50%;
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease;
+  flex-direction: column;
+  background: var(--pink);
 }
-.cta-ring svg {
-  transition:
-    transform 0.5s var(--ease),
-    color 0.35s ease;
+.sb-top {
+  padding: var(--sbp) var(--sbp) 0;
+  container-type: inline-size;
 }
-@media (hover: hover) {
-  .cta:hover .cta-ring {
-    background-color: var(--accent, var(--ink));
-    border-color: var(--accent, var(--ink));
+.sb-bio {
+  font-size: max(20px, var(--sb) * 32 / 600);
+  line-height: 1.33;
+}
+.sb-bio strong {
+  font-weight: 700;
+}
+.sb-rule {
+  height: 0;
+  margin: 40px 0 0;
+  border: 0;
+  border-top: 1px solid var(--ink);
+}
+/* Two columns, read down: the CV and LinkedIn, then the email and the phone.
+   One column when the sidebar is too narrow for two. */
+.sb-links {
+  display: grid;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  column-gap: 30px;
+  row-gap: 9px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@container (max-width: 380px) {
+  .sb-links {
+    grid-template-rows: none;
+    grid-auto-flow: row;
   }
-  .cta:hover .cta-ring svg {
-    color: var(--white);
-    transform: translateX(2px);
+}
+.sb-links a {
+  white-space: nowrap;
+  transition: opacity 0.2s ease;
+}
+.sb-links a:hover {
+  opacity: 0.55;
+}
+.sb-name {
+  margin: auto 0 0;
+  padding-top: 40px;
+  font-size: calc(var(--sb) * 64 / 600);
+  line-height: 1.2;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.sb-name a {
+  transition: opacity 0.2s ease;
+}
+.sb-name a:hover {
+  opacity: 0.55;
+}
+
+/* From 900px up the sidebar stays put, the height of the window, while the
+   page scrolls beside it. */
+@media (min-width: 900px) {
+  .sb {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--sb);
+    overflow-y: auto;
   }
-  .cta:hover .cta-label {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
+  .page {
+    margin-left: var(--sb);
   }
 }
 
-/* ── Motion. Parts are hidden only while script runs (html.js, BaseHead). ──
-   Rise: parts rise into place as they come up the screen ([data-rv]); display
-   lines rise a word at a time, each inside its own mask ([data-rise] .rw);
-   pictures rise into their frames from the bottom edge. Fill-in: statements
-   with emphasis come up word by word as they're read (.words, --wp from the
-   site script). */
-.js [data-rv] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 1.1s var(--ease);
-  transition-delay: calc(var(--d, 0) * 90ms);
+/* ── The page beside it ────────────────────────────────────────────────────
+   80px in on the design's 1320px. */
+.page {
+  container-type: inline-size;
+  min-height: 100vh;
+  min-height: 100svh;
 }
-.js [data-rv].is-in {
-  opacity: 1;
-  transform: none;
-}
-.rw {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: top;
-  padding-block: 0.12em;
-  margin-block: -0.12em;
-}
-.rw > span {
-  display: inline-block;
-  transition: transform 1.05s var(--ease);
-  transition-delay: calc(var(--i) * 24ms + var(--rd, 0ms));
-}
-.js [data-rise]:not(.is-in) .rw > span {
-  transform: translateY(110%);
-}
-.words .w {
-  transition: opacity 0.2s linear;
-}
-.js .words .w {
-  opacity: clamp(0.14, calc(0.14 + (var(--wp, 0) * (var(--n) + 6) - var(--i)) * 0.22), 1);
+.page-in {
+  padding: clamp(24px, 80cqi / 13.2, 80px) clamp(20px, 80cqi / 13.2, 80px);
 }
 
-/* A picture cropped to its frame (Frame.astro). */
+/* ── Home: the projects ────────────────────────────────────────────────────
+   Three across at 371px with 24px between, rows 50px apart. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 56px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+@container (min-width: 560px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 50px;
+  }
+}
+@container (min-width: 1000px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.card {
+  display: block;
+}
 .frame {
-  position: relative;
   overflow: hidden;
-  overflow: clip;
-  background: var(--white);
+  background: var(--placeholder);
 }
 .frame picture,
 .frame img {
@@ -519,32 +282,198 @@ a.ul:hover {
 .frame img {
   object-fit: cover;
 }
-.js [data-rv] .frame img {
-  transition:
-    clip-path 1.25s var(--ease) calc(var(--d, 0) * 90ms + 0.15s),
-    transform 1.2s var(--ease);
+.card .frame {
+  aspect-ratio: 100 / 140;
 }
-.js [data-rv]:not(.is-in) .frame img {
-  clip-path: inset(100% 0 0 0);
+.card .frame img {
+  transition: transform 1.2s var(--ease);
+}
+.card-label {
+  margin-top: 30px;
+}
+.card-title {
+  margin-top: 15px;
+  font-size: 24px;
+  line-height: 1.33;
+  text-wrap: balance;
+}
+.card-text {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.33;
+  letter-spacing: 0.02em;
+  text-wrap: pretty;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin: 19px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 13.5px;
+  border: 0.5px solid var(--grey);
+  border-radius: 10px;
+  color: var(--grey);
+}
+@media (hover: hover) {
+  .card:hover .frame img {
+    transform: scale(1.03);
+  }
+  .card:hover .card-title {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.14em;
+  }
+}
+
+/* ── Article ───────────────────────────────────────────────────────────────
+   An 840px column, centred on the design's 1320px: the way back, then the
+   title 100px under it, the intro 60px under that, the hero (840 × 600) 60px
+   under that, and the body 75px under the hero. */
+.art {
+  max-width: 840px;
+  margin: 0 auto;
+}
+.art-back {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--grey);
+  transition: color 0.2s ease;
+}
+.art-back:hover {
+  color: var(--ink);
+}
+.art-title {
+  margin-top: clamp(48px, 100cqi / 13.2, 100px);
+  font-size: clamp(36px, 60cqi / 13.2, 60px);
+  line-height: 1.2;
+  text-wrap: balance;
+}
+.art-title em {
+  font-style: italic;
+}
+.art-intro {
+  margin-top: clamp(32px, 60cqi / 13.2, 60px);
+}
+.art-intro,
+.prose {
+  font-size: clamp(18px, 22cqi / 13.2, 22px);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  text-wrap: pretty;
+}
+.art-date {
+  margin-top: 24px;
+  color: var(--grey);
+}
+.art-hero {
+  margin-top: clamp(32px, 60cqi / 13.2, 60px);
+  aspect-ratio: 840 / 600;
+}
+.art-link {
+  margin-top: 20px;
+}
+.art-link a {
+  transition: opacity 0.2s ease;
+}
+.art-link a:hover {
+  opacity: 0.55;
+}
+.art-body {
+  margin-top: clamp(40px, 75cqi / 13.2, 75px);
+}
+
+/* Prose (Markdown output). A blank line between paragraphs. */
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote {
+  margin: 0 0 1.5em;
+}
+.prose > :last-child {
+  margin-bottom: 0;
+}
+.prose em {
+  font-style: italic;
+}
+.prose strong {
+  font-weight: 700;
+}
+.prose a {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.prose a:hover {
+  text-decoration-color: currentColor;
+}
+.prose h2 {
+  margin: 2em 0 0.75em;
+  font-size: 1.36em;
+  line-height: 1.2;
+}
+.prose h3 {
+  margin: 2em 0 0.75em;
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.3em;
+}
+.prose li {
+  margin: 0.3em 0;
+}
+.prose blockquote {
+  padding-left: 1.1em;
+  border-left: 1px solid var(--ink);
+}
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--ink);
+  margin: 2em 0;
+}
+/* Pictures in the body stand full width, well clear of the text (the design's
+   inline media sits 110px under the body). */
+.prose img {
+  width: 100%;
+  height: auto;
+  margin: clamp(48px, 110cqi / 13.2, 110px) 0;
+  background: var(--placeholder);
+}
+.prose p:has(> img:only-child) {
+  margin: 0;
+}
+.prose code {
+  font-family: var(--mono);
+  font-size: 0.8em;
+}
+
+/* Keeps a hyphenated compound on one line (the rehype plugin wraps them). */
+.nw {
+  white-space: nowrap;
+}
+
+/* ── 404 ─────────────────────────────────────────────────────────────────── */
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-top: 40px;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-rise]:not(.is-in) .rw > span {
-    transform: none;
-  }
-  .js [data-rv] {
-    opacity: 1;
-    transform: none;
+  .card .frame img {
     transition: none;
-  }
-  .js .words .w {
-    opacity: 1;
-  }
-  .js [data-rv]:not(.is-in) .frame img {
-    clip-path: none;
-  }
-  .js .panel[data-frame]:not(.is-in)::before,
-  .js .panel[data-frame]:not(.is-in)::after {
-    transform: none;
   }
 }

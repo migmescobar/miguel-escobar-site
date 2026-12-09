@@ -14,7 +14,8 @@ Claude) and they'll know exactly what to do.
 
 1. [What you need once](#1-what-you-need-once)
 2. [Run it on your Mac (preview)](#2-run-it-on-your-mac-preview)
-3. [Add or edit a Thoughts post](#3-add-or-edit-a-thoughts-post) ← the main thing you'll do
+3. [Add or edit a project](#3-add-or-edit-a-project) ← the main thing you'll do
+   - [Thoughts posts](#3b-thoughts-posts)
 4. [Change your details, links, and the CV](#4-change-your-details-links-and-the-cv)
 5. [Turn on analytics](#5-turn-on-analytics)
 6. [Publish changes (it deploys itself)](#6-publish-changes-it-deploys-itself)
@@ -60,7 +61,58 @@ npm run preview   # serves that finished site
 
 ---
 
-## 3. Add or edit a Thoughts post
+## 3. Add or edit a project
+
+Every project is **one plain-text file** in `src/content/projects/`. Each one is a card on Home
+and its own article page at `/work/<file name>/` — `a-few-good-men.md` becomes
+`/work/a-few-good-men/`. To add one, copy an existing file, rename it, and change its front matter
+(the block between the `---` lines):
+
+```markdown
+---
+title: "Trust Bank Cashback Card Launch"
+label: "Integrated Campaign"
+summary: "An award-winning campaign for the iconic Singapore digital bank: film, islandwide out-of-home, and a mobile cash chamber."
+image: ../../assets/images/ads-trust.jpg
+imageAlt: "A woman laughing as Singapore dollar notes and gold confetti rain around her."
+cardImage: ../../assets/images/home-advertising.jpg
+cardImageAlt: "A woman laughing, a Trust cashback Visa card held over one eye."
+tags: [Copywriting, Creative Direction]
+link: "https://www.marketing-interactive.com/trust-bank-million-dollars-campaign"
+order: 1
+draft: false
+---
+
+The article's body goes here, in Markdown. A blank line starts a new paragraph.
+
+![A short description of the picture](../../assets/images/another-picture.jpg)
+
+Pictures in the body stand full width between paragraphs.
+```
+
+| Field | What to put |
+|---|---|
+| `title` | The project's name: the card's headline and the article's title. |
+| `label` | The small uppercase line over the card's title, e.g. "Brand Campaign". |
+| `summary` | One or two sentences: the card's blurb and the article's intro. |
+| `image`, `imageAlt` | The article's big picture (cropped wide, 7:5), and its description for screen readers. Also the card's picture, unless you set `cardImage`. |
+| `imagePosition` | *Optional.* Which part of the picture to keep when it's cropped, e.g. `"50% 20%"` (across, down). |
+| `cardImage`, `cardImageAlt` | *Optional.* A different picture for the card on Home, which is cropped tall (5:7). |
+| `cardPosition` | *Optional.* Like `imagePosition`, for the card. |
+| `tags` | *Optional.* Your role(s), shown as small pills under the card, e.g. `[Copywriting, Creative Direction]`. Leave as `[]` for none. |
+| `link` | *Optional.* Where the published piece lives. Adds a "[ See the original ]" link under the article's picture. |
+| `order` | Where it sits on Home: lower numbers first. |
+| `draft` | `true` hides the project from the site. |
+
+Put pictures in `src/assets/images/`. You don't need to resize them: the site makes optimised
+copies at build time. Aim for a JPG about 1200–1600 px on the long edge.
+
+---
+
+## 3b. Thoughts posts
+
+Thoughts posts no longer have a list page (`/thoughts/` sends people to Home), but each post keeps
+its own address and is set like a project article.
 
 Every post is **one plain-text file** in the folder `src/content/thoughts/`. To add a post,
 create a new file there ending in `.md` — for example `my-first-post.md` — and start it with
@@ -123,34 +175,8 @@ commented so you can see what each one is.
 replace that file with a new PDF, keeping the **same file name** — the "Download my CV" link
 then just works.
 
-**Page wording** lives in the matching files under `src/pages/` — `index.astro` (Home),
-`work.astro` (Work), `thoughts/index.astro` (the Thoughts list) and `404.astro`. The text is plain
-English inside the file (Home's and Work's words sit in lists near the top); edit between the
-quotes or tags. If in doubt, ask a developer or Claude.
-
-### Swapping in your real images
-
-Every image on the site lives in `src/assets/images/`. The file names say where each one shows:
-
-| File | Where it shows |
-|---|---|
-| `home-*.jpg` | the five cards on Home (cropped tall, 3:4) |
-| `mag-*.jpg` | the three magazine covers thrown across Home's two panels |
-| `editorial-*.jpg`, `home-whitewash.jpg`, `home-pulpit.jpg`, `ph-politics-uson.jpg`, `work-*.jpg` | Work → Editorial (4:3) |
-| `ads-*.jpg`, `home-age-checks.jpg`, `osc-phone-43.jpg` | Work → Advertising (4:3) |
-
-The highlights reel on Home is a video in `public/media/` (a 4:5 cut for desktops, a vertical cut
-for phones, each with a poster image). Replace those files keeping the same names.
-
-**You do _not_ need to optimise images yourself.** The site does it at build time — it generates
-modern AVIF/WebP versions at several sizes, lazy-loads them, and sets exact dimensions so nothing
-jumps around. Just give it a reasonable source file: JPG, about **1200–1600 px on the long edge**,
-roughly the right shape (images are cropped to fill their frame).
-
-**To replace one image:** put the new file in `src/assets/images/`, change the matching `import`
-line near the top of `src/pages/index.astro` or `src/pages/work.astro` to point at it, and update
-its `alt` text (a short description of the picture, for screen readers). Or send the image to
-Claude and say which slot it's for.
+**Page wording.** The sidebar's bio is in `src/components/Sidebar.astro`. Each project's words
+are in its own file (see §3). The "Page not found" page is `src/pages/404.astro`.
 
 ---
 
@@ -162,7 +188,7 @@ Optional and free. Until you set it up, analytics simply stay off.
 1. Sign up at <https://www.goatcounter.com> and pick a site code (e.g. `miguelescobar`).
 2. Open `src/consts.ts`, find `GOATCOUNTER_CODE`, and put your code there. Save and publish.
 
-There is no contact form — the footer carries your email, phone, LinkedIn and CV as plain links,
+There is no contact form — the sidebar carries your email, phone, LinkedIn and CV as plain links,
 which is the whole contact surface of the site.
 
 ---
@@ -258,29 +284,24 @@ slightly; look for "DNS settings" or "Custom records"). Add these records:
 ```
 src/
   pages/                     Each file = one web page
-    index.astro              Home (/) — one long scroll: the name and deck, the work, the editorial
-                             and brand panels (magazines, reel), the last statement
-    work.astro               /work/ — Editorial, the throughlines, Advertising
-    thoughts/
-      index.astro            Thoughts list (/thoughts/)
-      [...slug].astro        The template every post uses
+    index.astro              Home (/): the project cards
+    work/[slug].astro        The template every project article uses (/work/<name>/)
+    thoughts/[...slug].astro The template every Thoughts post uses
     404.astro                "Page not found"
-  content/thoughts/          YOUR POSTS live here (one .md file each)
-  components/                Shared pieces: Nav (the rule; the name as the way home off Home), Footer, Frame (images), Cta (button),
-                             MagStack (the magazines)
-  scripts/site.ts            Reveals, statements that fill in, the held section, smooth scrolling
-  utils/text.ts              Markup for statements (*emphasis*, | line breaks)
-  layouts/                   The page shell
+  content/projects/          YOUR PROJECTS live here (one .md file each)
+  content/thoughts/          Thoughts posts (one .md file each)
+  components/Sidebar.astro   The pink sidebar: bio, contact links, the name
+  components/Frame.astro     Pictures, cropped to a shape and optimised
+  layouts/BaseLayout.astro   The page shell: the sidebar and the page beside it
   consts.ts                  ← contact details, site description, GoatCounter setting
-  styles/global.css          Colours, the typeface, text styles shared by every page
-  styles/home.css            Home's layout and all of its scroll motion
+  styles/global.css          All the styling
   assets/images/             Site images (optimised automatically at build)
-  assets/fonts/              Self-hosted Writer and Neue York woff2 (Pangram Pangram)
-public/                      Files served as-is: CV, reel videos, favicon, OG image, robots.txt
+  assets/fonts/              Self-hosted FreeSerif and JetBrains Mono woff2
+public/                      Files served as-is: CV, favicon, OG image, robots.txt
 ```
 
-The old addresses `/about/`, `/editorial-work/` and `/advertising-work/` redirect to Home and to
-the matching sections of Work.
+The old addresses `/about/`, `/work/`, `/editorial-work/`, `/advertising-work/` and `/thoughts/`
+redirect to Home.
 
 ---
 
@@ -288,24 +309,19 @@ the matching sections of Work.
 
 - **Stack:** Astro 5 (static output, `output: 'static'`), zero client framework. Small vanilla
   scripts only (see Motion). `@astrojs/sitemap` for the sitemap.
-- **Design source:** the "Sketch rebuild" page of the Claude Design canvas
-  (https://claude.ai/artifact/K1ihWWgnKJb9zWDwyXXzHP; boards `Sk*`, with `SkSystem` setting out the
-  system): paper `#F8F5D7`, white panels, black ink, one grey, cyan for editorial and magenta for
-  brand work; twenty columns from 900px (margin 8.33% of the window, content stops at 1440px), six
-  on phones. Light theme only.
-- **Fonts:** **PP Writer** Regular Text (and Italic) for statements and prose, **PP Neue York**
-  Normal Medium for titles, copy and labels, **PP Neue York Narrow** Extrabold for emphasis
-  (Pangram Pangram, free for personal use, confirmed with the foundry), self-hosted woff2,
-  `font-display: swap`, Writer and Neue York preloaded. OTF copies in `scripts/fonts/` are for the
-  OG image renderer, which can't read woff2.
+- **Design source:** the Figma file "Portfolio-Redesign-2027" (frames "Portfolio Home · Desktop"
+  and "Project Article · Desktop", drawn at 1920px). Pink sidebar `#FAE1FA`, white page, black
+  ink, grey `#767676` (the design's `#808080`, darkened to pass WCAG AA for the small mono text).
+  The sidebar is fixed from 900px up at 31.25% of the window (360–600px) with its insides scaled
+  to it; below 900px it stacks above the page. The project grid is 3 / 2 / 1 columns by the
+  page's own width (container queries). Light theme only.
+- **Fonts:** **FreeSerif** (GNU FreeFont, GPLv3 with the font exception) for reading and
+  **JetBrains Mono** (SIL OFL 1.1) for labels, self-hosted woff2 subset to Latin,
+  `font-display: swap`, FreeSerif Regular and JetBrains Mono preloaded. The OTFs in
+  `scripts/fonts/` belong to the previous design and are used only by the OG image renderers.
 - **Images:** `astro:assets` `<Picture>` via `src/components/Frame.astro` → responsive AVIF/WebP
   with a JPEG fallback + `srcset`, explicit dimensions, lazy below the fold.
-- **Motion:** CSS transitions triggered by small vanilla scripts — parts and words rise into place
-  as they come up the screen, panels' bars draw in, statements fill in as they're read, Home's last
-  statement holds mid-screen (`src/scripts/site.ts`); the magazines are thrown once with the Web
-  Animations API (`MagStack.astro`); the wheel eases the page on desktops. The reel plays only while
-  on screen, never with reduced motion, with a pause button. Everything is still and visible under
-  `prefers-reduced-motion`, and shown anyway if script hasn't run within 4s.
+- **Motion:** none beyond hover states; no client-side JavaScript.
 - **SEO:** per-page title/description, Open Graph + Twitter tags, canonical URLs on
   `www.miguel-escobar.com`, JSON-LD `Person` on the home page, `robots.txt`, generated sitemap,
   a design-matched site card (`public/og-image.png`) and a card per post, drawn at build time

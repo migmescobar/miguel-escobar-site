@@ -1,7 +1,7 @@
 ---
+// Every page: the sidebar, and the page beside it.
 import BaseHead from '../components/BaseHead.astro';
-import Nav from '../components/Nav.astro';
-import Footer from '../components/Footer.astro';
+import Sidebar from '../components/Sidebar.astro';
 
 interface Props {
   title: string;
@@ -13,7 +13,7 @@ interface Props {
   articleHeadline?: string;
   /** Keep this page out of search results (the 404). */
   noindex?: boolean;
-  /** Home: the nav lands lower, as the masthead's rule, and rides up to rest. */
+  /** Home: the name in the sidebar is the page's heading. */
   home?: boolean;
 }
 
@@ -25,32 +25,13 @@ const { home = false } = Astro.props;
   <head>
     <BaseHead {...Astro.props} />
   </head>
-  <body id="top" class:list={{ 'is-home': home, 'is-page': !home }}>
+  <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    <Nav home={home} />
-    <main id="main">
-      <slot />
+    <Sidebar home={home} />
+    <main id="main" class="page">
+      <div class="page-in">
+        <slot />
+      </div>
     </main>
-    <Footer />
-
-    <style is:global>
-      .skip-link {
-        position: absolute;
-        left: -9999px;
-        top: 0;
-        z-index: 100;
-        padding: 10px 16px;
-        background: var(--ink);
-        color: var(--paper);
-        text-decoration: none;
-      }
-      .skip-link:focus {
-        left: 8px;
-        top: 8px;
-      }
-    </style>
-    <script>
-      import '../scripts/site.ts';
-    </script>
   </body>
 </html>

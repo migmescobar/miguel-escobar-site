@@ -1,0 +1,48 @@
+---
+// A project's article (Figma: "Project Article · Desktop"): the way back, the
+// title, the intro, the hero, a link to the published piece, then the body of
+// the Markdown file, pictures and all.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Frame from '../../components/Frame.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects', ({ data }) => !data.draft);
+  return projects.map((project) => ({ params: { slug: project.id }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+---
+
+<BaseLayout title={`${data.title} — Miguel Escobar`} description={data.summary}>
+  <article class="art">
+    <a class="art-back mono" href="/">← Some work</a>
+    <h1 class="art-title">{data.title}</h1>
+    <p class="art-intro">{data.summary}</p>
+    <Frame
+      class="art-hero"
+      image={data.image}
+      alt={data.imageAlt}
+      ratio="840 / 600"
+      position={data.imagePosition}
+      sizes="(max-width: 899px) 90vw, 840px"
+      widths={[560, 840, 1200, 1680]}
+      quality={88}
+      loading="eager"
+    />
+    {
+      data.link && (
+        <p class="art-link mono">
+          <a href={data.link} target="_blank" rel="noopener">
+            [&nbsp;See the original&nbsp;]
+          </a>
+        </p>
+      )
+    }
+    <div class="art-body prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

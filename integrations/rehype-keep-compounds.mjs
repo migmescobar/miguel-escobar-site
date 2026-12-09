@@ -1,6 +1,5 @@
-// Rehype plugin for Thoughts posts: a hyphenated compound ("real-world") never
-// splits across lines, nor does a spaced em dash leave the word before it — the
-// same rule src/utils/text.ts (keepCompounds) applies to the site's own copy.
+// Rehype plugin for Markdown (projects and Thoughts posts): a hyphenated compound ("real-world") never
+// splits across lines, nor does a spaced em dash leave the word before it (.nw in global.css).
 const COMPOUND = /([^\s]+-[^\s]+)/g;
 const SKIP = new Set(['code', 'pre', 'script', 'style']);
 

@@ -5,14 +5,12 @@ import { SITE_URL, SITE_TITLE, CONTACT, GOATCOUNTER_CODE, GOATCOUNTER_READY } fr
 
 import '../styles/global.css';
 
-// Preload the two faces used above the fold (Writer for the name and the
-// statements, Neue York for the deck and the labels) so the browser fetches them
-// while the CSS is still downloading (otherwise they're only discovered after
-// the CSS parses and text paints in the fallback first). Imported, not
-// hard-coded, so the hrefs track Astro's content hashes. The italic and the
-// narrow emphasis face are left to normal discovery.
-import textSerif from '../assets/fonts/writer-text-400.woff2?url';
-import textSans from '../assets/fonts/neue-york-500.woff2?url';
+// Preload the two faces every page opens with (FreeSerif for the bio, JetBrains
+// Mono for the links), so the browser fetches them while the CSS is still
+// downloading. Imported, not hard-coded, so the hrefs track Astro's content
+// hashes. Bold and italic are left to normal discovery.
+import textSerif from '../assets/fonts/free-serif-400.woff2?url';
+import textMono from '../assets/fonts/jetbrains-mono-400.woff2?url';
 
 interface Props {
   title: string;
@@ -82,13 +80,13 @@ const blogPosting =
 <!-- crossorigin is required even same-origin: fonts fetch in anonymous CORS
      mode, and without it the browser downloads the file a second time. -->
 <link rel="preload" href={textSerif} as="font" type="font/woff2" crossorigin />
-<link rel="preload" href={textSans} as="font" type="font/woff2" crossorigin />
+<link rel="preload" href={textMono} as="font" type="font/woff2" crossorigin />
 
 <title>{title}</title>
 <meta name="description" content={description} />
 {noindex && <meta name="robots" content="noindex, follow" />}
 <link rel="canonical" href={canonical} />
-<meta name="theme-color" content="#F8F5D7" />
+<meta name="theme-color" content="#FAE1FA" />
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 <link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
@@ -121,18 +119,6 @@ const blogPosting =
 {blogPosting && (
   <script type="application/ld+json" set:html={JSON.stringify(blogPosting)} />
 )}
-
-<!-- Scripted reveals: hide their parts only when script runs, and show
-     everything anyway if the site script hasn't started within 4s. -->
-<script is:inline>
-  (function () {
-    var d = document.documentElement;
-    d.classList.add('js');
-    setTimeout(function () {
-      if (!d.classList.contains('js-ready')) d.classList.remove('js');
-    }, 4000);
-  })();
-</script>
 
 {GOATCOUNTER_READY && import.meta.env.PROD && (
   <script

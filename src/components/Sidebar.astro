@@ -1,0 +1,51 @@
+---
+// The pink sidebar (Figma: "Sidebar"). The bio, a hairline, the four ways to
+// reach Mig, and the name across the foot. On Home the name is the page's
+// heading; everywhere else it's the way home. It holds still beside the page
+// from 900px up (global.css).
+import { CONTACT } from '../consts';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+
+// Read down the columns: the CV and LinkedIn, then the email and the phone.
+const links = [
+  { href: CONTACT.cv, label: 'Download my CV', blank: true },
+  { href: CONTACT.linkedin, label: 'Connect on LinkedIn', blank: true },
+  { href: `mailto:${CONTACT.email}`, label: CONTACT.email },
+  { href: CONTACT.phoneHref, label: CONTACT.phoneDisplay, blank: true },
+];
+---
+
+<header class="sb">
+  <div class="sb-top">
+    <p class="sb-bio">
+      Former magazine editor and agency creative, now moving into tech. <strong>Based in Singapore and open to work.</strong>
+    </p>
+    <hr class="sb-rule" />
+    <nav aria-label="Contact">
+      <ul class="sb-links mono">
+      {
+        links.map(({ href, label, blank }) => (
+          <li>
+            <a href={href} target={blank ? '_blank' : undefined} rel={blank ? 'noopener' : undefined}>
+              [&nbsp;{label}&nbsp;]
+            </a>
+          </li>
+        ))
+      }
+      </ul>
+    </nav>
+  </div>
+  {
+    home ? (
+      <h1 class="sb-name">Miguel Escobar</h1>
+    ) : (
+      <p class="sb-name">
+        <a href="/">Miguel Escobar</a>
+      </p>
+    )
+  }
+</header>
