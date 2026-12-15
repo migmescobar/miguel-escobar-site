@@ -1,0 +1,23 @@
+---
+// One article per project (board ATrustBank / ATrustBankPhone), from src/content/work/.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Article from '../../components/Article.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('work');
+  return projects.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+
+const { entry } = Astro.props;
+const { data } = entry;
+const { Content } = await render(entry);
+const hasBody = (entry.body ?? '').trim().length > 0;
+---
+
+<BaseLayout title={`${data.title} — Miguel Escobar`} description={data.summary}>
+  <Article kicker={data.kicker} standfirst={data.standfirst} hero={data.hero} inline={data.inline} hasBody={hasBody}>
+    <Fragment slot="title">{data.title}</Fragment>
+    <Content />
+  </Article>
+</BaseLayout>

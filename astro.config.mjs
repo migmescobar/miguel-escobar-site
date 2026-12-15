@@ -13,12 +13,15 @@ export default defineConfig({
     // /work/ -> work/index.html (clean directory URLs)
     format: 'directory',
   },
-  // The 2026 redesign folded About into Home, and Editorial Work and Advertising
-  // Work into one Work page. The old addresses send people to the right place.
+  // The 2027 redesign is one page of work and one article per project. The old
+  // addresses (About, Editorial Work, Advertising Work, Work, the Thoughts list)
+  // send people home; Thoughts posts keep their own URLs.
   redirects: {
-    '/about': '/#about',
-    '/editorial-work': '/work/#editorial',
-    '/advertising-work': '/work/#advertising',
+    '/about': '/',
+    '/editorial-work': '/',
+    '/advertising-work': '/',
+    '/work': '/',
+    '/thoughts': '/',
   },
   markdown: {
     rehypePlugins: [rehypeKeepCompounds],
@@ -29,7 +32,7 @@ export default defineConfig({
       filter: (page) =>
         !page.includes('/404') &&
         !page.includes('/og/') &&
-        !/\/(about|editorial-work|advertising-work)\/?$/.test(page),
+        !/\/(about|editorial-work|advertising-work|work|thoughts)\/?$/.test(page),
     }),
     pruneAssets(),
   ],

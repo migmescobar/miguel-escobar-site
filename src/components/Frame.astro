@@ -1,53 +1,48 @@
 ---
-// A picture cropped to a frame: the image fills it (object-fit: cover) on white
-// while it loads. Inside a [data-rv] part, it rises into the frame from the
-// bottom edge as the part arrives (global.css). Optimised at build time into AVIF/WebP at several
-// widths, with a JPEG fallback.
+// A picture filling its frame (object-fit: cover, or contain on the mount grey).
+// The frame's shape and fit come from global.css (.card-media 5:7, .art-media
+// 7:5); this renders the picture inside it, optimised at build time into
+// AVIF/WebP at several widths with a JPEG fallback and explicit dimensions.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
   image: ImageMetadata;
   alt: string;
-  /** CSS aspect-ratio of the frame, e.g. "4 / 3". */
-  ratio: string;
   /** CSS object-position, e.g. "50% 35%". */
   position?: string;
   sizes: string;
   widths?: number[];
   quality?: number;
   loading?: 'lazy' | 'eager';
-  class?: string;
+  fetchpriority?: 'high' | 'low' | 'auto';
 }
 
 const {
   image,
   alt,
-  ratio,
   position = '50% 50%',
   sizes,
   widths = [320, 480, 640, 960],
   quality = 82,
   loading = 'lazy',
-  class: cls,
+  fetchpriority,
 } = Astro.props;
 
 // Never ask for a width larger than the source; always offer the native width.
 const finalWidths = [...new Set([...widths.filter((w) => w < image.width), image.width])].sort((a, b) => a - b);
 ---
 
-<div class:list={['frame', cls]} style={`aspect-ratio: ${ratio};`}>
-  <Picture
-    src={image}
-    alt={alt}
-    formats={['avif', 'webp']}
-    fallbackFormat="jpeg"
-    quality={quality}
-    widths={finalWidths}
-    sizes={sizes}
-    loading={loading}
-    decoding="async"
-    draggable="false"
-    style={`object-position: ${position};`}
-  />
-</div>
+<Picture
+  src={image}
+  alt={alt}
+  formats={['avif', 'webp']}
+  fallbackFormat="jpeg"
+  quality={quality}
+  widths={finalWidths}
+  sizes={sizes}
+  loading={loading}
+  decoding="async"
+  fetchpriority={fetchpriority}
+  style={`object-position: ${position};`}
+/>

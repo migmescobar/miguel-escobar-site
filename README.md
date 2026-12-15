@@ -14,13 +14,14 @@ Claude) and they'll know exactly what to do.
 
 1. [What you need once](#1-what-you-need-once)
 2. [Run it on your Mac (preview)](#2-run-it-on-your-mac-preview)
-3. [Add or edit a Thoughts post](#3-add-or-edit-a-thoughts-post) ← the main thing you'll do
-4. [Change your details, links, and the CV](#4-change-your-details-links-and-the-cv)
-5. [Turn on analytics](#5-turn-on-analytics)
-6. [Publish changes (it deploys itself)](#6-publish-changes-it-deploys-itself)
-7. [First-time setup: GitHub + domain + DNS](#7-first-time-setup-github--domain--dns)
-8. [How the site is organised](#8-how-the-site-is-organised)
-9. [For developers](#9-for-developers)
+3. [Edit a project, or add one](#3-edit-a-project-or-add-one) ← the main thing you'll do
+4. [Add or edit a Thoughts post](#4-add-or-edit-a-thoughts-post)
+5. [Change your details, links, and the CV](#5-change-your-details-links-and-the-cv)
+6. [Turn on analytics](#6-turn-on-analytics)
+7. [Publish changes (it deploys itself)](#7-publish-changes-it-deploys-itself)
+8. [First-time setup: GitHub + domain + DNS](#8-first-time-setup-github--domain--dns)
+9. [How the site is organised](#9-how-the-site-is-organised)
+10. [For developers](#10-for-developers)
 
 ---
 
@@ -60,7 +61,84 @@ npm run preview   # serves that finished site
 
 ---
 
-## 3. Add or edit a Thoughts post
+## 3. Edit a project, or add one
+
+Home is an index of project cards; each card opens the project's own page at
+`/work/<name>/`. Every project is **one plain-text file** in `src/content/work/`, and the file's
+name is its address: `trust-bank.md` is <https://www.miguel-escobar.com/work/trust-bank/>.
+
+A project file looks like this:
+
+```markdown
+---
+order: 1
+name: "Trust Bank"
+kicker: "Fintech GTM launch"
+title: "A Million-Dollar Launch for a Cashback Card"
+summary: "I led the copy for an award-winning launch that put S$1 million up for grabs, …"
+tags:
+  - "Copy lead"
+  - "Fintech"
+standfirst: "To launch its Cashback card, Trust Bank put S$1 million up for grabs. …"
+card:
+  image: ../../assets/images/home-advertising.jpg
+  position: "50% 50%"
+  alt: "A woman laughing, a Trust cashback Visa card held over one eye, …"
+hero:
+  image: ../../assets/images/ads-trust.jpg
+  position: "50% 50%"
+  alt: "A woman laughing as Singapore dollar notes and gold confetti rain around her, …"
+inline:
+  kind: cover
+  image: ../../assets/images/home-advertising.jpg
+  position: "50% 38%"
+  alt: "A woman laughing, a Trust cashback Visa card held over one eye, …"
+links: []
+---
+
+The body paragraphs go here, in Markdown. A blank line starts a new paragraph.
+
+To put a link on a phrase, write it like this: [Read it on Esquire](https://www.esquiremag.ph/…).
+```
+
+| Field | What it does |
+|---|---|
+| `order` | The card's place on Home: 1 is first. |
+| `name` | The client or publication, for your own reference. Not shown. |
+| `kicker` | The small capitals label above the title, on the card and the page. |
+| `title` | The headline, on the card and the page, and in the browser tab. |
+| `summary` | The card's line on Home. Also the page's description for Google and link previews. |
+| `tags` | The two little pills under the card. |
+| `standfirst` | The opening paragraph on the project's page, under the title. |
+| `card` | The picture on Home, cropped tall (5:7). |
+| `hero` | The picture at the top of the project's page, cropped wide (7:5). |
+| `inline` | A second picture after the body: `kind: cover` (cropped 7:5), `kind: contain` (the whole picture on light grey, as for a magazine cover), or `inline: null` for none. |
+| `links` | Outbound links waiting for a home. They aren't shown anywhere: to show one, write it into the body as `[a phrase](the address)`. |
+
+For each picture: `image` is the file in `src/assets/images/`; `position` says which part of
+the picture the crop keeps (`"50% 50%"` is the centre; `"50% 25%"` keeps more of the top); and
+`alt` describes the picture for people using screen readers.
+
+**Keep the punctuation as it is.** The copy uses curly quotes (“ ” ’), en and em dashes (– —),
+and a no-break space in a few places. Keep each line of front matter in straight double quotes,
+as above.
+
+A project can have no body (Alcon has none): the page then shows its title, standfirst and
+pictures.
+
+**To add a project,** copy an existing file, give it a new name (lowercase, hyphens: the new
+address), change every field, and set `order`. Renumber the others if it goes in the middle.
+
+**To remove one,** delete its file. Files starting with `_` are ignored, so renaming
+`smile.md` to `_smile.md` hides that project without deleting it.
+
+---
+
+## 4. Add or edit a Thoughts post
+
+There is no Thoughts list any more (`/thoughts/` sends people to Home, and nothing on Home links
+to the posts), but each post keeps its own page and address, set like a project's page: the
+label "Thoughts", the title, the description as the opening paragraph, then the post.
 
 Every post is **one plain-text file** in the folder `src/content/thoughts/`. To add a post,
 create a new file there ending in `.md` — for example `my-first-post.md` — and start it with
@@ -70,7 +148,7 @@ this block (the part between the `---` lines is the "front matter"):
 ---
 title: The title of the post
 pubDate: 2026-08-01
-description: One or two sentences that appear as the post's subtitle and preview.
+description: One or two sentences that appear as the post's opening paragraph and preview.
 draft: false
 ---
 
@@ -81,22 +159,21 @@ Write the post here in Markdown. A blank line starts a new paragraph.
 - a bullet
 - another bullet
 
-**bold**, *italic*, and [a link](https://example.com) all work.
+[a link](https://example.com) works.
 ```
-
-Field-by-field:
 
 | Field | What to put |
 |---|---|
-| `title` | The post's own headline — shown as the H1 on the post page, the browser tab title, and in social-share previews. Also what's used as the clickable sentence on the Thoughts list, unless you set `listTitle` (below). Wrap a word in `*asterisks*` to italicise it (e.g. a movie or book title) — that works in `title` and `listTitle`, but nowhere else in the front matter. |
-| `listTitle` | *Optional.* A different headline just for the Thoughts list, if you want it to read differently there than on the post itself (like a magazine's contents-page line vs. the article's own head). Leave it out and `title` is used everywhere. |
-| `pubDate` | The date, as `YYYY-MM-DD`. Posts are listed newest first by this date. |
-| `description` | A short summary. Shown as the subtitle on the post and in link previews. |
+| `title` | The post's headline — on the page, in the browser tab and in social-share previews. |
+| `listTitle` | *Optional, and no longer shown:* it was the headline on the old Thoughts list. |
+| `pubDate` | The date, as `YYYY-MM-DD`. Used by Google and link previews; not shown on the page. |
+| `description` | A short summary. Shown as the opening paragraph and in link previews. |
 | `draft` | `true` = hidden from the site (a private work-in-progress). `false` = live. |
 
-**Drafts:** set `draft: true` while you're still writing. A draft never appears in the Thoughts
-list, never gets its own web page, and is invisible to Google. When it's ready, change it to
-`draft: false`.
+The type comes in one weight and no italic, so `**bold**` and `*italic*` show as plain text.
+
+**Drafts:** set `draft: true` while you're still writing. A draft never gets its own web page
+and is invisible to Google. When it's ready, change it to `draft: false`.
 
 **Optional header image for a post.** Put an image file in `src/assets/images/`, then add
 these two lines to the post's front matter:
@@ -106,55 +183,38 @@ heroImage: ../../assets/images/your-photo.jpg
 heroAlt: A short description of the photo, for screen readers.
 ```
 
-The image is automatically resized and optimised — just drop in a normal-sized photo.
-
-That's the whole workflow. Save the file, then [publish](#6-publish-changes-it-deploys-itself).
-(You can also just ask Claude to "add a post" and paste your text — it will create the file.)
+It's cropped wide (7:5), resized and optimised automatically.
 
 ---
 
-## 4. Change your details, links, and the CV
+## 5. Change your details, links, and the CV
 
-**Contact details, social links, site description** all live in one file:
-**`src/consts.ts`**. Open it and edit the values in quotes — email, phone, LinkedIn, etc. It's
-commented so you can see what each one is.
+**Your bio, contact details and links** live in one file: **`src/consts.ts`**. Open it and edit
+the values in quotes. They show in the grey pane on every page.
+
+> **If you change the bio's words,** the bio must still break into six lines in the pane, and a
+> number in `src/styles/global.css` (`75.698`, in the rule for `.is-home .bar-link`) that times
+> the name fading into the bar on phones must be recomputed. Ask a developer or Claude; the
+> formula is in `docs/redesign-2027/HANDOFF.md`, section 6.
 
 **Your CV.** Your CV lives at `public/MiguelEscobar_2026_CV_Resume.pdf`. To update it later,
 replace that file with a new PDF, keeping the **same file name** — the "Download my CV" link
 then just works.
 
-**Page wording** lives in the matching files under `src/pages/` — `index.astro` (Home),
-`work.astro` (Work), `thoughts/index.astro` (the Thoughts list) and `404.astro`. The text is plain
-English inside the file (Home's and Work's words sit in lists near the top); edit between the
-quotes or tags. If in doubt, ask a developer or Claude.
+### Pictures
 
-### Swapping in your real images
-
-Every image on the site lives in `src/assets/images/`. The file names say where each one shows:
-
-| File | Where it shows |
-|---|---|
-| `home-*.jpg` | the five cards on Home (cropped tall, 3:4) |
-| `mag-*.jpg` | the three magazine covers thrown across Home's two panels |
-| `editorial-*.jpg`, `home-whitewash.jpg`, `home-pulpit.jpg`, `ph-politics-uson.jpg`, `work-*.jpg` | Work → Editorial (4:3) |
-| `ads-*.jpg`, `home-age-checks.jpg`, `osc-phone-43.jpg` | Work → Advertising (4:3) |
-
-The highlights reel on Home is a video in `public/media/` (a 4:5 cut for desktops, a vertical cut
-for phones, each with a poster image). Replace those files keeping the same names.
+Every picture on the site lives in `src/assets/images/`, and each project file names the ones it
+uses (see [section 3](#3-edit-a-project-or-add-one)). To swap one, put the new file in that folder
+and change the file name in the project's `card`, `hero` or `inline`, with its `alt` text.
 
 **You do _not_ need to optimise images yourself.** The site does it at build time — it generates
 modern AVIF/WebP versions at several sizes, lazy-loads them, and sets exact dimensions so nothing
-jumps around. Just give it a reasonable source file: JPG, about **1200–1600 px on the long edge**,
-roughly the right shape (images are cropped to fill their frame).
-
-**To replace one image:** put the new file in `src/assets/images/`, change the matching `import`
-line near the top of `src/pages/index.astro` or `src/pages/work.astro` to point at it, and update
-its `alt` text (a short description of the picture, for screen readers). Or send the image to
-Claude and say which slot it's for.
+jumps around. Just give it a reasonable source file: JPG, about **1200–1600 px on the long edge**.
+Pictures are cropped to fill their frame; use `position` to choose what the crop keeps.
 
 ---
 
-## 5. Turn on analytics
+## 6. Turn on analytics
 
 Optional and free. Until you set it up, analytics simply stay off.
 
@@ -162,12 +222,12 @@ Optional and free. Until you set it up, analytics simply stay off.
 1. Sign up at <https://www.goatcounter.com> and pick a site code (e.g. `miguelescobar`).
 2. Open `src/consts.ts`, find `GOATCOUNTER_CODE`, and put your code there. Save and publish.
 
-There is no contact form — the footer carries your email, phone, LinkedIn and CV as plain links,
-which is the whole contact surface of the site.
+There is no contact form — the grey pane carries your email, phone (WhatsApp), CV and LinkedIn as
+plain links, which is the whole contact surface of the site.
 
 ---
 
-## 6. Publish changes (it deploys itself)
+## 7. Publish changes (it deploys itself)
 
 Once the site is on GitHub (see the next section), **publishing is automatic**: every time you
 save your changes to the `main` branch on GitHub, a robot rebuilds the site and puts it live in
@@ -185,7 +245,7 @@ git push
 
 ---
 
-## 7. First-time setup: GitHub + domain + DNS
+## 8. First-time setup: GitHub + domain + DNS
 
 This is a **one-time** setup.
 
@@ -196,7 +256,7 @@ This is a **one-time** setup.
 
 ### a. Put the code on GitHub _(done)_
 The repo lives at <https://github.com/migmescobar/miguel-escobar-site>. Future changes publish
-automatically whenever you `git push` (see §6).
+automatically whenever you `git push` (see §7).
 
 ### b. Turn on GitHub Pages _(done)_
 Source is set to **GitHub Actions** (repo Settings → Pages), using `.github/workflows/deploy.yml`.
@@ -253,76 +313,87 @@ slightly; look for "DNS settings" or "Custom records"). Add these records:
 
 ---
 
-## 8. How the site is organised
+## 9. How the site is organised
 
 ```
 src/
   pages/                     Each file = one web page
-    index.astro              Home (/) — one long scroll: the name and deck, the work, the editorial
-                             and brand panels (magazines, reel), the last statement
-    work.astro               /work/ — Editorial, the throughlines, Advertising
-    thoughts/
-      index.astro            Thoughts list (/thoughts/)
-      [...slug].astro        The template every post uses
-    404.astro                "Page not found"
-  content/thoughts/          YOUR POSTS live here (one .md file each)
-  components/                Shared pieces: Nav (the rule; the name as the way home off Home), Footer, Frame (images), Cta (button),
-                             MagStack (the magazines)
-  scripts/site.ts            Reveals, statements that fill in, the held section, smooth scrolling
-  utils/text.ts              Markup for statements (*emphasis*, | line breaks)
-  layouts/                   The page shell
-  consts.ts                  ← contact details, site description, GoatCounter setting
-  styles/global.css          Colours, the typeface, text styles shared by every page
-  styles/home.css            Home's layout and all of its scroll motion
+    index.astro              Home (/): the grey pane, then the index of project cards
+    work/[slug].astro        The template every project page uses (/work/<name>/)
+    thoughts/[...slug].astro The template every Thoughts post uses (the article template)
+    404.astro                "Page not found", in the article template
+    og/thoughts/             The social-share card for each post, drawn at build time
+  content/work/              YOUR PROJECTS live here (one .md file each)
+  content/thoughts/          Thoughts posts (one .md file each)
+  components/
+    BaseHead.astro           Titles, descriptions, social-share tags, fonts, analytics
+    Side.astro               The grey pane (name, bio, contact links) and the masthead bar
+    Article.astro            The article template: back link, label, title, standfirst, pictures, body
+    Frame.astro              A picture, optimised, filling its frame
+  layouts/BaseLayout.astro   The page shell: the pane beside the index or the article
+  consts.ts                  ← bio, contact details, GoatCounter setting
+  styles/global.css          The whole design: type, colours, layout, hover and scroll effects
   assets/images/             Site images (optimised automatically at build)
-  assets/fonts/              Self-hosted Writer and Neue York woff2 (Pangram Pangram)
-public/                      Files served as-is: CV, reel videos, favicon, OG image, robots.txt
+  assets/fonts/              Geist Serif and Geist Mono (self-hosted woff2) and their licence
+public/                      Files served as-is: CV, favicon, OG image, robots.txt, the old reel videos
+docs/redesign-2027/          The design handoff: brief, reference pages, copy, fonts
 ```
 
-The old addresses `/about/`, `/editorial-work/` and `/advertising-work/` redirect to Home and to
-the matching sections of Work.
+The old addresses `/about/`, `/editorial-work/`, `/advertising-work/`, `/work/` and `/thoughts/`
+redirect to Home.
 
 ---
 
-## 9. For developers
+## 10. For developers
 
-- **Stack:** Astro 5 (static output, `output: 'static'`), zero client framework. Small vanilla
-  scripts only (see Motion). `@astrojs/sitemap` for the sitemap.
-- **Design source:** the "Sketch rebuild" page of the Claude Design canvas
-  (https://claude.ai/artifact/K1ihWWgnKJb9zWDwyXXzHP; boards `Sk*`, with `SkSystem` setting out the
-  system): paper `#F8F5D7`, white panels, black ink, one grey, cyan for editorial and magenta for
-  brand work; twenty columns from 900px (margin 8.33% of the window, content stops at 1440px), six
-  on phones. Light theme only.
-- **Fonts:** **PP Writer** Regular Text (and Italic) for statements and prose, **PP Neue York**
-  Normal Medium for titles, copy and labels, **PP Neue York Narrow** Extrabold for emphasis
-  (Pangram Pangram, free for personal use, confirmed with the foundry), self-hosted woff2,
-  `font-display: swap`, Writer and Neue York preloaded. OTF copies in `scripts/fonts/` are for the
-  OG image renderer, which can't read woff2.
-- **Images:** `astro:assets` `<Picture>` via `src/components/Frame.astro` → responsive AVIF/WebP
-  with a JPEG fallback + `srcset`, explicit dimensions, lazy below the fold.
-- **Motion:** CSS transitions triggered by small vanilla scripts — parts and words rise into place
-  as they come up the screen, panels' bars draw in, statements fill in as they're read, Home's last
-  statement holds mid-screen (`src/scripts/site.ts`); the magazines are thrown once with the Web
-  Animations API (`MagStack.astro`); the wheel eases the page on desktops. The reel plays only while
-  on screen, never with reduced motion, with a pause button. Everything is still and visible under
-  `prefers-reduced-motion`, and shown anyway if script hasn't run within 4s.
+- **Stack:** Astro 5 (static output, `output: 'static'`), zero client JavaScript of its own (the
+  only script is GoatCounter, once configured). `@astrojs/sitemap` for the sitemap.
+- **Design source:** the **Redesign 2027** page of the Claude Design canvas
+  (https://claude.ai/artifact/K1ihWWgnKJb9zWDwyXXzHP; boards `Main`, `ATrustBank`, `MainPhone`,
+  `ATrustBankPhone`, `System`). The brief, the boards as standalone pages (`reference/home.html`,
+  `reference/article.html`, `reference/design-system.html`) and their stylesheet are in
+  `docs/redesign-2027/`. Serve the repo root (e.g. `python3 -m http.server`) and open
+  `/docs/redesign-2027/reference/home.html` to compare; their pictures load from `src/assets/images/`.
+- **Stylesheet:** `src/styles/global.css` is `docs/redesign-2027/reference/site.css` ported whole
+  (comments explain every number; don't round or re-derive them), followed by a short block of
+  site additions (picture wrappers, skip link, Markdown extras for Thoughts posts).
+- **Layout:** 1024 and wider, a fixed grey pane (`--side`) beside `.main`, which scrolls alone;
+  under 1024, one scroller (`.app`): the pane as the first screen, then the sticky masthead bar,
+  then the index. Everything in the pane is drawn in `--u`, a hundredth of its width. Breakpoints:
+  2200 (4 columns), 1279 (2), 1023 (one column of pane and index), a phone on its side (3), 599 (1).
+- **Fonts:** **Geist Serif** Regular and **Geist Mono** Regular (Vercel, SIL Open Font License 1.1,
+  from the `geist` package 1.10.0), self-hosted woff2, both preloaded, `font-display: swap`. Two
+  files make four families with `size-adjust` (`--serif` 86%, `--serif-titles` 90%,
+  `--serif-caps` 93.24%, `--mono` 91.3%). One weight, no italic, `font-synthesis: none`. The PP
+  OTFs in `scripts/fonts/` are kept only for the OG image generators (still the 2026 design).
+- **Motion:** CSS only. Pane links, the bio and the name blink on hover (pointers that hover only);
+  under 1024 the home bar's name fades in on a scroll-driven animation
+  (`animation-timeline: scroll(nearest block)`), and the article bar's name fades in on load. None
+  of it runs with `prefers-reduced-motion`.
+- **Images:** `astro:assets` `<Picture>` via `src/components/Frame.astro` → AVIF/WebP with a JPEG
+  fallback + `srcset`, explicit dimensions. The first four cards load eagerly at low priority (so
+  on phones the fonts come first); each hero eagerly with `fetchpriority="high"`; the rest lazily.
+- **Accessibility:** white type on the pane's grey (#BBBBBB) measures 1.9 : 1, below WCAG AA, and
+  axe flags it. It is the design's choice; don't change the colours without the designer.
 - **SEO:** per-page title/description, Open Graph + Twitter tags, canonical URLs on
-  `www.miguel-escobar.com`, JSON-LD `Person` on the home page, `robots.txt`, generated sitemap,
-  a design-matched site card (`public/og-image.png`) and a card per post, drawn at build time
-  (`src/pages/og/thoughts/[slug].png.ts`).
-- **Config knobs:** `src/consts.ts` (contact info, `GOATCOUNTER_CODE`).
-- **Build hook:** `integrations/prune-assets.mjs` deletes the untransformed original images
+  `www.miguel-escobar.com`, JSON-LD `Person` on Home, `BlogPosting` on posts, `robots.txt`, the
+  generated sitemap. The site card (`public/og-image.png`), the per-post cards and the favicon
+  still show the 2026 design.
+- **Config knobs:** `src/consts.ts` (bio, contact info, `GOATCOUNTER_CODE`).
+- **Build hooks:** `integrations/prune-assets.mjs` deletes the untransformed original images
   Astro emits on import but never references, so `dist/` stays lean.
-- **Checks:** `npm run build` then `npm run validate:html` (html-validate). Accessibility was
-  verified with axe-core on the previous design; re-run it after big changes.
+  `integrations/rehype-keep-compounds.mjs` binds a spaced em dash to the word before it; it also
+  wraps hyphenated compounds in `span.nw`, which the 2027 stylesheet leaves free to break.
+- **Checks:** `npm run build` then `npm run validate:html` (html-validate). Re-run axe-core and
+  Lighthouse after big changes.
 
 ### One-off asset scripts (already run; outputs are committed)
-These regenerate the derived assets (with `@resvg/resvg-js`, `fontkit` and `sharp`). You normally
-never need these.
+These regenerate the derived assets (with `@resvg/resvg-js`, `fontkit` and `sharp`). They still
+draw the 2026 design.
 
 ```bash
-npm run assets:og            # public/og-image.png (1200×630: Home's masthead — rule, name, dateline, deck)
-npm run assets:icons         # favicon.svg/.png + apple-touch-icon.png: a circle in the site's butter paper (#F8F5D7)
+npm run assets:og            # public/og-image.png (1200×630)
+npm run assets:icons         # favicon.svg/.png + apple-touch-icon.png
 ```
 
 ### Note on `npm audit`
