@@ -1,6 +1,7 @@
 ---
 // The pictures, carousels and videos after an article's body (a project's
-// `media` list), each at its own shape, with an optional credit underneath.
+// `media` list), each at its own shape, over a caption row (a credit, a
+// carousel's arrows, or blank) so every item takes the same space below.
 import { Picture } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import type { Media } from '../lib/media';
@@ -42,7 +43,7 @@ const w = (img: ImageMetadata) => [...new Set([...widths.filter((x) => x < img.w
           <div class="art-pic">
             <Picture src={m.image} alt={m.alt} formats={['avif', 'webp']} fallbackFormat="jpeg" quality={82} widths={w(m.image)} sizes={sizes} loading="lazy" decoding="async" />
           </div>
-          {m.credit && <figcaption class="art-cap mono"><span>{m.credit}</span></figcaption>}
+          {m.credit ? <figcaption class="art-cap mono"><span>{m.credit}</span></figcaption> : <div class="art-cap" aria-hidden="true" />}
         </figure>
       ) : (
         <figure class="art-fig">
