@@ -18,7 +18,7 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
 const TITLE = 'Miguel Escobar — Editor and Writer for Tech Communications in Singapore';
 const DESCRIPTION =
   'Former magazine editor and agency creative in Singapore, now moving into tech and open to work. Copy and editorial for Trust Bank, IMDA, Esquire and the NBA.';
-const schema = homeNodes(projects.map(({ id, data }) => ({ url: `/work/${id}/`, name: data.title })));
+const schema = homeNodes(projects.map(({ id, data }) => ({ url: `/work/${id}/`, name: data.cardTitle ?? data.title })));
 
 const SIZES =
   '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 36vw, (min-width: 2200px) 18vw, 23vw';
@@ -41,7 +41,7 @@ const SIZES =
             />
           </span>
           <span class="kicker mono">{data.kicker}</span>
-          <h2 class="card-title">{data.title}</h2>
+          <h2 class="card-title">{data.cardTitle ?? data.title}</h2>
           <p class="card-desc">{data.summary}</p>
           <span class="tags">
             {data.tags.map((t) => (
