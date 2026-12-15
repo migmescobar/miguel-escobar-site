@@ -173,19 +173,20 @@ h1,h2,p,figure{margin:0}
 .car-nav button{font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
 .car-nav button:disabled{color:var(--slot);cursor:default}
 .car-nav button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
-/* Under 1024, on Home: a scroll cue in the grey below the contact links, a white
-   pill outline (1px, as the rules) with a dot that drops and fades, over and
-   over; still for readers who ask for reduced motion. Centred in the space
-   between the links and the foot of the first screen; a tap goes to the work. */
+/* Under 1024, on Home: a scroll cue between the two columns of contact links,
+   a white pill outline (1px, as the rules) with a dot that drops and fades, over
+   and over; still for readers who ask for reduced motion. To make room, the links
+   and their rule widen to half the usual margin, and the columns become equal
+   halves either side of the cue, so it sits on the pane's centre line, level with
+   the middle of the two rows. A tap goes to the work. */
 .cue{display:none}
 @media (max-width:1023px){
-.is-home .side-top{position:relative}
-.is-home .cue{display:block;position:absolute;left:50%;bottom:calc(9.1667 * var(--u) - 12px);width:16px;height:24px;margin-left:-8px;border:1px solid var(--paper);border-radius:8px}
-.cue::after{content:"";position:absolute;inset:-12px -14px}
+.is-home .rule-links{margin:0 calc(var(--m) / 2)}
+.is-home .links{grid-template-columns:minmax(0,1fr) 16px minmax(0,1fr);column-gap:calc(2 * var(--u));margin-left:calc(var(--m) / 2);margin-right:calc(var(--m) / 2)}
+.is-home .cue{display:block;position:relative;grid-column:2;grid-row:1 / span 2;align-self:center;width:16px;height:24px;border:1px solid var(--paper);border-radius:8px}
+.cue::after{content:"";position:absolute;inset:-6px -4px}
 .cue-dot{position:absolute;left:50%;top:5px;width:2px;height:5px;margin-left:-1px;border-radius:1px;background:var(--paper)}
 #work{scroll-margin-top:calc(14px * .662 + 2 * var(--bpad) - 40px)}
 }
-/* A phone on its side leaves too little grey under the links for it. */
-@media (max-width:1023px) and (max-height:480px){.is-home .cue{display:none}}
 @keyframes cue-drop{0%{opacity:0;transform:translateY(0)}20%{opacity:1}70%{opacity:1;transform:translateY(7px)}100%{opacity:0;transform:translateY(9px)}}
 @media (prefers-reduced-motion:no-preference){.cue-dot{animation:cue-drop 1.8s cubic-bezier(.4,0,.2,1) infinite}}
