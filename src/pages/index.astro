@@ -25,7 +25,7 @@ const SIZES =
 ---
 
 <BaseLayout title={TITLE} description={DESCRIPTION} schema={schema} home>
-  <section class="grid" aria-label="Some work">
+  <section class="grid" id="work" aria-label="Some work">
     {
       projects.map(({ id, data }, i) => (
         <a class="card" href={`/work/${id}/`}>

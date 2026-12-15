@@ -33,6 +33,7 @@ const Mast = home ? 'h1' : 'div';
       }
       <span class="sr" role="status" aria-live="polite"></span>
     </nav>
+    {home && <a class="cue" href="#work" aria-hidden="true" tabindex="-1"><span class="cue-dot"></span></a>}
   </div>
   {
     home ? (
