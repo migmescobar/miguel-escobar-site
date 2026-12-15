@@ -61,3 +61,23 @@ const WIDTHS = [480, 640, 840, 1280, 1680];
   {(hero || hasBody) && <div class="art-rule art-end" aria-hidden="true" />}
 </article>
 
+<script>
+  // YouTube films in the body (see .yt in global.css): swap the still for the
+  // player on the first press, so YouTube loads only for readers who play.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-yt]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = `https://www.youtube-nocookie.com/embed/${a.dataset.yt}?autoplay=1&rel=0`;
+      f.title = a.dataset.title ?? 'YouTube video';
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      const box = document.createElement('div');
+      box.className = 'yt-frame';
+      box.append(f);
+      a.replaceWith(box);
+      f.focus();
+    });
+  });
+</script>
