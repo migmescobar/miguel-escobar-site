@@ -6,6 +6,7 @@ import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Article from '../../components/Article.astro';
 import { parseTitleParts, plainTitle } from '../../utils/postTitle';
+import { postNodes } from '../../lib/seo';
 
 export async function getStaticPaths() {
   // Drafts are excluded here too, so a draft never gets a built page.
@@ -24,6 +25,15 @@ const titlePlain = plainTitle(post.data.title);
 const SUFFIX = ' — Miguel Escobar';
 const pageTitle = (titlePlain + SUFFIX).length <= 60 ? `${titlePlain}${SUFFIX}` : titlePlain;
 
+const image = `/og/thoughts/${post.id}.jpg`;
+const schema = postNodes({
+  url: `/thoughts/${post.id}/`,
+  title: titlePlain,
+  description: post.data.description,
+  published: dateISO,
+  image,
+});
+
 const hero = post.data.heroImage
   ? { image: post.data.heroImage, alt: post.data.heroAlt ?? titlePlain }
   : undefined;
@@ -34,8 +44,9 @@ const hero = post.data.heroImage
   description={post.data.description}
   type="article"
   publishedTime={dateISO}
-  articleHeadline={titlePlain}
-  image={`/og/thoughts/${post.id}.png`}
+  image={image}
+  imageAlt={`Thoughts: ${titlePlain}`}
+  schema={schema}
 >
   <Article kicker="Thoughts" standfirst={post.data.description} hero={hero}>
     <Fragment slot="title">{parseTitleParts(post.data.title).map((p) => (p.em ? <em>{p.text}</em> : p.text))}</Fragment>

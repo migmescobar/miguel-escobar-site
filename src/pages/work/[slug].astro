@@ -3,6 +3,7 @@
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Article from '../../components/Article.astro';
+import { projectNodes } from '../../lib/seo';
 
 export async function getStaticPaths() {
   const projects = await getCollection('work');
@@ -13,9 +14,28 @@ const { entry } = Astro.props;
 const { data } = entry;
 const { Content } = await render(entry);
 const hasBody = (entry.body ?? '').trim().length > 0;
+
+// Share card: the pane beside the hero (src/pages/og/work/[slug].jpg.ts).
+const image = `/og/work/${entry.id}.jpg`;
+const schema = projectNodes({
+  url: `/work/${entry.id}/`,
+  title: data.title,
+  summary: data.summary,
+  standfirst: data.standfirst,
+  kicker: data.kicker,
+  tags: data.tags,
+  image,
+});
 ---
 
-<BaseLayout title={`${data.title} — Miguel Escobar`} description={data.summary}>
+<BaseLayout
+  title={`${data.title} — Miguel Escobar`}
+  description={data.summary}
+  type="article"
+  image={image}
+  imageAlt={`${data.title}. ${data.hero.alt}`}
+  schema={schema}
+>
   <Article kicker={data.kicker} standfirst={data.standfirst} hero={data.hero} inline={data.inline} hasBody={hasBody}>
     <Fragment slot="title">{data.title}</Fragment>
     <Content />

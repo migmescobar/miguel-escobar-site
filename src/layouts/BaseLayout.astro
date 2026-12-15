@@ -9,10 +9,11 @@ interface Props {
   title: string;
   description: string;
   image?: string;
+  imageAlt?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
-  personSchema?: boolean;
-  articleHeadline?: string;
+  /** The page's own JSON-LD nodes (src/lib/seo.ts). */
+  schema?: object[];
   /** Keep this page out of search results (the 404). */
   noindex?: boolean;
   /** Home: the name is the <h1>, and the bar's name fades in on scroll. */

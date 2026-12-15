@@ -1,96 +1,83 @@
-// Generate the 1200x630 Open Graph card. Run: npm run assets:og
+// Draw the share images. Run: npm run assets:og
 //
-// The card is Home's masthead in miniature (the sketch rebuild, board SkHome):
-// butter paper, the nav's hairline across the top, the name in Writer capitals
-// fitted edge to edge under it, the dateline, and the deck in its white box with
-// the heavy black frame, centred below.
-import { Resvg } from '@resvg/resvg-js';
-import { openSync } from 'fontkit';
-import { writeFileSync, mkdirSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
+//   public/og-image.png            1200×630: the site's card for links to Home
+//                                  (and any page without its own card)
+//   docs/brand/linkedin-banner.png 1584×396: a LinkedIn background photo, without
+//                                  the name (LinkedIn sets it under the banner)
+//
+// Both are the grey pane (Redesign 2027) laid out wide: white on #BBBBBB, the
+// name in Geist Serif capitals with the site's kerning, a 1px rule with the bio
+// set left beneath it, its capitals 4.5/6 of the bio's size under the rule, as
+// in the pane. The bio comes from src/consts.ts.
+import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
+import { COLORS, SERIF, MONO, ADJ, CAP, nameSvg, linesSvg, wrapBalanced, width, render } from './lib/cards.mjs';
 
-const root = path.dirname(fileURLToPath(import.meta.url)) + '/..';
-const fonts = path.join(root, 'scripts/fonts');
-const outDir = path.join(root, 'public');
-mkdirSync(outDir, { recursive: true });
+const root = process.cwd();
+const consts = readFileSync(path.join(root, 'src/consts.ts'), 'utf8');
+const pick = (key) => JSON.parse(`"${consts.match(new RegExp(`${key}: '([^']*)'`))[1]}"`);
+const BIO = `${pick('text')} ${pick('status')}`;
+const white = COLORS.paper;
 
-// resvg's font loader only reads OTF/TTF — handing it a woff2 renders a
-// silently blank image — and it matches fonts by internal family name.
-const SERIF_OTF = path.join(fonts, 'PPWriter-RegularText.otf');
-const SANS_OTF = path.join(fonts, 'PPNeueYork-NormalMedium.otf');
-const serif = openSync(SERIF_OTF);
-const sans = openSync(SANS_OTF);
-const SERIF = serif.familyName;
-const SANS = sans.familyName;
+// ── Open Graph card, 1200×630 ───────────────────────────────────────────────
+{
+  const W = 1200;
+  const H = 630;
+  const M = 56; // the card's margin
+  // The name at the pane's proportions: 16.67u with u = 8.
+  const nf = (8 * 50) / 3;
+  const name = nameSvg({ left: M, top: M, size: nf });
 
-const PAPER = '#F8F5D7';
-const WHITE = '#FFFFFF';
-const INK = '#000000';
+  // The bio: three even lines, set left on its rule, at the foot on the right.
+  const bf = 40;
+  const bEm = bf * ADJ.text;
+  const lines = wrapBalanced(SERIF, BIO, bEm, 600);
+  const bioW = Math.max(...lines.map((l) => width(SERIF, l, bEm)));
+  const bioX = W - M - bioW;
+  const lastBase = H - M;
+  const firstBase = lastBase - (lines.length - 1) * 1.2 * bf;
+  const rule = firstBase - CAP * bEm - (4.5 / 6) * bf;
 
-const W = 1200;
-const H = 630;
-const PAD = 56;
-const INNER = W - PAD * 2;
-const CAP = 0.71; // Writer's and Neue York's cap height, in em
+  // The address, in the links' mono capitals, on the bio's last baseline.
+  const lEm = 18 * ADJ.mono;
 
-const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-
-/** Width of a string in em in a font, including SVG letter-spacing (applied per glyph). */
-const emWidth = (font, s, lsEm) => font.layout(s).advanceWidth / font.unitsPerEm + lsEm * s.length;
-
-// ── The nav's hairline ──────────────────────────────────────────────────────
-const ruleY = PAD;
-
-// ── The name: Writer capitals at the display tracking, fitted to the measure ─
-const NAME = 'MIGUEL ESCOBAR';
-const NAME_LS = -0.05;
-const nameSize = (INNER / emWidth(serif, NAME, NAME_LS)) * 0.998;
-const nameBaseline = ruleY + 0.2 * nameSize + nameSize * CAP;
-const nameX = PAD - 0.03 * nameSize; // the site's optical margin for the M
-
-// ── The dateline, as the site sets it from tablets up: 12px capitals, scaled ─
-const LABEL = 17;
-const labelBaseline = nameBaseline + 0.3 * nameSize - 0.125 * nameSize + LABEL * CAP;
-
-// ── The deck: Neue York in three lines, centred in its framed white box ─────
-const DECK = ['Editorial instincts and', 'creative acuity for', 'work that illuminates'];
-const DECK_SIZE = 38;
-const DECK_LH = DECK_SIZE * 1.25;
-const FRAME = 6;
-const deckW = Math.max(...DECK.map((l) => emWidth(sans, l, 0) * DECK_SIZE));
-const boxW = deckW + 2 * 1.25 * DECK_SIZE + 2 * FRAME;
-const padY = (1.25 - 0.268) * DECK_SIZE;
-const boxH = DECK.length * DECK_LH - (DECK_LH - DECK_SIZE * CAP) + 2 * padY + 2 * FRAME;
-const free = H - PAD - (labelBaseline + 24);
-const boxY = labelBaseline + 24 + (free - boxH) / 2;
-const boxX = (W - boxW) / 2;
-const deckFirst = boxY + FRAME + padY + DECK_SIZE * CAP;
-
-const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
-  <rect width="${W}" height="${H}" fill="${PAPER}"/>
-  <rect x="${PAD}" y="${ruleY}" width="${INNER}" height="1" fill="${INK}"/>
-
-  <text x="${nameX.toFixed(1)}" y="${nameBaseline.toFixed(1)}" font-family="${SERIF}" font-size="${nameSize.toFixed(2)}"
-        letter-spacing="${(NAME_LS * nameSize).toFixed(2)}" fill="${INK}">${esc(NAME)}</text>
-
-  <text x="${PAD}" y="${labelBaseline.toFixed(1)}" font-family="${SANS}" font-size="${LABEL}" fill="${INK}">SINGAPORE</text>
-  <text x="${W - PAD}" y="${labelBaseline.toFixed(1)}" text-anchor="end" font-family="${SANS}" font-size="${LABEL}" fill="${INK}">MIGUEL-ESCOBAR.COM</text>
-
-  <rect x="${(boxX + FRAME / 2).toFixed(1)}" y="${(boxY + FRAME / 2).toFixed(1)}" width="${(boxW - FRAME).toFixed(1)}" height="${(boxH - FRAME).toFixed(1)}"
-        fill="${WHITE}" stroke="${INK}" stroke-width="${FRAME}"/>
-  ${DECK.map(
-    (l, i) =>
-      `<text x="${W / 2}" y="${(deckFirst + i * DECK_LH).toFixed(1)}" text-anchor="middle" font-family="${SANS}" font-size="${DECK_SIZE}" fill="${INK}">${esc(l)}</text>`
-  ).join('\n  ')}
+  const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+<rect width="${W}" height="${H}" fill="${COLORS.pane}"/>
+${name}
+<rect x="${bioX.toFixed(2)}" y="${rule.toFixed(2)}" width="${bioW.toFixed(2)}" height="1" fill="${white}"/>
+${linesSvg({ lines, family: SERIF, em: bEm, x: bioX, y: firstBase, leading: 1.2 * bf, fill: white })}
+${linesSvg({ lines: ['WWW.MIGUEL-ESCOBAR.COM'], family: MONO, em: lEm, x: M, y: lastBase, leading: 0, fill: white, underline: true })}
 </svg>`;
+  writeFileSync(path.join(root, 'public/og-image.png'), render(svg, W));
+  console.log(`Wrote public/og-image.png (${W}×${H}); bio in ${lines.length} lines`);
+}
 
-const png = new Resvg(svg, {
-  fitTo: { mode: 'width', value: W },
-  font: { fontFiles: [SERIF_OTF, SANS_OTF], loadSystemFonts: false, defaultFontFamily: SERIF },
-})
-  .render()
-  .asPng();
+// ── LinkedIn banner, 1584×396, no name ───────────────────────────────────────
+// LinkedIn lays the profile photo over the lower left, so the words keep to the
+// right: the bio in the card's three lines, its rule over it, centred on the
+// height and as far from the right edge as the card's margin is from the foot.
+{
+  const W = 1584;
+  const H = 396;
+  const bf = 44;
+  const bEm = bf * ADJ.text;
+  const lines = wrapBalanced(SERIF, BIO, bEm, 660);
+  const bioW = Math.max(...lines.map((l) => width(SERIF, l, bEm)));
+  const right = 96;
+  const bioX = W - right - bioW;
+  const gap = (4.5 / 6) * bf;
+  const measure = bioW;
+  // Centre the ink: from the rule to the last baseline.
+  const blockH = 1 + gap + CAP * bEm + (lines.length - 1) * 1.2 * bf;
+  const rule = (H - blockH) / 2;
+  const firstBase = rule + 1 + gap + CAP * bEm;
 
-writeFileSync(path.join(outDir, 'og-image.png'), png);
-console.log(`Wrote public/og-image.png (${W}x${H}) — name fitted at ${nameSize.toFixed(1)}px`);
+  const svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">
+<rect width="${W}" height="${H}" fill="${COLORS.pane}"/>
+<rect x="${bioX.toFixed(2)}" y="${rule.toFixed(2)}" width="${measure.toFixed(2)}" height="1" fill="${white}"/>
+${linesSvg({ lines, family: SERIF, em: bEm, x: bioX, y: firstBase, leading: 1.2 * bf, fill: white })}
+</svg>`;
+  mkdirSync(path.join(root, 'docs/brand'), { recursive: true });
+  writeFileSync(path.join(root, 'docs/brand/linkedin-banner.png'), render(svg, W));
+  console.log(`Wrote docs/brand/linkedin-banner.png (${W}×${H}); bio in ${lines.length} lines: ${lines.join(' / ')}`);
+}

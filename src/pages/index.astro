@@ -4,7 +4,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Frame from '../components/Frame.astro';
-import { SITE_DESCRIPTION } from '../consts';
+import { homeNodes } from '../lib/seo';
 
 const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.data.order);
 
@@ -13,11 +13,18 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
 // The first four cards load eagerly (on screen beside the pane from 1024), but at
 // low priority: under 1024 they sit below the pane's first screen, and the fonts
 // the pane's text waits on must arrive first.
+// Search titles and descriptions: who, what and where, in the words of the bio
+// and the work (search engines cut titles near 60 characters, descriptions near 160).
+const TITLE = 'Miguel Escobar — Writer, Editor and Copywriter in Singapore';
+const DESCRIPTION =
+  'Former magazine editor and agency creative in Singapore, now moving into tech and open to work. Copy and editorial for Trust Bank, IMDA, Esquire and the NBA.';
+const schema = homeNodes(projects.map(({ id, data }) => ({ url: `/work/${id}/`, name: data.title })));
+
 const SIZES =
   '(max-width: 599px) 100vw, (max-width: 1023px) 50vw, (max-width: 1279px) 36vw, (min-width: 2200px) 18vw, 23vw';
 ---
 
-<BaseLayout title="Miguel Escobar — Some work" description={SITE_DESCRIPTION} personSchema home>
+<BaseLayout title={TITLE} description={DESCRIPTION} schema={schema} home>
   <section class="grid" aria-label="Some work">
     {
       projects.map(({ id, data }, i) => (
