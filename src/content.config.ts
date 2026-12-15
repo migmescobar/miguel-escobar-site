@@ -65,21 +65,29 @@ const work = defineCollection({
         .extend({ kind: z.enum(['cover', 'contain']) })
         .nullable()
         .default(null),
-      // Pictures and videos after the body, in order, each at its own shape.
-      // A picture: { image, alt }. A video in public/media/: { video, poster,
-      // label } with paths from the site root; loop: true plays it muted on a
-      // loop, like a GIF, otherwise it waits for play with sound.
+      // Pictures, carousels and videos after the body, in order, each at its
+      // own shape. A picture: { image, alt }. A carousel: { carousel: [pictures],
+      // label }. A video in public/media/: { video, poster, label } with paths
+      // from the site root; autoplay: true plays it muted while on screen, loop:
+      // true also repeats it with no controls, like a GIF. Each takes a credit.
       media: z
         .array(
           z.union([
-            z.object({ image: image(), alt: z.string() }),
+            z.object({ image: image(), alt: z.string(), credit: z.string().optional() }),
+            z.object({
+              carousel: z.array(z.object({ image: image(), alt: z.string() })).min(2),
+              label: z.string(),
+              credit: z.string().optional(),
+            }),
             z.object({
               video: z.string(),
               poster: z.string(),
               label: z.string(),
               width: z.number().default(1920),
               height: z.number().default(1080),
+              autoplay: z.boolean().default(false),
               loop: z.boolean().default(false),
+              credit: z.string().optional(),
             }),
           ]),
         )
