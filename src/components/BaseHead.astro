@@ -99,6 +99,24 @@ const jsonLd = noindex ? null : graph(schema);
 <meta name="twitter:image" content={ogImage} />
 <meta name="twitter:image:alt" content={imageAlt} />
 
+<!-- The bio types itself in once a visit (Side.astro). Decided here, before the
+     first paint, so the bio never shows whole and then vanishes. If the typing
+     script hasn't started within 3s, the bio shows anyway. -->
+<script is:inline>
+  (function () {
+    var d = document.documentElement;
+    try {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches || sessionStorage.getItem('bio-typed')) return;
+    } catch (e) {
+      return;
+    }
+    d.classList.add('ty');
+    setTimeout(function () {
+      if (!d.classList.contains('ty-run')) d.classList.remove('ty');
+    }, 3000);
+  })();
+</script>
+
 {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 {GOATCOUNTER_READY && import.meta.env.PROD && (

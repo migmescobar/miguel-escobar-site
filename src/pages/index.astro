@@ -15,7 +15,7 @@ const projects = (await getCollection('work')).sort((a, b) => a.data.order - b.d
 // the pane's text waits on must arrive first.
 // Search titles and descriptions: who, what and where, in the words of the bio
 // and the work (search engines cut titles near 60 characters, descriptions near 160).
-const TITLE = 'Miguel Escobar — Writer, Editor and Copywriter in Singapore';
+const TITLE = 'Miguel Escobar — Editor and Writer for Tech Communications in Singapore';
 const DESCRIPTION =
   'Former magazine editor and agency creative in Singapore, now moving into tech and open to work. Copy and editorial for Trust Bank, IMDA, Esquire and the NBA.';
 const schema = homeNodes(projects.map(({ id, data }) => ({ url: `/work/${id}/`, name: data.title })));

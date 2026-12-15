@@ -352,8 +352,9 @@ redirect to Home.
 
 ## 10. For developers
 
-- **Stack:** Astro 5 (static output, `output: 'static'`), zero client JavaScript of its own (the
-  only script is GoatCounter, once configured). `@astrojs/sitemap` for the sitemap.
+- **Stack:** Astro 5 (static output, `output: 'static'`), no client framework. One small script
+  of its own, in `src/components/Side.astro` (the bio's typing, the email link's copy), plus
+  GoatCounter once configured. `@astrojs/sitemap` for the sitemap.
 - **Design source:** the **Redesign 2027** page of the Claude Design canvas
   (https://claude.ai/artifact/K1ihWWgnKJb9zWDwyXXzHP; boards `Main`, `ATrustBank`, `MainPhone`,
   `ATrustBankPhone`, `System`). The brief, the boards as standalone pages (`reference/home.html`,
@@ -362,7 +363,8 @@ redirect to Home.
   `/docs/redesign-2027/reference/home.html` to compare; their pictures load from `src/assets/images/`.
 - **Stylesheet:** `src/styles/global.css` is `docs/redesign-2027/reference/site.css` ported whole
   (comments explain every number; don't round or re-derive them), followed by a short block of
-  site additions (picture wrappers, skip link, Markdown extras for Thoughts posts).
+  site additions (picture wrappers, Markdown extras for Thoughts posts, the article rules, the
+  bio's typing and cursor).
 - **Layout:** 1024 and wider, a fixed grey pane (`--side`) beside `.main`, which scrolls alone;
   under 1024, one scroller (`.app`): the pane as the first screen, then the sticky masthead bar,
   then the index. Everything in the pane is drawn in `--u`, a hundredth of its width. Breakpoints:
@@ -373,10 +375,16 @@ redirect to Home.
   `--serif-caps` 93.24%, `--mono` 91.3%). One weight, no italic, `font-synthesis: none`.
   `scripts/fonts/` holds TTF copies of the same two files, decompressed unchanged, for the image
   renderer (resvg reads no woff2).
-- **Motion:** CSS only. Pane links, the bio and the name blink on hover (pointers that hover only);
+- **Motion:** The bio types itself in once a visit (`sessionStorage`), only where it is on
+  screen: the text still to come is laid out but transparent, so its six lines never move, and
+  screen readers have it whole throughout. A text cursor stays at its end and blinks. A class set
+  in `BaseHead.astro` before the first paint hides the untyped text; it lifts after 3s if the
+  script never starts. Pane links and the name blink on hover (pointers that hover only);
   under 1024 the home bar's name fades in on a scroll-driven animation
   (`animation-timeline: scroll(nearest block)`), and the article bar's name fades in on load. None
-  of it runs with `prefers-reduced-motion`.
+  of it runs with `prefers-reduced-motion`: the bio shows whole, the cursor still.
+- **Email link:** a click copies the address and shows "Email copied" in its place for 1.6s
+  (announced to screen readers); where the clipboard is unavailable it opens `mailto:` as before.
 - **Images:** `astro:assets` `<Picture>` via `src/components/Frame.astro` → AVIF/WebP with a JPEG
   fallback + `srcset`, explicit dimensions. The first four cards load eagerly at low priority (so
   on phones the fonts come first); each hero eagerly with `fetchpriority="high"`; the rest lazily.
