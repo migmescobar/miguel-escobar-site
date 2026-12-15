@@ -49,23 +49,23 @@ h1,h2,p,figure{margin:0}
 .bar{display:none}
 /* Everything in the pane blinks while hovered: on for half a beat, off for half. The bio's rule blinks with it, since it is too thin to hover alone. */
 @keyframes pane-blink{50%{opacity:0}}
-@media (hover:hover) and (prefers-reduced-motion:no-preference){.side .bl:hover,.side .bio:hover,.side-top:has(.bio:hover) .rule-bio,.mast-link:hover .mast-name{animation:pane-blink .8s step-end infinite}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.side .bl:hover,.mast-link:hover .mast-name{animation:pane-blink .8s step-end infinite}}
 .main{flex:1 1 0;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:0;padding:var(--pad) var(--pad) max(0px,calc(var(--pad) - var(--rowgap)))}
 .card{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
 .card-media{display:block;aspect-ratio:371/520;overflow:hidden;background:var(--slot)}
 .card-media img,.art-media img{width:100%;height:100%;object-fit:cover}
 /* Kickers: one label per project, tracked 8%. Card titles are 7% of the card's width, from 20 to 24, so they keep one proportion to the card in every layout. */
-.kicker{display:block;width:fit-content;margin-top:30px;font-size:8px;letter-spacing:.08em;text-wrap:balance}
-.card-title{margin-top:15px;font-family:var(--serif-titles);font-size:clamp(20px,7cqi,24px);line-height:1.33;line-height:round(1.33em,1px);font-weight:400;text-wrap:balance}
-.card-desc{margin-top:10px;font-size:clamp(15px,.8333vw,16px);line-height:1.33;line-height:round(1.33em,1px);text-wrap:pretty}
-.tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:20px 0 var(--rowgap)}
+.kicker{display:block;width:fit-content;margin-top:27px;font-size:8px;letter-spacing:.08em;text-wrap:balance}
+.card-title{margin-top:13px;font-family:var(--serif-titles);font-size:clamp(20px,7cqi,24px);line-height:1.33;line-height:round(1.33em,1px);font-weight:400;text-wrap:balance}
+.card-desc{margin-top:8px;font-size:clamp(15px,.8333vw,16px);line-height:1.33;line-height:round(1.33em,1px);text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:17px 0 var(--rowgap)}
 .tag{display:inline-flex;align-items:center;height:16px;padding:0 10px;border:.5px solid var(--grey);border-radius:8px;color:var(--grey);font-size:8px}
 @supports (text-box:trim-both cap alphabetic){.tag{display:inline-block;padding:calc((15px - 1cap) / 2) 10px;line-height:1;white-space:nowrap;text-box:trim-both cap alphabetic}}
 .card:focus-visible .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
 @media (hover:hover){.card:hover .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
 .art{--span:8;--body:clamp(18px,1.1458vw,22px);width:min(840px,calc((100% - 2 * var(--pad) - 11 * var(--gap)) / 12 * var(--span) + (var(--span) - 1) * var(--gap)));margin:0 auto;padding:var(--pad) 0}
-.back{display:block;width:fit-content;font-size:12px;color:var(--grey)}
+.back{display:block;width:fit-content;font-size:10px;letter-spacing:.08em;color:var(--grey)}
 @media (hover:hover){.back:hover{color:var(--ink)}}
 .art-kicker{width:fit-content;margin-top:clamp(36px,3.5417vw,68px);letter-spacing:.08em;text-wrap:balance}
 .art-title{margin-top:clamp(14px,1.0417vw,20px);font-family:var(--serif-titles);font-size:clamp(34px,3.125vw,60px);line-height:1.2;line-height:round(1.2em,1px);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
@@ -125,9 +125,6 @@ h1,h2,p,figure{margin:0}
 /* Pictures come from astro:assets as <picture>; it steps aside so the <img> fills its frame. */
 .card-media picture,.art-media picture{display:contents}
 
-/* A skip link for keyboard users: off screen until focused. */
-.skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;text-transform:uppercase}
-.skip-link:focus{left:8px;top:8px}
 
 /* rehype-keep-compounds still wraps hyphenated compounds in span.nw, but they are left to break at
    the hyphen: the boards set "financial-/services" that way, and holding them together leaves short lines. */
@@ -140,3 +137,23 @@ h1,h2,p,figure{margin:0}
 .art-body blockquote{margin:1.5em 0 0;padding-left:1em;border-left:1px solid var(--ink)}
 .art-body hr{margin:1.5em 0 0;border:0;border-top:.5px solid var(--ink)}
 .art-body img{width:100%;height:auto;margin-top:1.5em}
+
+/* Article rules, centred and short: a .75px grey line between the standfirst and the hero, the
+   space above it the standfirst-to-hero gap; a .5px ink line closing the article, as far below the
+   last part as the inline picture sits below the body. */
+.art-rule{width:96px;margin:0 auto}
+.art-rule-intro{height:.75px;margin-top:clamp(28px,2.0833vw,40px);background:var(--pane)}
+.art-end{height:.5px;margin-top:clamp(56px,5.7292vw,110px);background:var(--ink)}
+
+/* The bio types itself in once a visit (src/components/Side.astro). While it types, the words still
+   to come are laid out but transparent, so the six lines never move, and screen readers have the
+   whole bio from the start. A text cursor follows the typing and blinks once it is done. */
+.ty .bio{color:transparent}
+.ty .bio .ty-on,.ty .bio .caret{color:var(--paper)}
+.caret{position:relative}
+.caret::after{content:"";position:absolute;left:.06em;top:.02em;width:.065em;height:1.06em;background:currentColor}
+@keyframes caret-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.caret::after{animation:caret-blink 1.06s step-end infinite}.ty .caret::after{animation:none}}
+
+/* The email link copies the address; its confirmation is announced from here. */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

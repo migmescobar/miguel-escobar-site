@@ -4,7 +4,7 @@
 // pages in docs/redesign-2027/reference/. On Home the name is the page's <h1>
 // and the bar, which repeats it, is hidden from assistive tech and the tab
 // order; on articles the name is a plain link and the bar is the way home.
-import { BIO, CONTACT_LINKS } from '../consts';
+import { BIO, CONTACT, CONTACT_LINKS } from '../consts';
 
 interface Props {
   home?: boolean;
@@ -24,11 +24,14 @@ const Mast = home ? 'h1' : 'div';
         CONTACT_LINKS.map(({ label, href, newTab }) =>
           newTab ? (
             <a class="bl" href={href} target="_blank" rel="noopener">{label}</a>
+          ) : href.startsWith('mailto:') ? (
+            <a class="bl" href={href} data-copy={CONTACT.email} title="Copy email address">{label}</a>
           ) : (
             <a class="bl" href={href}>{label}</a>
           ),
         )
       }
+      <span class="sr" role="status" aria-live="polite"></span>
     </nav>
   </div>
   {
@@ -39,3 +42,99 @@ const Mast = home ? 'h1' : 'div';
     )
   }
 </aside>
+
+<script>
+  // ── The bio types itself in ──────────────────────────────────────────────
+  // Once a visit (sessionStorage), and only where the bio is on screen. Every
+  // text run in it becomes a typed part and a part still to come, with the
+  // cursor between them; the part to come stays laid out but transparent
+  // (global.css, .ty), so the lines never move. When the typing ends the
+  // cursor stays and blinks. With reduced motion, or on a later page of the
+  // visit, the bio shows whole with its cursor (still, under reduced motion).
+  // BaseHead.astro sets .ty before the first paint when the bio is to type.
+  const root = document.documentElement;
+  const bio = document.querySelector<HTMLElement>('.bio');
+  if (bio) {
+    const caret = document.createElement('span');
+    caret.className = 'caret';
+    caret.setAttribute('aria-hidden', 'true');
+
+    if (!root.classList.contains('ty') || bio.getClientRects().length === 0) {
+      // Not typing here (an article on a phone has no pane): show it whole.
+      root.classList.remove('ty');
+      bio.append(caret);
+    } else {
+      root.classList.add('ty-run');
+      const texts: Text[] = [];
+      const walker = document.createTreeWalker(bio, NodeFilter.SHOW_TEXT);
+      while (walker.nextNode()) texts.push(walker.currentNode as Text);
+      const runs = texts.map((t) => {
+        const on = document.createElement('span');
+        const off = document.createElement('span');
+        on.className = 'ty-on';
+        off.textContent = t.data;
+        t.replaceWith(on, off);
+        return { on, off };
+      });
+      runs[0].on.after(caret);
+
+      let r = 0;
+      const step = () => {
+        while (r < runs.length && !runs[r].off.textContent) r++;
+        if (r >= runs.length) {
+          // Done: put the plain text back, the cursor at the end.
+          for (const { on, off } of runs) {
+            off.remove();
+            on.replaceWith(...on.childNodes);
+          }
+          bio.normalize();
+          bio.append(caret);
+          root.classList.remove('ty', 'ty-run');
+          try {
+            sessionStorage.setItem('bio-typed', '1');
+          } catch {}
+          return;
+        }
+        const { on, off } = runs[r];
+        const ch = off.textContent![0];
+        off.textContent = off.textContent!.slice(1);
+        on.textContent += ch;
+        on.after(caret);
+        // Quick and even, a touch uneven like a hand; a beat after a stop.
+        const delay = ch === '.' ? 180 : ch === ',' ? 90 : 22 + Math.random() * 16;
+        setTimeout(step, delay);
+      };
+      document.fonts.ready.then(() => setTimeout(step, 250));
+    }
+  }
+
+  // ── The email address copies itself ─────────────────────────────────────
+  // A click copies the address and says so in the link's place for a moment;
+  // where the clipboard can't be reached, the link opens the mail app as before.
+  const status = document.querySelector<HTMLElement>('.links .sr');
+  for (const a of document.querySelectorAll<HTMLAnchorElement>('a[data-copy]')) {
+    const label = a.textContent;
+    let timer: number | undefined;
+    a.addEventListener('click', async (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      try {
+        await navigator.clipboard.writeText(a.dataset.copy!);
+      } catch {
+        window.location.href = a.href;
+        return;
+      }
+      a.style.minWidth = `${a.getBoundingClientRect().width}px`;
+      a.style.textAlign = 'center';
+      a.textContent = 'Email copied';
+      if (status) status.textContent = 'Email address copied to the clipboard';
+      clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        a.textContent = label;
+        a.style.minWidth = '';
+        a.style.textAlign = '';
+        if (status) status.textContent = '';
+      }, 1600);
+    });
+  }
+</script>
