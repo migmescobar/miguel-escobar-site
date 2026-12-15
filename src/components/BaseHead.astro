@@ -3,6 +3,7 @@
 // JSON-LD, the self-hosted fonts, favicon, and (in production) analytics.
 // The page's stylesheet, global.css, is imported here so every page carries it.
 import { SITE_URL, SITE_TITLE, CONTACT, GOATCOUNTER_CODE, GOATCOUNTER_READY } from '../consts';
+import { graph } from '../lib/seo';
 
 import '../styles/global.css';
 
@@ -16,13 +17,14 @@ import monoFont from '../assets/fonts/GeistMono-Regular.woff2?url';
 interface Props {
   title: string;
   description: string;
+  /** Share image, 1200×630: a path on this site. Defaults to the site card. */
   image?: string;
+  /** What the share image shows, for screen readers in social apps. */
+  imageAlt?: string;
   type?: 'website' | 'article';
   publishedTime?: string;
-  /** Emit Person JSON-LD (home page only). */
-  personSchema?: boolean;
-  /** Clean post title (no site suffix) for the BlogPosting headline + OG alt. */
-  articleHeadline?: string;
+  /** The page's own JSON-LD nodes (src/lib/seo.ts); the site and Person are always included. */
+  schema?: object[];
   /** Keep this page out of search results (the 404). */
   noindex?: boolean;
 }
@@ -31,47 +33,17 @@ const {
   title,
   description,
   image = '/og-image.png',
+  imageAlt = `${SITE_TITLE}: former magazine editor and agency creative, now moving into tech. Based in Singapore and open to work.`,
   type = 'website',
   publishedTime,
-  personSchema = false,
-  articleHeadline,
+  schema = [],
   noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, SITE_URL);
 const ogImage = new URL(image, SITE_URL);
-
-const imageAlt =
-  type === 'article' && articleHeadline
-    ? `${articleHeadline} — ${SITE_TITLE}`
-    : `${SITE_TITLE} — Strategic Communications, Content Governance, Editorial Operations, APAC Markets`;
-
-const person = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: SITE_TITLE,
-  jobTitle: 'Communications Professional',
-  url: SITE_URL,
-  sameAs: [CONTACT.linkedin],
-  address: { '@type': 'PostalAddress', addressLocality: 'Singapore' },
-};
-
-// BlogPosting structured data for Thoughts posts.
-const blogPosting =
-  type === 'article' && publishedTime
-    ? {
-        '@context': 'https://schema.org',
-        '@type': 'BlogPosting',
-        headline: articleHeadline ?? title,
-        description,
-        datePublished: publishedTime,
-        url: canonical.href,
-        mainEntityOfPage: canonical.href,
-        image: ogImage.href,
-        author: { '@type': 'Person', name: SITE_TITLE, url: SITE_URL },
-        publisher: { '@type': 'Person', name: SITE_TITLE },
-      }
-    : null;
+const imageType = image.endsWith('.png') ? 'image/png' : 'image/jpeg';
+const jsonLd = noindex ? null : graph(schema);
 ---
 
 <meta charset="utf-8" />
@@ -85,22 +57,34 @@ const blogPosting =
 
 <title>{title}</title>
 <meta name="description" content={description} />
-{noindex && <meta name="robots" content="noindex, follow" />}
+{
+  noindex ? (
+    <meta name="robots" content="noindex, follow" />
+  ) : (
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+  )
+}
 <link rel="canonical" href={canonical} />
 <meta name="theme-color" content="#BBBBBB" />
 
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" href="/favicon.png" sizes="512x512" />
+<link rel="icon" type="image/png" href="/favicon.png" sizes="192x192" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <link rel="sitemap" href="/sitemap-index.xml" />
+<link rel="me" href={CONTACT.linkedin} />
+<meta name="author" content={SITE_TITLE} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content={SITE_TITLE} />
+<meta property="og:locale" content="en_GB" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:url" content={canonical} />
 <meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content={imageType} />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content={imageAlt} />
@@ -113,13 +97,9 @@ const blogPosting =
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={imageAlt} />
 
-{personSchema && (
-  <script type="application/ld+json" set:html={JSON.stringify(person)} />
-)}
-{blogPosting && (
-  <script type="application/ld+json" set:html={JSON.stringify(blogPosting)} />
-)}
+{jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
 {GOATCOUNTER_READY && import.meta.env.PROD && (
   <script

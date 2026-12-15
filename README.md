@@ -195,7 +195,8 @@ the values in quotes. They show in the grey pane on every page.
 > **If you change the bio's words,** the bio must still break into six lines in the pane, and a
 > number in `src/styles/global.css` (`75.698`, in the rule for `.is-home .bar-link`) that times
 > the name fading into the bar on phones must be recomputed. Ask a developer or Claude; the
-> formula is in `docs/redesign-2027/HANDOFF.md`, section 6.
+> formula is in `docs/redesign-2027/HANDOFF.md`, section 6. Then redraw the share
+> images (`npm run assets:og`): they set the bio too.
 
 **Your CV.** Your CV lives at `public/MiguelEscobar_2026_CV_Resume.pdf`. To update it later,
 replace that file with a new PDF, keeping the **same file name** — the "Download my CV" link
@@ -322,7 +323,7 @@ src/
     work/[slug].astro        The template every project page uses (/work/<name>/)
     thoughts/[...slug].astro The template every Thoughts post uses (the article template)
     404.astro                "Page not found", in the article template
-    og/thoughts/             The social-share card for each post, drawn at build time
+    og/work/, og/thoughts/   The share card for each project and post, drawn at build time
   content/work/              YOUR PROJECTS live here (one .md file each)
   content/thoughts/          Thoughts posts (one .md file each)
   components/
@@ -331,12 +332,17 @@ src/
     Article.astro            The article template: back link, label, title, standfirst, pictures, body
     Frame.astro              A picture, optimised, filling its frame
   layouts/BaseLayout.astro   The page shell: the pane beside the index or the article
+  lib/seo.ts                 Structured data for search engines (who, what, where)
+  lib/shareCard.ts           Draws the per-page share cards
   consts.ts                  ← bio, contact details, GoatCounter setting
   styles/global.css          The whole design: type, colours, layout, hover and scroll effects
   assets/images/             Site images (optimised automatically at build)
   assets/fonts/              Geist Serif and Geist Mono (self-hosted woff2) and their licence
-public/                      Files served as-is: CV, favicon, OG image, robots.txt, the old reel videos
+public/                      Files served as-is: CV, favicons, web manifest, OG image, robots.txt,
+                             the old reel videos
+scripts/                     One-off image scripts (OG card, LinkedIn banner, favicons); fonts for them
 docs/redesign-2027/          The design handoff: brief, reference pages, copy, fonts
+docs/brand/                  Images for elsewhere: the LinkedIn banner
 ```
 
 The old addresses `/about/`, `/editorial-work/`, `/advertising-work/`, `/work/` and `/thoughts/`
@@ -364,8 +370,9 @@ redirect to Home.
 - **Fonts:** **Geist Serif** Regular and **Geist Mono** Regular (Vercel, SIL Open Font License 1.1,
   from the `geist` package 1.10.0), self-hosted woff2, both preloaded, `font-display: swap`. Two
   files make four families with `size-adjust` (`--serif` 86%, `--serif-titles` 90%,
-  `--serif-caps` 93.24%, `--mono` 91.3%). One weight, no italic, `font-synthesis: none`. The PP
-  OTFs in `scripts/fonts/` are kept only for the OG image generators (still the 2026 design).
+  `--serif-caps` 93.24%, `--mono` 91.3%). One weight, no italic, `font-synthesis: none`.
+  `scripts/fonts/` holds TTF copies of the same two files, decompressed unchanged, for the image
+  renderer (resvg reads no woff2).
 - **Motion:** CSS only. Pane links, the bio and the name blink on hover (pointers that hover only);
   under 1024 the home bar's name fades in on a scroll-driven animation
   (`animation-timeline: scroll(nearest block)`), and the article bar's name fades in on load. None
@@ -375,10 +382,19 @@ redirect to Home.
   on phones the fonts come first); each hero eagerly with `fetchpriority="high"`; the rest lazily.
 - **Accessibility:** white type on the pane's grey (#BBBBBB) measures 1.9 : 1, below WCAG AA, and
   axe flags it. It is the design's choice; don't change the colours without the designer.
-- **SEO:** per-page title/description, Open Graph + Twitter tags, canonical URLs on
-  `www.miguel-escobar.com`, JSON-LD `Person` on Home, `BlogPosting` on posts, `robots.txt`, the
-  generated sitemap. The site card (`public/og-image.png`), the per-post cards and the favicon
-  still show the 2026 design.
+- **SEO:** per-page title and description (Home's are written for search: who, what, where;
+  projects use their title and summary), canonical URLs on `www.miguel-escobar.com`,
+  `robots` with `max-image-preview:large`, Open Graph + Twitter tags with image size, type and alt,
+  `og:locale` `en_GB`. JSON-LD (`src/lib/seo.ts`) on every page: `WebSite` and `Person` (with
+  LinkedIn in `sameAs`, also `<link rel="me">`), plus `CollectionPage`/`ItemList` of projects on
+  Home, `CreativeWork` + `BreadcrumbList` on projects, `BlogPosting` + `BreadcrumbList` on posts.
+  `robots.txt`, the generated sitemap, a web manifest, and `favicon.ico` for crawlers that ask for
+  it.
+- **Share images:** `public/og-image.png` (Home and any page without its own) and a card per
+  project and post (`/og/work/<slug>.jpg`, `/og/thoughts/<slug>.jpg`): the desktop pane as the
+  site draws it at a 1200px window, beside the page's hero picture (cropped with its `position`),
+  or beside a post's kicker and title on white. All drawn in the site's faces by
+  `scripts/lib/cards.mjs`.
 - **Config knobs:** `src/consts.ts` (bio, contact info, `GOATCOUNTER_CODE`).
 - **Build hooks:** `integrations/prune-assets.mjs` deletes the untransformed original images
   Astro emits on import but never references, so `dist/` stays lean.
@@ -388,13 +404,15 @@ redirect to Home.
   Lighthouse after big changes.
 
 ### One-off asset scripts (already run; outputs are committed)
-These regenerate the derived assets (with `@resvg/resvg-js`, `fontkit` and `sharp`). They still
-draw the 2026 design.
+These redraw the derived images (with `@resvg/resvg-js`, `fontkit` and `sharp`). Run them again
+after changing the bio in `src/consts.ts`.
 
 ```bash
-npm run assets:og            # public/og-image.png (1200×630)
-npm run assets:icons         # favicon.svg/.png + apple-touch-icon.png
+npm run assets:og            # public/og-image.png (1200×630) + docs/brand/linkedin-banner.png (1584×396, no name)
+npm run assets:icons         # favicon.svg/.ico/.png, icon-512.png, apple-touch-icon.png: a circle in the pane's grey (#BBBBBB)
 ```
+
+The per-page share cards are drawn by the build itself; nothing to run.
 
 ### Note on `npm audit`
 `npm audit` may report advisories in Astro/sharp. They concern server-side rendering and
