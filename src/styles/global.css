@@ -157,8 +157,20 @@ h1,h2,p,figure{margin:0}
 
 /* The email link copies the address; its confirmation is announced from here. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-/* The gallery after the body: pictures and videos at their own shapes. */
+/* The gallery after the body: pictures, carousels and videos at their own shapes,
+   with a credit line under any of them. */
 .art-gallery{display:grid;gap:clamp(12px,1.0417vw,20px);margin-top:clamp(56px,5.7292vw,110px)}
-.art-fig{background:var(--slot)}
-.art-fig img,.art-fig video{display:block;width:100%;height:auto}
+.art-pic,.car{background:var(--slot)}
+.art-pic img,.art-pic video,.car img{display:block;width:100%;height:auto}
 .art-fig picture{display:contents}
+.art-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--grey)}
+.art-cap:has(> .sr:only-child){margin:0}
+.car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
+.car-track::-webkit-scrollbar{display:none}
+.car-track:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+.car-slide{flex:0 0 100%;scroll-snap-align:start}
+.car-nav{display:flex;align-items:baseline;gap:12px;margin-left:auto;white-space:nowrap}
+.car-nav[hidden]{display:none}
+.car-nav button{font:inherit;letter-spacing:inherit;color:var(--ink);background:none;border:0;padding:0;cursor:pointer}
+.car-nav button:disabled{color:var(--slot);cursor:default}
+.car-nav button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}

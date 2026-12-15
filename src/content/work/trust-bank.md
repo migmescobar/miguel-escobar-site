@@ -23,28 +23,36 @@ media:
   - video: /media/trust-bank/if-only.mp4
     poster: /media/trust-bank/if-only-poster.jpg
     label: "“If Only”, the campaign’s one-minute short film, with subtitles."
-  - image: ../../assets/images/trust/posters-millionaire.jpg
-    alt: "Two posters: “Who doesn’t want to be a millionaire? One winner of S$1,000,000 and cashback for everyone”, with a woman and a man celebrating as banknotes fall."
-  - image: ../../assets/images/trust/posters-every-spend.jpg
-    alt: "Two posters: “Every spend is a win”, with a man kissing his Trust cashback card and a woman laughing behind hers."
-  - image: ../../assets/images/trust/serangoon-concourse.jpg
-    alt: "An MRT station concourse wrapped in the campaign: walls, a pillar and the floor in Trust blue, beside Circle Line signs to Serangoon."
-  - image: ../../assets/images/trust/serangoon-wall.jpg
-    alt: "A station wall reading “Who doesn’t want to be a millionaire?” above a floor graphic of the Trust cashback card and “Sign up for a chance to win”."
-  - image: ../../assets/images/trust/dhoby-ghaut-entrance.jpg
-    alt: "A North South Line platform entrance with wrapped pillars and a floor graphic: “Get floored by the new Trust cashback card”."
-  - image: ../../assets/images/trust/dhoby-ghaut-pillars.jpg
-    alt: "Wrapped pillars at Dhoby Ghaut station, one under the station sign, carrying the “Every spend is a win” and millionaire posters."
-  - image: ../../assets/images/trust/chinatown-platform.jpg
-    alt: "Platform screen doors at Chinatown station covered with the campaign’s posters along the length of the platform."
+    autoplay: true
+  - label: "Poster mock-ups"
+    carousel:
+      - image: ../../assets/images/trust/posters-millionaire.jpg
+        alt: "Two posters: “Who doesn’t want to be a millionaire? One winner of S$1,000,000 and cashback for everyone”, with a woman and a man celebrating as banknotes fall."
+      - image: ../../assets/images/trust/posters-every-spend.jpg
+        alt: "Two posters: “Every spend is a win”, with a man kissing his Trust cashback card and a woman laughing behind hers."
+  - label: "MRT station takeovers"
+    credit: "Photos: Rong Yi"
+    carousel:
+      - image: ../../assets/images/trust/serangoon-concourse.jpg
+        alt: "An MRT station concourse wrapped in the campaign: walls, a pillar and the floor in Trust blue, beside Circle Line signs to Serangoon."
+      - image: ../../assets/images/trust/serangoon-wall.jpg
+        alt: "A station wall reading “Who doesn’t want to be a millionaire?” above a floor graphic of the Trust cashback card and “Sign up for a chance to win”."
+      - image: ../../assets/images/trust/dhoby-ghaut-entrance.jpg
+        alt: "A North South Line platform entrance with wrapped pillars and a floor graphic: “Get floored by the new Trust cashback card”."
+      - image: ../../assets/images/trust/dhoby-ghaut-pillars.jpg
+        alt: "Wrapped pillars at Dhoby Ghaut station, one under the station sign, carrying the “Every spend is a win” and millionaire posters."
+      - image: ../../assets/images/trust/chinatown-platform.jpg
+        alt: "Platform screen doors at Chinatown station covered with the campaign’s posters along the length of the platform."
   - video: /media/trust-bank/3d-billboard.mp4
     poster: /media/trust-bank/3d-billboard-poster.jpg
     label: "The 3D billboard on a street-corner screen: banknotes, the Trust card and “Who doesn’t want to be a millionaire?”"
     width: 1280
     height: 720
     loop: true
+    credit: "Video: Rong Yi"
   - image: ../../assets/images/trust/cash-chamber.jpg
     alt: "Two men in safety goggles inside the mobile cash chamber, grabbing at Trust notes and gold confetti blowing around them."
+    credit: "Photo: Advocate"
 links: []
 ---
 
