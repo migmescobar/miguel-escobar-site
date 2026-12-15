@@ -54,4 +54,4 @@ In 2024, Trust launched its first cashback card. The client had decided that the
 
 We worked with the client closely to divide the messaging into tiers, hash out priorities, and roll it all out effectively as the product went to market.
 
-I was directly in charge of copy and involved the development of campaign materials across every touchpoint: video, social, out-of-home, radio, and on-ground. Among these were a short film, several MRT station takeovers, a 3D billboard, and most memorably, a mobile cash chamber.
+I was directly in charge of copy and involved in the development of campaign materials across every touchpoint: video, social, out-of-home, radio, and on-ground. Among these were a short film, several MRT station takeovers, a 3D billboard, and most memorably, a mobile cash chamber.
