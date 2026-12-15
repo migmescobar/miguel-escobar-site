@@ -20,10 +20,8 @@ const { Content } = await render(post);
 const dateISO = post.data.pubDate.toISOString();
 const titlePlain = plainTitle(post.data.title);
 
-// Search results cut titles around 60 characters. Keep the brand suffix when it
-// fits and drop it when it doesn't, so a long headline isn't truncated mid-word.
-const SUFFIX = ' — Miguel Escobar';
-const pageTitle = (titlePlain + SUFFIX).length <= 60 ? `${titlePlain}${SUFFIX}` : titlePlain;
+// The name leads every page's title, so it shows in a narrow browser tab.
+const pageTitle = `Miguel Escobar — ${titlePlain}`;
 
 const image = `/og/thoughts/${post.id}.jpg`;
 const schema = postNodes({
