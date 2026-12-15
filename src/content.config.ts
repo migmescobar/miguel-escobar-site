@@ -46,7 +46,11 @@ const work = defineCollection({
       // The client or publication, for your reference; not shown.
       name: z.string(),
       kicker: z.string(),
+      // The article's headline.
       title: z.string(),
+      // The card's headline on Home, when it differs from the article's;
+      // also the page's title in search results and shares.
+      cardTitle: z.string().optional(),
       // The card's line on Home, and the article's meta description.
       summary: z.string(),
       tags: z.array(z.string()),
@@ -61,6 +65,25 @@ const work = defineCollection({
         .extend({ kind: z.enum(['cover', 'contain']) })
         .nullable()
         .default(null),
+      // Pictures and videos after the body, in order, each at its own shape.
+      // A picture: { image, alt }. A video in public/media/: { video, poster,
+      // label } with paths from the site root; loop: true plays it muted on a
+      // loop, like a GIF, otherwise it waits for play with sound.
+      media: z
+        .array(
+          z.union([
+            z.object({ image: image(), alt: z.string() }),
+            z.object({
+              video: z.string(),
+              poster: z.string(),
+              label: z.string(),
+              width: z.number().default(1920),
+              height: z.number().default(1080),
+              loop: z.boolean().default(false),
+            }),
+          ]),
+        )
+        .default([]),
       // Outbound links, not shown yet: put one in the body as [a phrase](url).
       links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
     }),

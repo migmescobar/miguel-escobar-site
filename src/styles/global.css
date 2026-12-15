@@ -157,3 +157,8 @@ h1,h2,p,figure{margin:0}
 
 /* The email link copies the address; its confirmation is announced from here. */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+/* The gallery after the body: pictures and videos at their own shapes. */
+.art-gallery{display:grid;gap:clamp(12px,1.0417vw,20px);margin-top:clamp(56px,5.7292vw,110px)}
+.art-fig{background:var(--slot)}
+.art-fig img,.art-fig video{display:block;width:100%;height:auto}
+.art-fig picture{display:contents}

@@ -17,9 +17,11 @@ const hasBody = (entry.body ?? '').trim().length > 0;
 
 // Share card: the pane beside the hero (src/pages/og/work/[slug].jpg.ts).
 const image = `/og/work/${entry.id}.jpg`;
+const name = data.cardTitle ?? data.title;
 const schema = projectNodes({
   url: `/work/${entry.id}/`,
-  title: data.title,
+  title: name,
+  headline: data.title,
   summary: data.summary,
   standfirst: data.standfirst,
   kicker: data.kicker,
@@ -29,14 +31,14 @@ const schema = projectNodes({
 ---
 
 <BaseLayout
-  title={`${data.title} — Miguel Escobar`}
+  title={`${name} — Miguel Escobar`}
   description={data.summary}
   type="article"
   image={image}
-  imageAlt={`${data.title}. ${data.hero.alt}`}
+  imageAlt={`${name}. ${data.hero.alt}`}
   schema={schema}
 >
-  <Article kicker={data.kicker} standfirst={data.standfirst} hero={data.hero} inline={data.inline} hasBody={hasBody}>
+  <Article kicker={data.kicker} standfirst={data.standfirst} hero={data.hero} inline={data.inline} media={data.media} hasBody={hasBody}>
     <Fragment slot="title">{data.title}</Fragment>
     <Content />
   </Article>

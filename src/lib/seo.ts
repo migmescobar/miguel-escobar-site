@@ -60,6 +60,8 @@ export function homeNodes(projects: { url: string; name: string }[]) {
 export function projectNodes(p: {
   url: string;
   title: string;
+  /** The article's own headline, when it differs from the title. */
+  headline?: string;
   summary: string;
   standfirst: string;
   kicker: string;
@@ -73,7 +75,7 @@ export function projectNodes(p: {
       '@id': `${url}#work`,
       url,
       name: p.title,
-      headline: p.title,
+      headline: p.headline ?? p.title,
       description: p.summary,
       abstract: p.standfirst,
       genre: p.kicker,

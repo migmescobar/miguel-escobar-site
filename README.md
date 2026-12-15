@@ -107,12 +107,14 @@ To put a link on a phrase, write it like this: [Read it on Esquire](https://www.
 | `name` | The client or publication, for your own reference. Not shown. |
 | `kicker` | The small capitals label above the title, on the card and the page. |
 | `title` | The headline, on the card and the page, and in the browser tab. |
+| `cardTitle` | Optional. A different headline for the card on Home; `title` then heads the page only. The browser tab, Google and link previews use this one. |
 | `summary` | The card's line on Home. Also the page's description for Google and link previews. |
-| `tags` | The two little pills under the card. |
+| `tags` | The little pills under the card, one per line. |
 | `standfirst` | The opening paragraph on the project's page, under the title. |
 | `card` | The picture on Home, cropped tall (5:7). |
 | `hero` | The picture at the top of the project's page, cropped wide (7:5). |
 | `inline` | A second picture after the body: `kind: cover` (cropped 7:5), `kind: contain` (the whole picture on light grey, as for a magazine cover), or `inline: null` for none. |
+| `media` | Optional. Pictures and videos after the body, in order, each at its own shape (no crop). A picture is `- image:` plus `alt:`. A video is `- video:`, `poster:` (a still shown before it plays) and `label:` (what it shows, for screen readers), with both files in `public/media/` and paths starting `/media/`; add `width:` and `height:` if it isn't 1920 × 1080, and `loop: true` for a short silent clip that plays on a loop while on screen. See `trust-bank.md`. |
 | `links` | Outbound links waiting for a home. They aren't shown anywhere: to show one, write it into the body as `[a phrase](the address)`. |
 
 For each picture: `image` is the file in `src/assets/images/`; `position` says which part of
