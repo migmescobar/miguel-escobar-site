@@ -121,6 +121,12 @@ For each picture: `image` is the file in `src/assets/images/`; `position` says w
 the picture the crop keeps (`"50% 50%"` is the centre; `"50% 25%"` keeps more of the top); and
 `alt` describes the picture for people using screen readers.
 
+**A YouTube film inside the body.** Save its still (1280 × 720) as `public/media/<project>/<video id>.jpg`, then paste this between two paragraphs, with the id and title filled in (see `age-assurance.md`). The page shows the still and a play button; YouTube loads, from its privacy-enhanced address, only when someone presses play.
+
+```html
+<figure class="yt"><a class="yt-link" href="https://www.youtube.com/watch?v=VIDEO_ID" data-yt="VIDEO_ID" data-title="TITLE"><img src="/media/PROJECT/VIDEO_ID.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span><span class="sr">Play the video “TITLE”</span></a><figcaption class="art-cap mono"><span>TITLE</span></figcaption></figure>
+```
+
 **Keep the punctuation as it is.** The copy uses curly quotes (“ ” ’), en and em dashes (– —),
 and a no-break space in a few places. Keep each line of front matter in straight double quotes,
 as above.

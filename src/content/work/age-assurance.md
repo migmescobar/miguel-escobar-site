@@ -1,13 +1,15 @@
 ---
 order: 3
 name: "Age Assurance"
-kicker: "Public education campaign"
+kicker: "Government policy launch"
 title: "Explaining Age Checks in Singapore’s App Stores"
-summary: "A film, explainers and ads for IMDA, as app stores began checking whether their users are under 18."
+cardTitle: "Introducing Age Assurance Measures in App Stores"
+summary: "A campaign for Singapore’s IMDA, which introduced a new policy requiring app stores to implement age verifications."
 tags:
-  - "Scriptwriting"
-  - "Child safety"
-standfirst: "When Singapore’s app stores began checking for users under 18 in April 2026, I developed IMDA’s launch content."
+  - "Copywriting"
+  - "Creative direction"
+  - "Policy communications"
+standfirst: "When Singapore’s app stores began checking for users under 18 in 2026, the IMDA needed the public to know about its new policy."
 card:
   image: ../../assets/images/home-age-checks.jpg
   position: "50% 35%"
@@ -22,6 +24,16 @@ links:
     url: "https://www.youtube.com/watch?v=HXkZmhEBnBQ"
 ---
 
-The film, explainers and ads covered why the checks exist, to keep children away from apps not meant for them, and how they work: facial age estimation, a credit card, Singpass or another government ID.
+At Iris Singapore, I got to work on projects for the Infocomm Media Development Authority (IMDA). Among these was a campaign to launch the government’s new policy on age assurance measures for app stores.
 
-It ran alongside my work on the launch of the Online Safety Commission.
+In 2026, Singapore joined the growing tide of nation-states enacting policies to moderate children’s unhealthy use of technology. By law, app stores would be required to have limited age verification measures to mitigate underage users’ access to inappropriate content.
+
+Why was this policy being enacted, and what are its implications for the everyday people of Singapore? How could we kindle support for age assurance, rather than scepticism?
+
+To explain these, we developed a short film (split into a series of three videos), digital banners, and social posts likening age verification in app stores to age checks in real-life, brick-and-mortar settings. This type of age-gating was already well within the Overton window in Singapore culture: we accept them as necessary and commonsensical. Juxtaposing app store age verification with such scenarios helped us start the conversation in a favourable position.
+
+<figure class="yt"><a class="yt-link" href="https://www.youtube.com/watch?v=HXkZmhEBnBQ" data-yt="HXkZmhEBnBQ" data-title="Making app stores safer for kids through age checks"><img src="/media/age-assurance/HXkZmhEBnBQ.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span><span class="sr">Play the video “Making app stores safer for kids through age checks”</span></a><figcaption class="art-cap mono"><span>Making app stores safer for kids through age checks</span></figcaption></figure>
+
+This was cut down into three 15sec videos (“Night clubs have age checks. Why not app stores?”, “Liquor stores have age checks. Why not app stores?”, “Game stores have age checks. Why not app stores?”) and accompanied by an explainer.
+
+<figure class="yt"><a class="yt-link" href="https://www.youtube.com/watch?v=viJZGJUggTo" data-yt="viJZGJUggTo" data-title="Online age checks, explained"><img src="/media/age-assurance/viJZGJUggTo.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span><span class="sr">Play the video “Online age checks, explained”</span></a><figcaption class="art-cap mono"><span>Online age checks, explained</span></figcaption></figure>
