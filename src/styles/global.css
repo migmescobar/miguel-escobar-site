@@ -142,7 +142,7 @@ h1,h2,p,figure{margin:0}
    space above it the standfirst-to-hero gap; a .5px ink line closing the article, as far below the
    last part as the inline picture sits below the body. */
 .art-rule{width:96px;margin:0 auto}
-.art-rule-intro{height:.75px;margin-top:clamp(28px,2.0833vw,40px);background:var(--pane)}
+.art-rule-intro{width:100%;height:.75px;margin-top:clamp(28px,2.0833vw,40px);background:var(--pane)}
 .art-end{height:.5px;margin-top:clamp(56px,5.7292vw,110px);background:var(--ink)}
 
 /* The bio types itself in once a visit (src/components/Side.astro). While it types, the words still
@@ -159,12 +159,11 @@ h1,h2,p,figure{margin:0}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* The gallery after the body: pictures, carousels and videos at their own shapes,
    with a credit line under any of them. */
-.art-gallery{display:grid;gap:clamp(12px,1.0417vw,20px);margin-top:clamp(56px,5.7292vw,110px)}
+.art-gallery{display:grid;gap:clamp(12px,1.0417vw,20px);margin-top:clamp(40px,3.9063vw,75px)}
 .art-pic,.car{background:var(--slot)}
 .art-pic img,.art-pic video,.car img{display:block;width:100%;height:auto}
 .art-fig picture{display:contents}
-.art-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:8px;font-size:10px;letter-spacing:.08em;color:var(--grey)}
-.art-cap:has(> .sr:only-child){margin:0}
+.art-cap{display:flex;justify-content:space-between;align-items:baseline;gap:16px;min-height:15px;margin-top:8px;font-size:10px;line-height:15px;letter-spacing:.08em;color:var(--grey)}
 .car-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none}
 .car-track::-webkit-scrollbar{display:none}
 .car-track:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
