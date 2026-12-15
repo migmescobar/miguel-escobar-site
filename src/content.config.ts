@@ -25,4 +25,45 @@ const thoughts = defineCollection({
     }),
 });
 
-export const collections = { thoughts };
+// The "work" collection: one Markdown file per project in src/content/work/,
+// named for its address (trust-bank.md → /work/trust-bank/). Front matter holds
+// the card and the article's parts; the body paragraphs are the Markdown below
+// it. See the README's guide to editing projects.
+const picture = (image: () => z.ZodTypeAny) =>
+  z.object({
+    image: image(),
+    // CSS object-position: which part of the picture the crop keeps.
+    position: z.string().default('50% 50%'),
+    alt: z.string(),
+  });
+
+const work = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.md', base: './src/content/work' }),
+  schema: ({ image }) =>
+    z.object({
+      // Place in the index on Home, from 1.
+      order: z.number(),
+      // The client or publication, for your reference; not shown.
+      name: z.string(),
+      kicker: z.string(),
+      title: z.string(),
+      // The card's line on Home, and the article's meta description.
+      summary: z.string(),
+      tags: z.array(z.string()),
+      // The article's opening paragraph, under the title.
+      standfirst: z.string(),
+      // The index picture (5:7) and the article's top picture (7:5).
+      card: picture(image),
+      hero: picture(image),
+      // A second picture after the body: cover (7:5, cropped), contain (the
+      // whole picture on light grey), or null for none.
+      inline: picture(image)
+        .extend({ kind: z.enum(['cover', 'contain']) })
+        .nullable()
+        .default(null),
+      // Outbound links, not shown yet: put one in the body as [a phrase](url).
+      links: z.array(z.object({ label: z.string(), url: z.string().url() })).default([]),
+    }),
+});
+
+export const collections = { thoughts, work };

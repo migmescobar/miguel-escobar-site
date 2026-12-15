@@ -1,0 +1,114 @@
+/* Portfolio Redesign 2027: the stylesheet of the Claude Design canvas boards, as built.
+   Port it whole; every number is explained beside it. Under 1024 the layout is the phone and tablet one. */
+@font-face{font-family:"Geist Serif";src:url(../fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;size-adjust:86%}
+@font-face{font-family:"Geist Serif Titles";src:url(../fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;size-adjust:90%}
+@font-face{font-family:"Geist Serif Caps";src:url(../fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;size-adjust:93.24%}
+@font-face{font-family:"Geist Mono";src:url(../fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:block;size-adjust:91.3%}
+/* Geist Serif and Geist Mono (Vercel, SIL Open Font License), each set at the optical size of the face it replaces. Every size below is the original's; size-adjust scales the letters, so the layout is unchanged. Running text takes Geist Serif at 86%, where its x-height and the width of the site's copy match FreeSerif's within 2%. Titles take it at 90%, as "Geist Serif Titles", where they set as wide as in FreeSerif; the name and the bar at 93.24%, as "Geist Serif Caps", so their capitals stand exactly as tall as FreeSerif's. Geist Mono runs at 91.3%: it is wider than PP Right Grotesk Mono and its capitals a little taller, and at this size the two differences balance, each letter covering the same area. */
+
+/* The sidebar is drawn on a unit, --u: a hundredth of its width (6px at 600), so it keeps the sketch's proportions at every width; on a short window u is held so that the whole pane still fits, and the composition centres in the pane. --m is the margin the rules and links keep (80 at 600). The name is 16.67 u (100), the bio 6 u (36), the contact links 2.75 u (16.5) but never under 8px, their rows 5 u apart (30) but never under 24, so each link is a 24px target. The pane is grey, #BBBBBB, and everything on it is white. Hovered links blink; focused links take a 1px ink outline. Hover effects are kept to pointers that can hover, so a tap on a touch screen never leaves a link lit or blinking. */
+:root{--pink:#FFBFF7;--pane:#BBBBBB;--ink:#000000;--paper:#FFFFFF;--grey:#767676;--slot:#D9D9D9;--mount:#EFEFEF;--serif:"Geist Serif","Times New Roman",Times,serif;--serif-titles:"Geist Serif Titles","Times New Roman",Times,serif;--serif-caps:"Geist Serif Caps","Times New Roman",Times,serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--side:clamp(320px,31.25vw,600px);--pad:clamp(32px,4.1667vw,80px);--gap:clamp(24px,2.0833vw,40px);--rowgap:clamp(40px,2.6042vw,50px);--gut:20px;--u:min(var(--side) / 100, (100vh - 32px) / 125);--m:calc(var(--u) * 40 / 3);--nf:calc(var(--u) * 50 / 3);--bf:calc(6 * var(--u));--lf:max(8px, 2.75 * var(--u));--lp:max(24px, 5 * var(--u))}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{color:var(--ink);font-family:var(--serif);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,p,figure{margin:0}
+.mono{font-family:var(--mono);font-size:10px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;font-variant-ligatures:none}
+.hit{position:relative}
+.hit::after{content:"";position:absolute;inset:-14px -6px}
+.app{display:flex;height:100vh;overflow:hidden;background:var(--paper)}
+/* As sketched at 600 x 1080: a grey pane, edge to edge. Top left, the name in two lines; a third of the way down, a rule with the bio set left beneath it, both 55 u wide and 80 from the right edge; at the foot, a second rule 80 in from each side, over the contact links in two columns. The pane is a seven-row grid; the spare height divides 5 : 4 above and below the bio, 4 u at least each. */
+.side{flex:0 0 var(--side);width:var(--side);height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--pane)}
+.side-top{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(calc(4 * var(--u)),5fr) auto auto minmax(calc(4 * var(--u)),4fr) auto auto;min-height:100%;padding:0 max(0px, (100% - 100 * var(--u)) / 2);background:var(--pane);color:var(--paper)}
+/* The name: 16.67 u leaded at 0.85, its capitals and its ink both 3 u in from the top and left edges, so the corner reads square. (Set in Geist Serif Caps, its capitals start 0.094 em below the top of a 0.85 line; M and E stand 0.019 em in from their side bearing.) Focused, it takes the 1px ink outline, as every link does. */
+.mast{grid-row:1;justify-self:start;margin:calc(3 * var(--u) - .094em) 0 0 calc(3 * var(--u) - .0186em);font-family:var(--serif-caps);font-size:var(--nf);line-height:.85;font-weight:400;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.mast-link{display:inline-block;vertical-align:top}
+.mast-name,.mast-line{display:block}
+/* Optical kerning for the name: round and open capitals take a little less space beside their neighbours. */
+.k1{letter-spacing:-.01em}.k15{letter-spacing:-.015em}.k2{letter-spacing:-.02em}.k3{letter-spacing:-.03em}
+/* The rules: solid, 1px, white. The first runs 55 u (330) over the bio; the second spans the pane inside the margins, over the links. */
+.rule{height:1px;background:var(--paper)}
+.rule-bio{grid-row:3;justify-self:end;width:calc(55 * var(--u));margin-right:var(--m)}
+.rule-links{grid-row:6;margin:0 var(--m)}
+/* The bio: 6 u leaded at 1.2, set left on the rule's 55 u. Geist Serif comes in one weight, so the second sentence is set in it too, not in a faked bold. On the 9.17 em measure it breaks into the same six lines at any width; a no-break space keeps "to work." together, as the bold did. Its capitals sit 4.5 u (27) below the rule, as the links' capitals do below theirs. (0.295 em of the first line sits above its capitals.) */
+.bio{grid-row:4;justify-self:end;width:calc(55 * var(--u));margin:calc(4.5 * var(--u) - .2947em) var(--m) 0 0;font-size:var(--bf);line-height:1.2;font-weight:400;text-align:left}
+.bio strong{font-weight:400}
+/* Contact links: Geist Mono, capitals, underlined, in two columns: email and phone, then CV and LinkedIn. Each column is as wide as its longest link and centres its links; the spare width goes evenly round the two, so the pair centres on the pane. Capitals 4.5 u below the rule, rows 5 u apart, and the last baseline 18.33 u (110) above the foot: the margin plus one row. Each link's target reaches halfway into the gap between rows. (On a 1.2 line, 0.276 em sits above the capitals and as much below the baseline.) */
+.links{grid-row:7;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:space-around;justify-items:center;row-gap:calc(var(--lp) - 1.2em);margin:calc(4.5 * var(--u) - .2759em) var(--m) calc(18.333 * var(--u) - .2759em);font-size:var(--lf);line-height:1.2;letter-spacing:0}
+.links a{position:relative;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em}
+.links a::after{content:"";position:absolute;inset:calc((var(--lp) - 1.2em) / -2) -6px}
+.bl{white-space:nowrap}
+.bar{display:none}
+/* Everything in the pane blinks while hovered: on for half a beat, off for half. The bio's rule blinks with it, since it is too thin to hover alone. */
+@keyframes pane-blink{50%{opacity:0}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.side .bl:hover,.side .bio:hover,.side-top:has(.bio:hover) .rule-bio,.mast-link:hover .mast-name{animation:pane-blink .8s step-end infinite}}
+.main{flex:1 1 0;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:0;padding:var(--pad) var(--pad) max(0px,calc(var(--pad) - var(--rowgap)))}
+.card{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.card-media{display:block;aspect-ratio:371/520;overflow:hidden;background:var(--slot)}
+.card-media img,.art-media img{width:100%;height:100%;object-fit:cover}
+/* Kickers: one label per project, tracked 8%. Card titles are 7% of the card's width, from 20 to 24, so they keep one proportion to the card in every layout. */
+.kicker{display:block;width:fit-content;margin-top:30px;font-size:8px;letter-spacing:.08em;text-wrap:balance}
+.card-title{margin-top:15px;font-family:var(--serif-titles);font-size:clamp(20px,7cqi,24px);line-height:1.33;line-height:round(1.33em,1px);font-weight:400;text-wrap:balance}
+.card-desc{margin-top:10px;font-size:clamp(15px,.8333vw,16px);line-height:1.33;line-height:round(1.33em,1px);text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:20px 0 var(--rowgap)}
+.tag{display:inline-flex;align-items:center;height:16px;padding:0 10px;border:.5px solid var(--grey);border-radius:8px;color:var(--grey);font-size:8px}
+@supports (text-box:trim-both cap alphabetic){.tag{display:inline-block;padding:calc((15px - 1cap) / 2) 10px;line-height:1;white-space:nowrap;text-box:trim-both cap alphabetic}}
+.card:focus-visible .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media (hover:hover){.card:hover .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+.art{--span:8;--body:clamp(18px,1.1458vw,22px);width:min(840px,calc((100% - 2 * var(--pad) - 11 * var(--gap)) / 12 * var(--span) + (var(--span) - 1) * var(--gap)));margin:0 auto;padding:var(--pad) 0}
+.back{display:block;width:fit-content;font-size:12px;color:var(--grey)}
+@media (hover:hover){.back:hover{color:var(--ink)}}
+.art-kicker{width:fit-content;margin-top:clamp(36px,3.5417vw,68px);letter-spacing:.08em;text-wrap:balance}
+.art-title{margin-top:clamp(14px,1.0417vw,20px);font-family:var(--serif-titles);font-size:clamp(34px,3.125vw,60px);line-height:1.2;line-height:round(1.2em,1px);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.art-intro{margin-top:clamp(16px,1.25vw,24px);font-size:clamp(22px,1.4583vw,28px);line-height:1.3;line-height:round(1.3em,1px);text-wrap:pretty}
+.art-media{display:block;width:100%;aspect-ratio:840/600;overflow:hidden;background:var(--slot)}
+.art-media.is-contain{background:var(--mount)}
+.art-media.is-contain img{object-fit:contain;padding:6% 0}
+.art-hero{margin-top:clamp(28px,2.0833vw,40px)}
+/* Body copy holds to 30 em, about 70 characters a line; the title, standfirst and pictures keep the full column. */
+.art-body{max-width:30em;margin-top:clamp(40px,3.9063vw,75px);font-size:var(--body);line-height:1.5;line-height:round(1.5em,1px)}
+.art-body p{text-wrap:pretty;hanging-punctuation:first}
+.art-body a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media (hover:hover){.art-body a:hover{text-decoration:none}}
+.art-body p+p{margin-top:1.5em}
+.art-inline{margin-top:clamp(56px,5.7292vw,110px)}
+@supports (text-box:trim-both cap alphabetic){
+.back{text-box:trim-start cap alphabetic}
+}
+@media (min-width:2200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1279px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{--span:10}}
+@media (max-width:1023px){
+/* Under 1024 the pane is the first screen, drawn as the sidebar is on a hundredth of the screen's width. On a short screen, such as a phone on its side, u is held so that the whole pane still fits, and the composition centres in the grey. */
+:root{--gut:clamp(24px,6vw,48px);--u:min(1vw, (100svh - 32px) / 125);--bpad:28px}
+.app{flex-direction:column;height:100dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.side{display:contents}
+.side-top{flex:none;height:100%}
+.main{flex:none;height:auto;overflow:visible}
+/* The masthead bar: the name at 14, tracked +5%, 28 above and below its capitals, on solid white. On the home page it waits under the first screen and rises with the index, white on white, so it shows only once it pins at the top and the cards begin to pass beneath it. Its name starts to fade in once the bio has scrolled off the top and is whole 8px after the bar pins. Atop an article it is pinned from the start and its name fades in as the page opens; it is the way back home. Readers who ask for reduced motion, and browsers without scroll-linked animation, see the name throughout. (The name's box is cut to its capitals, which start 0.169 em below the top of a 1.0 line, so it centres exactly.) */
+.bar{display:flex;flex:none;justify-content:center;position:sticky;top:0;z-index:5;height:calc(14px * .662 + 2 * var(--bpad));background:var(--paper);color:var(--ink)}
+@keyframes bar-in{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.is-article .bar-link{animation:bar-in .6s ease-out both}@supports (animation-timeline:scroll()){.is-home .bar-link{animation:bar-in linear both;animation-timeline:scroll(nearest block);--lk:calc(22.833 * var(--u) + var(--lp) + .6482 * var(--lf));--fade-from:calc(75.698 * var(--u) + 1px + (100dvh - 75.698 * var(--u) - 2px - var(--lk)) * 5 / 9);animation-range:var(--fade-from) calc(100dvh + 8px)}}}
+.bar-link{display:flex;font-family:var(--serif-caps);align-items:center;padding:0 var(--gut);font-size:14px;line-height:1;letter-spacing:.05em;text-indent:.05em;text-transform:uppercase;white-space:nowrap}
+.bar-name{display:block;height:.662em}
+.bar-name>span{display:block;margin-top:-.169em}
+/* A 0.5px ink rule along the bar's foot: as wide as the cards on the home page, as the article column on articles. */
+.is-home .bar::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:.5px;background:var(--ink)}
+.is-article .bar::after{content:"";position:absolute;left:max(var(--gut), (100% - 30 * clamp(18px,2.2vw,20px)) / 2);right:max(var(--gut), (100% - 30 * clamp(18px,2.2vw,20px)) / 2);bottom:0;height:.5px;background:var(--ink)}
+/* Articles carry no grey below 1024: no bio, just the masthead bar. The article starts 72 below it, the gap the back link used to keep from the story. */
+.is-article .side-top{display:none}
+.grid{column-gap:var(--gut);padding:40px var(--gut) 8px}
+.tags{padding-bottom:48px}
+.card-desc{font-size:16px}
+/* The article is one centred column, as wide as the body copy's 30 em, so text and pictures share its edges; the space between its parts is the desktop's at its smallest. */
+.art{--body:clamp(18px,2.2vw,20px);width:auto;max-width:calc(30 * var(--body) + 2 * var(--gut));margin:0 auto;padding:72px var(--gut) 56px}
+.back{display:none}
+.art-kicker{margin-top:0}
+.art-title{font-size:clamp(36px,5vw,48px)}
+.art-intro{font-size:clamp(22px,2.9vw,26px)}
+}
+/* A phone on its side: three columns, so a whole card fits on the screen. */
+@media (min-width:800px) and (max-width:1023px) and (max-height:540px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.grid{grid-template-columns:minmax(0,1fr);column-gap:0}.card-title{font-size:24px}}

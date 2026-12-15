@@ -1,0 +1,55 @@
+---
+// The article template (board ATrustBank): back link, kicker, title,
+// standfirst, hero, body, inline picture. Used by every project, the Thoughts
+// post and the 404. The body is the default slot; it is left out when empty.
+import type { ImageMetadata } from 'astro';
+import Frame from './Frame.astro';
+
+interface Pic {
+  image: ImageMetadata;
+  alt: string;
+  position?: string;
+}
+interface Props {
+  kicker: string;
+  standfirst: string;
+  hero?: Pic;
+  inline?: (Pic & { kind: 'cover' | 'contain' }) | null;
+  /** Whether there is a body to show. */
+  hasBody?: boolean;
+}
+
+const { kicker, standfirst, hero, inline, hasBody = true } = Astro.props;
+
+// The column is 840 at most; under 1024 it is the body's 30em (up to 600) plus gutters.
+const SIZES = '(max-width: 1023px) 100vw, 840px';
+const WIDTHS = [480, 640, 840, 1280, 1680];
+---
+
+<article class="art">
+  <a class="back mono hit" href="/">← Some work</a>
+  <p class="art-kicker mono">{kicker}</p>
+  <h1 class="art-title"><slot name="title" /></h1>
+  <p class="art-intro">{standfirst}</p>
+  {
+    hero && (
+      <figure class="art-media art-hero">
+        <Frame image={hero.image} alt={hero.alt} position={hero.position} sizes={SIZES} widths={WIDTHS} loading="eager" fetchpriority="high" />
+      </figure>
+    )
+  }
+  {
+    hasBody && (
+      <div class="art-body">
+        <slot />
+      </div>
+    )
+  }
+  {
+    inline && (
+      <figure class:list={['art-media art-inline', { 'is-contain': inline.kind === 'contain' }]}>
+        <Frame image={inline.image} alt={inline.alt} position={inline.position} sizes={SIZES} widths={WIDTHS} />
+      </figure>
+    )
+  }
+</article>

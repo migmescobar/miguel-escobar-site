@@ -1,0 +1,36 @@
+{
+  "name": "Miguel Escobar",
+  "bio": {
+    "text": "Former magazine editor and agency creative, now moving into tech.",
+    "status": "Based in Singapore and open to work.",
+    "note": "One paragraph: text, a space, then status inside <strong> (kept for meaning; Geist Serif has one weight, so it renders regular). status ends with a no-break space before \"work.\""
+  },
+  "contact": [
+    {
+      "label": "migmescobar@gmail.com",
+      "href": "mailto:migmescobar@gmail.com",
+      "newTab": false
+    },
+    {
+      "label": "+65 9851 7897",
+      "href": "https://wa.me/6598517897",
+      "newTab": true
+    },
+    {
+      "label": "Download my CV",
+      "href": "https://www.miguel-escobar.com/MiguelEscobar_2026_CV_Resume.pdf",
+      "newTab": true
+    },
+    {
+      "label": "Connect on LinkedIn",
+      "href": "https://www.linkedin.com/in/mig-escobar",
+      "newTab": true
+    }
+  ],
+  "titles": {
+    "home": "Miguel Escobar — Some work",
+    "article": "{title} — Miguel Escobar",
+    "indexLabel": "Some work",
+    "backLink": "← Some work"
+  }
+}

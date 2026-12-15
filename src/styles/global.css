@@ -1,550 +1,142 @@
-/* ── Sketch rebuild (2026) ─────────────────────────────────────────────────────
-   The visual source of truth is the "Sketch rebuild" page of the Claude Design
-   canvas (boards Sk*; SkSystem sets out the system). Butter paper, white panels,
-   black ink and one grey. A hairline and a heavy rule. Twenty columns and nine
-   sizes, in Writer and Neue York (Pangram Pangram). Cyan and magenta mark the two
-   halves of the work: editorial and brand.
+/* Portfolio Redesign 2027. The design source is the "Redesign 2027" page of the Claude Design
+   canvas (boards Main, ATrustBank, MainPhone, ATrustBankPhone, System); the brief and the boards'
+   standalone pages are in docs/redesign-2027/. What follows, up to "Site additions", is the boards'
+   stylesheet (docs/redesign-2027/reference/site.css) ported whole: only the font URLs point at
+   src/assets/fonts/, the faces swap rather than block (both are preloaded in BaseHead.astro), and the
+   unused --pink token is gone. Do not re-derive, round or convert its values. */
+/* Portfolio Redesign 2027: the stylesheet of the Claude Design canvas boards, as built.
+   Port it whole; every number is explained beside it. Under 1024 the layout is the phone and tablet one. */
+@font-face{font-family:"Geist Serif";src:url(../assets/fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:86%}
+@font-face{font-family:"Geist Serif Titles";src:url(../assets/fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:90%}
+@font-face{font-family:"Geist Serif Caps";src:url(../assets/fonts/GeistSerif-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:93.24%}
+@font-face{font-family:"Geist Mono";src:url(../assets/fonts/GeistMono-Regular.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:91.3%}
+/* Geist Serif and Geist Mono (Vercel, SIL Open Font License), each set at the optical size of the face it replaces. Every size below is the original's; size-adjust scales the letters, so the layout is unchanged. Running text takes Geist Serif at 86%, where its x-height and the width of the site's copy match FreeSerif's within 2%. Titles take it at 90%, as "Geist Serif Titles", where they set as wide as in FreeSerif; the name and the bar at 93.24%, as "Geist Serif Caps", so their capitals stand exactly as tall as FreeSerif's. Geist Mono runs at 91.3%: it is wider than PP Right Grotesk Mono and its capitals a little taller, and at this size the two differences balance, each letter covering the same area. */
 
-   Layout: the phone's values apply below 900px, the desktop's from 900px up. The
-   desktop margin is 8.33% of the window and the content stops at 1440px; the
-   title and statement sizes scale with the window down to 900px. Text sits on
-   its measure optically: a role's --trim is the space between its line box and
-   its cap top (or baseline), and spacing subtracts it. */
-@font-face {
-  font-family: 'Writer';
-  src: url('../assets/fonts/writer-text-400.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
+/* The sidebar is drawn on a unit, --u: a hundredth of its width (6px at 600), so it keeps the sketch's proportions at every width; on a short window u is held so that the whole pane still fits, and the composition centres in the pane. --m is the margin the rules and links keep (80 at 600). The name is 16.67 u (100), the bio 6 u (36), the contact links 2.75 u (16.5) but never under 8px, their rows 5 u apart (30) but never under 24, so each link is a 24px target. The pane is grey, #BBBBBB, and everything on it is white. Hovered links blink; focused links take a 1px ink outline. Hover effects are kept to pointers that can hover, so a tap on a touch screen never leaves a link lit or blinking. */
+:root{--pane:#BBBBBB;--ink:#000000;--paper:#FFFFFF;--grey:#767676;--slot:#D9D9D9;--mount:#EFEFEF;--serif:"Geist Serif","Times New Roman",Times,serif;--serif-titles:"Geist Serif Titles","Times New Roman",Times,serif;--serif-caps:"Geist Serif Caps","Times New Roman",Times,serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--side:clamp(320px,31.25vw,600px);--pad:clamp(32px,4.1667vw,80px);--gap:clamp(24px,2.0833vw,40px);--rowgap:clamp(40px,2.6042vw,50px);--gut:20px;--u:min(var(--side) / 100, (100vh - 32px) / 125);--m:calc(var(--u) * 40 / 3);--nf:calc(var(--u) * 50 / 3);--bf:calc(6 * var(--u));--lf:max(8px, 2.75 * var(--u));--lp:max(24px, 5 * var(--u))}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;background:var(--paper)}
+body{color:var(--ink);font-family:var(--serif);font-synthesis:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-kerning:normal}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
+img{display:block;max-width:100%}
+h1,h2,p,figure{margin:0}
+.mono{font-family:var(--mono);font-size:10px;line-height:1.2;letter-spacing:.02em;text-transform:uppercase;font-variant-ligatures:none}
+.hit{position:relative}
+.hit::after{content:"";position:absolute;inset:-14px -6px}
+.app{display:flex;height:100vh;overflow:hidden;background:var(--paper)}
+/* As sketched at 600 x 1080: a grey pane, edge to edge. Top left, the name in two lines; a third of the way down, a rule with the bio set left beneath it, both 55 u wide and 80 from the right edge; at the foot, a second rule 80 in from each side, over the contact links in two columns. The pane is a seven-row grid; the spare height divides 5 : 4 above and below the bio, 4 u at least each. */
+.side{flex:0 0 var(--side);width:var(--side);height:100%;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--pane)}
+.side-top{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(calc(4 * var(--u)),5fr) auto auto minmax(calc(4 * var(--u)),4fr) auto auto;min-height:100%;padding:0 max(0px, (100% - 100 * var(--u)) / 2);background:var(--pane);color:var(--paper)}
+/* The name: 16.67 u leaded at 0.85, its capitals and its ink both 3 u in from the top and left edges, so the corner reads square. (Set in Geist Serif Caps, its capitals start 0.094 em below the top of a 0.85 line; M and E stand 0.019 em in from their side bearing.) Focused, it takes the 1px ink outline, as every link does. */
+.mast{grid-row:1;justify-self:start;margin:calc(3 * var(--u) - .094em) 0 0 calc(3 * var(--u) - .0186em);font-family:var(--serif-caps);font-size:var(--nf);line-height:.85;font-weight:400;letter-spacing:0;text-transform:uppercase;white-space:nowrap}
+.mast-link{display:inline-block;vertical-align:top}
+.mast-name,.mast-line{display:block}
+/* Optical kerning for the name: round and open capitals take a little less space beside their neighbours. */
+.k1{letter-spacing:-.01em}.k15{letter-spacing:-.015em}.k2{letter-spacing:-.02em}.k3{letter-spacing:-.03em}
+/* The rules: solid, 1px, white. The first runs 55 u (330) over the bio; the second spans the pane inside the margins, over the links. */
+.rule{height:1px;background:var(--paper)}
+.rule-bio{grid-row:3;justify-self:end;width:calc(55 * var(--u));margin-right:var(--m)}
+.rule-links{grid-row:6;margin:0 var(--m)}
+/* The bio: 6 u leaded at 1.2, set left on the rule's 55 u. Geist Serif comes in one weight, so the second sentence is set in it too, not in a faked bold. On the 9.17 em measure it breaks into the same six lines at any width; a no-break space keeps "to work." together, as the bold did. Its capitals sit 4.5 u (27) below the rule, as the links' capitals do below theirs. (0.295 em of the first line sits above its capitals.) */
+.bio{grid-row:4;justify-self:end;width:calc(55 * var(--u));margin:calc(4.5 * var(--u) - .2947em) var(--m) 0 0;font-size:var(--bf);line-height:1.2;font-weight:400;text-align:left}
+.bio strong{font-weight:400}
+/* Contact links: Geist Mono, capitals, underlined, in two columns: email and phone, then CV and LinkedIn. Each column is as wide as its longest link and centres its links; the spare width goes evenly round the two, so the pair centres on the pane. Capitals 4.5 u below the rule, rows 5 u apart, and the last baseline 18.33 u (110) above the foot: the margin plus one row. Each link's target reaches halfway into the gap between rows. (On a 1.2 line, 0.276 em sits above the capitals and as much below the baseline.) */
+.links{grid-row:7;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:space-around;justify-items:center;row-gap:calc(var(--lp) - 1.2em);margin:calc(4.5 * var(--u) - .2759em) var(--m) calc(18.333 * var(--u) - .2759em);font-size:var(--lf);line-height:1.2;letter-spacing:0}
+.links a{position:relative;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em}
+.links a::after{content:"";position:absolute;inset:calc((var(--lp) - 1.2em) / -2) -6px}
+.bl{white-space:nowrap}
+.bar{display:none}
+/* Everything in the pane blinks while hovered: on for half a beat, off for half. The bio's rule blinks with it, since it is too thin to hover alone. */
+@keyframes pane-blink{50%{opacity:0}}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){.side .bl:hover,.side .bio:hover,.side-top:has(.bio:hover) .rule-bio,.mast-link:hover .mast-name{animation:pane-blink .8s step-end infinite}}
+.main{flex:1 1 0;min-width:0;height:100%;overflow-x:hidden;overflow-y:auto;background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--gap);row-gap:0;padding:var(--pad) var(--pad) max(0px,calc(var(--pad) - var(--rowgap)))}
+.card{display:flex;flex-direction:column;min-width:0;container-type:inline-size}
+.card-media{display:block;aspect-ratio:371/520;overflow:hidden;background:var(--slot)}
+.card-media img,.art-media img{width:100%;height:100%;object-fit:cover}
+/* Kickers: one label per project, tracked 8%. Card titles are 7% of the card's width, from 20 to 24, so they keep one proportion to the card in every layout. */
+.kicker{display:block;width:fit-content;margin-top:30px;font-size:8px;letter-spacing:.08em;text-wrap:balance}
+.card-title{margin-top:15px;font-family:var(--serif-titles);font-size:clamp(20px,7cqi,24px);line-height:1.33;line-height:round(1.33em,1px);font-weight:400;text-wrap:balance}
+.card-desc{margin-top:10px;font-size:clamp(15px,.8333vw,16px);line-height:1.33;line-height:round(1.33em,1px);text-wrap:pretty}
+.tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px;padding:20px 0 var(--rowgap)}
+.tag{display:inline-flex;align-items:center;height:16px;padding:0 10px;border:.5px solid var(--grey);border-radius:8px;color:var(--grey);font-size:8px}
+@supports (text-box:trim-both cap alphabetic){.tag{display:inline-block;padding:calc((15px - 1cap) / 2) 10px;line-height:1;white-space:nowrap;text-box:trim-both cap alphabetic}}
+.card:focus-visible .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media (hover:hover){.card:hover .card-title{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}}
+.art{--span:8;--body:clamp(18px,1.1458vw,22px);width:min(840px,calc((100% - 2 * var(--pad) - 11 * var(--gap)) / 12 * var(--span) + (var(--span) - 1) * var(--gap)));margin:0 auto;padding:var(--pad) 0}
+.back{display:block;width:fit-content;font-size:12px;color:var(--grey)}
+@media (hover:hover){.back:hover{color:var(--ink)}}
+.art-kicker{width:fit-content;margin-top:clamp(36px,3.5417vw,68px);letter-spacing:.08em;text-wrap:balance}
+.art-title{margin-top:clamp(14px,1.0417vw,20px);font-family:var(--serif-titles);font-size:clamp(34px,3.125vw,60px);line-height:1.2;line-height:round(1.2em,1px);font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.art-intro{margin-top:clamp(16px,1.25vw,24px);font-size:clamp(22px,1.4583vw,28px);line-height:1.3;line-height:round(1.3em,1px);text-wrap:pretty}
+.art-media{display:block;width:100%;aspect-ratio:840/600;overflow:hidden;background:var(--slot)}
+.art-media.is-contain{background:var(--mount)}
+.art-media.is-contain img{object-fit:contain;padding:6% 0}
+.art-hero{margin-top:clamp(28px,2.0833vw,40px)}
+/* Body copy holds to 30 em, about 70 characters a line; the title, standfirst and pictures keep the full column. */
+.art-body{max-width:30em;margin-top:clamp(40px,3.9063vw,75px);font-size:var(--body);line-height:1.5;line-height:round(1.5em,1px)}
+.art-body p{text-wrap:pretty;hanging-punctuation:first}
+.art-body a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.16em}
+@media (hover:hover){.art-body a:hover{text-decoration:none}}
+.art-body p+p{margin-top:1.5em}
+.art-inline{margin-top:clamp(56px,5.7292vw,110px)}
+@supports (text-box:trim-both cap alphabetic){
+.back{text-box:trim-start cap alphabetic}
 }
-@font-face {
-  font-family: 'Writer';
-  src: url('../assets/fonts/writer-400-italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
+@media (min-width:2200px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:1279px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.art{--span:10}}
+@media (max-width:1023px){
+/* Under 1024 the pane is the first screen, drawn as the sidebar is on a hundredth of the screen's width. On a short screen, such as a phone on its side, u is held so that the whole pane still fits, and the composition centres in the grey. */
+:root{--gut:clamp(24px,6vw,48px);--u:min(1vw, (100svh - 32px) / 125);--bpad:28px}
+.app{flex-direction:column;height:100dvh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none}
+.side{display:contents}
+.side-top{flex:none;height:100%}
+.main{flex:none;height:auto;overflow:visible}
+/* The masthead bar: the name at 14, tracked +5%, 28 above and below its capitals, on solid white. On the home page it waits under the first screen and rises with the index, white on white, so it shows only once it pins at the top and the cards begin to pass beneath it. Its name starts to fade in once the bio has scrolled off the top and is whole 8px after the bar pins. Atop an article it is pinned from the start and its name fades in as the page opens; it is the way back home. Readers who ask for reduced motion, and browsers without scroll-linked animation, see the name throughout. (The name's box is cut to its capitals, which start 0.169 em below the top of a 1.0 line, so it centres exactly.) */
+.bar{display:flex;flex:none;justify-content:center;position:sticky;top:0;z-index:5;height:calc(14px * .662 + 2 * var(--bpad));background:var(--paper);color:var(--ink)}
+@keyframes bar-in{from{opacity:0}}
+@media (prefers-reduced-motion:no-preference){.is-article .bar-link{animation:bar-in .6s ease-out both}@supports (animation-timeline:scroll()){.is-home .bar-link{animation:bar-in linear both;animation-timeline:scroll(nearest block);--lk:calc(22.833 * var(--u) + var(--lp) + .6482 * var(--lf));--fade-from:calc(75.698 * var(--u) + 1px + (100dvh - 75.698 * var(--u) - 2px - var(--lk)) * 5 / 9);animation-range:var(--fade-from) calc(100dvh + 8px)}}}
+.bar-link{display:flex;font-family:var(--serif-caps);align-items:center;padding:0 var(--gut);font-size:14px;line-height:1;letter-spacing:.05em;text-indent:.05em;text-transform:uppercase;white-space:nowrap}
+.bar-name{display:block;height:.662em}
+.bar-name>span{display:block;margin-top:-.169em}
+/* A 0.5px ink rule along the bar's foot: as wide as the cards on the home page, as the article column on articles. */
+.is-home .bar::after{content:"";position:absolute;left:var(--gut);right:var(--gut);bottom:0;height:.5px;background:var(--ink)}
+.is-article .bar::after{content:"";position:absolute;left:max(var(--gut), (100% - 30 * clamp(18px,2.2vw,20px)) / 2);right:max(var(--gut), (100% - 30 * clamp(18px,2.2vw,20px)) / 2);bottom:0;height:.5px;background:var(--ink)}
+/* Articles carry no grey below 1024: no bio, just the masthead bar. The article starts 72 below it, the gap the back link used to keep from the story. */
+.is-article .side-top{display:none}
+.grid{column-gap:var(--gut);padding:40px var(--gut) 8px}
+.tags{padding-bottom:48px}
+.card-desc{font-size:16px}
+/* The article is one centred column, as wide as the body copy's 30 em, so text and pictures share its edges; the space between its parts is the desktop's at its smallest. */
+.art{--body:clamp(18px,2.2vw,20px);width:auto;max-width:calc(30 * var(--body) + 2 * var(--gut));margin:0 auto;padding:72px var(--gut) 56px}
+.back{display:none}
+.art-kicker{margin-top:0}
+.art-title{font-size:clamp(36px,5vw,48px)}
+.art-intro{font-size:clamp(22px,2.9vw,26px)}
 }
-@font-face {
-  font-family: 'Neue York';
-  src: url('../assets/fonts/neue-york-500.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'Neue York Narrow';
-  src: url('../assets/fonts/neue-york-narrow-800.woff2') format('woff2');
-  font-weight: 800;
-  font-style: normal;
-  font-display: swap;
-}
+/* A phone on its side: three columns, so a whole card fits on the screen. */
+@media (min-width:800px) and (max-width:1023px) and (max-height:540px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:599px){.grid{grid-template-columns:minmax(0,1fr);column-gap:0}.card-title{font-size:24px}}
 
-/* ── Tokens ──────────────────────────────────────────────────────────────── */
-:root {
-  --paper: #f8f5d7;
-  --white: #fff;
-  --ink: #000;
-  /* The paper's own hue at 9% saturation, darkened: 4.0:1 on paper. */
-  --grey: #79786e;
-  --cyan: #00aeef;
-  --magenta: #ec008c;
+/* ── Site additions ─────────────────────────────────────────────────────────
+   Not on the boards; needed by the built site. */
 
-  --serif: 'Writer', 'Iowan Old Style', Georgia, 'Times New Roman', serif;
-  --sans: 'Neue York', 'Helvetica Neue', Helvetica, Arial, sans-serif;
-  --narrow: 'Neue York Narrow', 'Arial Narrow', 'Helvetica Neue', sans-serif;
+/* Pictures come from astro:assets as <picture>; it steps aside so the <img> fills its frame. */
+.card-media picture,.art-media picture{display:contents}
 
-  --hair: 1px;
-  --heavy: 6px;
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-io: cubic-bezier(0.65, 0, 0.35, 1);
+/* A skip link for keyboard users: off screen until focused. */
+.skip-link{position:absolute;left:-9999px;top:0;z-index:100;padding:10px 16px;background:var(--ink);color:var(--paper);font-family:var(--mono);font-size:12px;text-transform:uppercase}
+.skip-link:focus{left:8px;top:8px}
 
-  /* Phone: six columns, 20px margins, 12px gutters; Home's hero, panels and the
-     footer stand at an inner margin twice as far in. */
-  --cols: 6;
-  --m: 20px;
-  --mi: calc(2 * var(--m));
-  --g: 12px;
-  /* One column and its gutter. */
-  --pitch: calc((100vw - 2 * var(--m) + var(--g)) / 6);
-  --navh: 40px;
-  /* Where Home's nav lands on arrival, as the masthead's rule. */
-  --navl: 30svh;
-  --inset: 22px;
-  --sec: 72px;
-  /* 1% of the window, up to 1728px wide (where the 1440px measure stops). */
-  --u: min(1vw, 17.28px);
+/* rehype-keep-compounds still wraps hyphenated compounds in span.nw, but they are left to break at
+   the hyphen: the boards set "financial-/services" that way, and holding them together leaves short lines. */
 
-  --s-title: 56px;
-  --s-head: 32px;
-  --s-state: 24px;
-  --s-card: 24px;
-  --s-lead: 20px;
-  --trim-s: calc(var(--s-state) * 0.23);
-}
-@media (min-width: 900px) {
-  :root {
-    --cols: 20;
-    --m: max(8.333vw, calc((100vw - 1440px) / 2));
-    --g: 20px;
-    --pitch: calc((100vw - 2 * var(--m) + var(--g)) / 20);
-    --navh: var(--pitch);
-    --inset: var(--pitch);
-    --sec: calc(2 * var(--pitch));
-    /* 98px and 35.5px at 1366. */
-    --s-title: calc(7.17 * var(--u));
-    --s-state: calc(2.6 * var(--u));
-    --s-head: var(--s-state);
-    --s-card: 20px;
-    --s-lead: 24px;
-  }
-}
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  background: var(--paper);
-  scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--navh) + 24px);
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-/* The site script eases the wheel itself (site.ts). */
-html.has-smooth {
-  scroll-behavior: auto;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  background: var(--paper);
-  color: var(--ink);
-  font-family: var(--serif);
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: -0.03em;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  font-kerning: normal;
-  font-variant-ligatures: common-ligatures;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-p {
-  margin: 0;
-  font-weight: 400;
-}
-
-a {
-  color: inherit;
-}
-
-::selection {
-  background: var(--ink);
-  color: var(--paper);
-}
-
-a:focus-visible,
-button:focus-visible {
-  outline: 2px solid currentColor;
-  outline-offset: 4px;
-}
-
-img,
-video,
-picture,
-svg,
-canvas {
-  display: block;
-  max-width: 100%;
-}
-
-button {
-  font: inherit;
-  color: inherit;
-  border-radius: 0;
-}
-
-main {
-  display: block;
-  flex: 1 0 auto;
-}
-
-/* The two halves of the work. */
-.is-editorial {
-  --accent: var(--cyan);
-}
-.is-brand {
-  --accent: var(--magenta);
-}
-
-/* ── Text roles ──────────────────────────────────────────────────────────── */
-/* Page titles: Neue York Normal Medium, 98px at 1366, 56px on the phone. */
-.t-title {
-  --lh: 0.94;
-  --trim: calc(var(--s-title) * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: var(--s-title);
-  line-height: var(--lh);
-  letter-spacing: -0.012em;
-}
-/* Statements: Writer, set tight; emphasis in Neue York Narrow Extrabold. */
-.t-state {
-  --lh: 1.167;
-  --trim: calc(var(--s-state) * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: var(--s-state);
-  line-height: var(--lh);
-  letter-spacing: -0.05em;
-}
-.t-state strong,
-.x,
-.words .hl {
-  font-family: var(--narrow);
-  font-weight: 800;
-  letter-spacing: -0.008em;
-}
-/* A post's deck; Work's card titles. */
-.t-lead {
-  --lh: 1.25;
-  --trim: calc(var(--s-lead) * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: var(--s-lead);
-  line-height: var(--lh);
-  letter-spacing: -0.02em;
-}
-.t-body {
-  --lh: 1.5;
-  --trim: calc(16px * (var(--lh) - 0.71) / 2);
-  font-family: var(--serif);
-  font-size: 16px;
-  line-height: var(--lh);
-  letter-spacing: -0.03em;
-}
-/* Home's body copy and card titles, the footer's ways to reach Mig. */
-.t-copy {
-  --lh: 1.375;
-  --trim: calc(16px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 16px;
-  line-height: var(--lh);
-  letter-spacing: -0.02em;
-}
-.t-nav {
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-.t-label {
-  --lh: 1.2;
-  --trim: calc(10px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 10px;
-  line-height: var(--lh);
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-/* The cards' kickers; the footer's last line. */
-.t-small {
-  --lh: 1.2;
-  --trim: calc(8px * (var(--lh) - 0.714) / 2);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 8px;
-  line-height: var(--lh);
-  letter-spacing: 0.045em;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-}
-/* Statements break where the sketches break them, from 900px; on the phone the
-   lines wrap freely. */
-@media (max-width: 899px) {
-  .lb {
-    display: none;
-  }
-}
-
-/* ── Layout ──────────────────────────────────────────────────────────────── */
-.wrap {
-  padding-inline: var(--m);
-}
-/* Work, Thoughts, a post and the 404: columns 2–19 from 900px. */
-.pg {
-  padding-top: 40px;
-  padding-bottom: 96px;
-}
-@media (min-width: 900px) {
-  .pg {
-    padding-top: calc(99px - var(--s-title) * (0.94 - 0.714) / 2);
-    padding-bottom: calc(3 * var(--pitch));
-  }
-  .pg-col {
-    margin-inline: calc((100% + var(--g)) / 20);
-  }
-}
-.pg-title {
-  margin-left: -0.045em;
-}
-
-.rule {
-  height: var(--hair);
-  background: var(--ink);
-}
-.rule-h {
-  height: var(--heavy);
-  background: var(--ink);
-}
-
-/* ── Panels: white, framed by 6px bars on one or two sides that meet at a
-   corner and end at the panel's edges. The bars draw in as the panel arrives,
-   along one side to the corner and on along the other. ── */
-.panel {
-  position: relative;
-  background: var(--white);
-}
-.panel::before,
-.panel::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  background: var(--ink);
-  pointer-events: none;
-}
-.panel::before {
-  left: 0;
-  right: 0;
-  height: var(--heavy);
-}
-.panel::after {
-  top: 0;
-  bottom: 0;
-  width: var(--heavy);
-}
-.panel.bt::before {
-  top: 0;
-}
-.panel.bb::before {
-  bottom: 0;
-}
-.panel.br::after {
-  right: 0;
-}
-.panel.bl::after {
-  left: 0;
-}
-.panel:not(.bt):not(.bb)::before,
-.panel:not(.bl):not(.br)::after {
-  display: none;
-}
-.panel::before {
-  transform-origin: 0 50%;
-}
-.panel::after {
-  transform-origin: 50% 0;
-}
-.panel.bt.bl::before,
-.panel.bb.br::before {
-  transform-origin: 100% 50%;
-}
-.js .panel[data-frame]::before,
-.js .panel[data-frame]::after {
-  transition: transform 0.75s var(--ease-io);
-}
-.js .panel.bt[data-frame]::after,
-.js .panel.bb[data-frame]::before {
-  transition-delay: 0.6s;
-}
-.js .panel[data-frame]:not(.is-in)::before {
-  transform: scaleX(0);
-}
-.js .panel[data-frame]:not(.is-in)::after {
-  transform: scaleY(0);
-}
-
-/* ── Utilities ───────────────────────────────────────────────────────────── */
-.nw {
-  white-space: nowrap;
-}
-.me-sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
-  padding: 0;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  white-space: nowrap;
-  border: 0;
-}
-/* Inline links in copy. */
-a.ul {
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.2em;
-  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
-  transition: text-decoration-color 0.25s ease;
-}
-a.ul:hover {
-  text-decoration-color: currentColor;
-}
-
-/* ── The button: 12px capitals, then a 32px hairline ring with an arrow. Under
-   the pointer the ring fills with the colour of the work it leads to, the arrow
-   turns white and steps on, and the words underline. ── */
-.cta {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  color: inherit;
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 12px;
-  line-height: 1;
-  letter-spacing: 0;
-  text-transform: uppercase;
-  font-feature-settings: 'case';
-  white-space: nowrap;
-  text-decoration: none;
-}
-.cta-ring {
-  display: flex;
-  flex-shrink: 0;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border: var(--hair) solid currentColor;
-  border-radius: 50%;
-  transition:
-    background-color 0.35s ease,
-    border-color 0.35s ease;
-}
-.cta-ring svg {
-  transition:
-    transform 0.5s var(--ease),
-    color 0.35s ease;
-}
-@media (hover: hover) {
-  .cta:hover .cta-ring {
-    background-color: var(--accent, var(--ink));
-    border-color: var(--accent, var(--ink));
-  }
-  .cta:hover .cta-ring svg {
-    color: var(--white);
-    transform: translateX(2px);
-  }
-  .cta:hover .cta-label {
-    text-decoration-line: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
-  }
-}
-
-/* ── Motion. Parts are hidden only while script runs (html.js, BaseHead). ──
-   Rise: parts rise into place as they come up the screen ([data-rv]); display
-   lines rise a word at a time, each inside its own mask ([data-rise] .rw);
-   pictures rise into their frames from the bottom edge. Fill-in: statements
-   with emphasis come up word by word as they're read (.words, --wp from the
-   site script). */
-.js [data-rv] {
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 0.9s var(--ease),
-    transform 1.1s var(--ease);
-  transition-delay: calc(var(--d, 0) * 90ms);
-}
-.js [data-rv].is-in {
-  opacity: 1;
-  transform: none;
-}
-.rw {
-  display: inline-block;
-  overflow: clip;
-  vertical-align: top;
-  padding-block: 0.12em;
-  margin-block: -0.12em;
-}
-.rw > span {
-  display: inline-block;
-  transition: transform 1.05s var(--ease);
-  transition-delay: calc(var(--i) * 24ms + var(--rd, 0ms));
-}
-.js [data-rise]:not(.is-in) .rw > span {
-  transform: translateY(110%);
-}
-.words .w {
-  transition: opacity 0.2s linear;
-}
-.js .words .w {
-  opacity: clamp(0.14, calc(0.14 + (var(--wp, 0) * (var(--n) + 6) - var(--i)) * 0.22), 1);
-}
-
-/* A picture cropped to its frame (Frame.astro). */
-.frame {
-  position: relative;
-  overflow: hidden;
-  overflow: clip;
-  background: var(--white);
-}
-.frame picture,
-.frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.frame img {
-  object-fit: cover;
-}
-.js [data-rv] .frame img {
-  transition:
-    clip-path 1.25s var(--ease) calc(var(--d, 0) * 90ms + 0.15s),
-    transform 1.2s var(--ease);
-}
-.js [data-rv]:not(.is-in) .frame img {
-  clip-path: inset(100% 0 0 0);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js [data-rise]:not(.is-in) .rw > span {
-    transform: none;
-  }
-  .js [data-rv] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
-  .js .words .w {
-    opacity: 1;
-  }
-  .js [data-rv]:not(.is-in) .frame img {
-    clip-path: none;
-  }
-  .js .panel[data-frame]:not(.is-in)::before,
-  .js .panel[data-frame]:not(.is-in)::after {
-    transform: none;
-  }
-}
+/* Thoughts posts can carry more than paragraphs: subheads, lists, quotes. They keep the body's
+   size and leading; subheads take the body size too, since the faces have one weight. */
+.art-body h2,.art-body h3{margin:1.5em 0 0;font-family:var(--mono);font-size:12px;font-weight:400;line-height:1.5;letter-spacing:.08em;text-transform:uppercase}
+.art-body h2+p,.art-body h3+p{margin-top:.75em}
+.art-body ul,.art-body ol{margin:1.5em 0 0;padding-left:1.3em}
+.art-body blockquote{margin:1.5em 0 0;padding-left:1em;border-left:1px solid var(--ink)}
+.art-body hr{margin:1.5em 0 0;border:0;border-top:.5px solid var(--ink)}
+.art-body img{width:100%;height:auto;margin-top:1.5em}

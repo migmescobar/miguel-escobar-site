@@ -1,0 +1,509 @@
+{
+  "note": "Final copy, in index order. Keep every character: curly quotes, dashes and the no-break spaces. card: the index picture (5:7, cover, object-position). hero and inline: the article pictures (7:5). inline null: no picture yet, show nothing. links: outbound links, not placed in the design yet; see HANDOFF.md.",
+  "projects": [
+    {
+      "order": 1,
+      "slug": "trust-bank",
+      "url": "/work/trust-bank/",
+      "name": "Trust Bank",
+      "kicker": "Fintech GTM launch",
+      "title": "A Million-Dollar Launch for a Cashback Card",
+      "summary": "I led the copy for an award-winning launch that put S$1 million up for grabs, across film, out-of-home and a cash chamber.",
+      "tags": [
+        "Copy lead",
+        "Fintech"
+      ],
+      "standfirst": "To launch its Cashback card, Trust Bank put S$1 million up for grabs. I led the copy for the award-winning campaign.",
+      "card": {
+        "image": "home-advertising.jpg",
+        "position": "50% 50%",
+        "alt": "A woman laughing, a Trust cashback Visa card held over one eye, as banknotes and confetti rain down."
+      },
+      "hero": {
+        "image": "ads-trust.jpg",
+        "position": "50% 50%",
+        "alt": "A woman laughing as Singapore dollar notes and gold confetti rain around her, holding up a Trust Bank cashback card."
+      },
+      "body": [
+        "The campaign started from a question most people have already answered in their heads: what would you do with a million dollars? In “If Only”, a comic film directed by Tanya Kneale, its characters dream out loud about the money, then look down at their cards.",
+        "Ads at bus stops, in MRT stations and on trains set up a scavenger hunt for cardholders. Influencers received silver briefcases with no cash inside. At live events, customers stepped into a chamber to catch flying notes.",
+        "Iris Singapore created the campaign with Havas Media. Every line went through financial-services compliance review."
+      ],
+      "inline": {
+        "kind": "cover",
+        "image": "home-advertising.jpg",
+        "position": "50% 38%",
+        "alt": "A woman laughing, a Trust cashback Visa card held over one eye, as banknotes and confetti rain down."
+      },
+      "links": []
+    },
+    {
+      "order": 2,
+      "slug": "online-safety-commission",
+      "url": "/work/online-safety-commission/",
+      "name": "Online Safety Commission",
+      "kicker": "Government agency launch",
+      "title": "Launching Singapore’s Online Safety Commission",
+      "summary": "Web copy, explainers, leaflets and video scripts telling people what counts as online harm, and how the new commission can help.",
+      "tags": [
+        "Copywriting",
+        "Online safety"
+      ],
+      "standfirst": "The commission helps people harmed online. I developed the content and messaging that introduced it to the public.",
+      "card": {
+        "image": "osc-keyboard.jpg",
+        "position": "52% 50%",
+        "alt": "Hands typing on a backlit keyboard in a dark room."
+      },
+      "hero": {
+        "image": "osc-keyboard.jpg",
+        "position": "50% 50%",
+        "alt": "Hands typing on a backlit keyboard in a dark room."
+      },
+      "body": [
+        "The commission acts on five harms: intimate image abuse, image-based child abuse, doxxing, online harassment and online stalking. The launch had to explain each one plainly and point people to the report form.",
+        "I wrote and edited the web copy, service articles, leaflets, infographics, banner ads and explainer video scripts."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Visit osc.gov.sg",
+          "url": "https://www.osc.gov.sg/"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "slug": "age-assurance",
+      "url": "/work/age-assurance/",
+      "name": "Age Assurance",
+      "kicker": "Public education campaign",
+      "title": "Explaining Age Checks in Singapore’s App Stores",
+      "summary": "A film, explainers and ads for IMDA, as app stores began checking whether their users are under 18.",
+      "tags": [
+        "Scriptwriting",
+        "Child safety"
+      ],
+      "standfirst": "When Singapore’s app stores began checking for users under 18 in April 2026, I developed IMDA’s launch content.",
+      "card": {
+        "image": "home-age-checks.jpg",
+        "position": "50% 35%",
+        "alt": "A shopkeeper raising her hand to a boy holding beer beneath an “Under 18” sign, from the Age Assurance Measures campaign."
+      },
+      "hero": {
+        "image": "home-age-checks.jpg",
+        "position": "50% 40%",
+        "alt": "A shopkeeper raising her hand to a boy holding beer beneath an “Under 18” sign, from the Age Assurance Measures campaign."
+      },
+      "body": [
+        "The film, explainers and ads covered why the checks exist, to keep children away from apps not meant for them, and how they work: facial age estimation, a credit card, Singpass or another government ID.",
+        "It ran alongside my work on the launch of the Online Safety Commission."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Watch the film",
+          "url": "https://www.youtube.com/watch?v=HXkZmhEBnBQ"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "slug": "intimate-image-abuse",
+      "url": "/work/intimate-image-abuse/",
+      "name": "Intimate Image Abuse",
+      "kicker": "Investigative feature",
+      "title": "Exposing the Facebook Groups Trading Intimate Images",
+      "summary": "An investigation into the “Pastor Hokage” groups, the largest with 2.9 million members, where men traded women’s photos without consent.",
+      "tags": [
+        "Investigation",
+        "Platform abuse"
+      ],
+      "standfirst": "In 2017 I investigated Facebook groups, one with 2.9 million members, where men shared women’s intimate images without consent.",
+      "card": {
+        "image": "home-pulpit.jpg",
+        "position": "50% 40%",
+        "alt": "Halftone hands reaching toward pixelated images inside retro computer windows, from the Esquire Philippines investigation."
+      },
+      "hero": {
+        "image": "home-pulpit.jpg",
+        "position": "50% 46%",
+        "alt": "Halftone hands reaching toward pixelated images inside retro computer windows, from the Esquire Philippines investigation."
+      },
+      "body": [
+        "Most of the groups went by some version of “Bible Study ni Pastor Hokage”, after slang for a man who is good with women. Members were pressed to contribute original material, including photos of women they knew and, at worst, of girls who appeared to be underage.",
+        "The story showed readers how to report the pages to Facebook, and closed groups to the cybercrime division of the National Bureau of Investigation. Within days, five of the six pages it named had been taken down.",
+        "It drew national attention, and set off a reckoning over abuse that had been hiding in plain sight."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Read it on Esquire",
+          "url": "https://www.esquiremag.ph/long-reads/notes-and-essays/the-rise-of-pastor-culture-and-why-it-must-end-a1513-20170629-lfrm"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "slug": "wikipedia",
+      "url": "/work/wikipedia/",
+      "name": "Wikipedia",
+      "kicker": "Investigative feature",
+      "title": "How to Whitewash a Dictator on Wikipedia",
+      "summary": "Edits to Ferdinand Marcos’s Wikipedia page surged around his burial in the Heroes’ Cemetery. I tracked the fight over how martial law is remembered.",
+      "tags": [
+        "Investigation",
+        "Information integrity"
+      ],
+      "standfirst": "After Ferdinand Marcos was buried in the Heroes’ Cemetery, I reported on the edit war over how Wikipedia remembers martial law.",
+      "card": {
+        "image": "home-whitewash.jpg",
+        "position": "50% 25%",
+        "alt": "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator.”"
+      },
+      "hero": {
+        "image": "home-whitewash.jpg",
+        "position": "50% 34%",
+        "alt": "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator.”"
+      },
+      "body": [
+        "The page was edited more than 1,500 times in 2016 and 2017, against fewer than 500 times between 2012 and 2014. More than 1,000 of those edits came in the year around the burial. One had cut the word “kleptocrat” from the article’s opening; it was reverted.",
+        "The story drew on Carlos Nazareno, a programmer among the volunteer editors guarding the pages, and the historian Ambeth Ocampo, who urged readers to check Wikipedia and report what they found wrong.",
+        "It carried legal and political exposure, and drew national attention."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Read it on Esquire",
+          "url": "https://www.esquiremag.ph/politics/opinion/fighting-for-history-on-the-wikipedia-battlefield-a00207-20170817-lfrm2"
+        }
+      ]
+    },
+    {
+      "order": 6,
+      "slug": "eddie-garcia",
+      "url": "/work/eddie-garcia/",
+      "name": "Eddie Garcia",
+      "kicker": "Video interview",
+      "title": "Eddie Garcia, at 89, on What He’s Learned",
+      "summary": "I wrote and produced the interview with the icon of Filipino cinema that became Esquire Philippines’ most-viewed editorial original.",
+      "tags": [
+        "Writing",
+        "Production"
+      ],
+      "standfirst": "I wrote and produced the interview, which became Esquire Philippines’ most-viewed editorial original.",
+      "card": {
+        "image": "home-editorial.jpg",
+        "position": "50% 50%",
+        "alt": "A dramatic, low-key editorial portrait of actor Eddie Garcia against a black background."
+      },
+      "hero": {
+        "image": "editorial-culture.jpg",
+        "position": "50% 50%",
+        "alt": "A dramatic, low-key editorial close-up portrait of actor Eddie Garcia in a pinstriped suit against a dark background, from a feature in Esquire Philippines."
+      },
+      "body": [
+        "“What I’ve Learned” gives a life’s lessons in the subject’s own words. Garcia, an icon of Filipino cinema’s golden age, talked about discipline and a career of nearly seven decades.",
+        "He died the following year, at 90."
+      ],
+      "inline": {
+        "kind": "cover",
+        "image": "home-editorial.jpg",
+        "position": "50% 34%",
+        "alt": "A dramatic, low-key editorial portrait of actor Eddie Garcia against a black background."
+      },
+      "links": [
+        {
+          "label": "Watch on YouTube",
+          "url": "https://www.youtube.com/watch?v=yY4LLYrMHt8"
+        }
+      ]
+    },
+    {
+      "order": 7,
+      "slug": "gotyme-bank",
+      "url": "/work/gotyme-bank/",
+      "name": "GoTyme Bank",
+      "kicker": "Digital bank launch",
+      "title": "Selling a Digital Bank on Its Human Touch",
+      "summary": "As copy lead on GoTyme Bank’s Philippine launch, I wrote the concept and copy for a film and three shorts.",
+      "tags": [
+        "Copy lead",
+        "Fintech"
+      ],
+      "standfirst": "As copy lead on the Philippine launch, I wrote the concept and copy for a film and three shorts.",
+      "card": {
+        "image": "ads-gotyme.jpg",
+        "position": "50% 50%",
+        "alt": "A grinning presenter in a suit points to a framed portrait of a man held up before a seated audience, from the GoTyme Bank campaign film."
+      },
+      "hero": {
+        "image": "ads-gotyme.jpg",
+        "position": "50% 50%",
+        "alt": "A grinning presenter in a suit points to a framed portrait of a man held up before a seated audience, from the GoTyme Bank campaign film."
+      },
+      "body": [
+        "The film, “Not All Rewards Are Created Equal”, made the case for Go Rewards, the points customers earn when they shop."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Watch the film",
+          "url": "https://www.youtube.com/watch?v=yBnokrkGRbM"
+        }
+      ]
+    },
+    {
+      "order": 8,
+      "slug": "nba",
+      "url": "/work/nba/",
+      "name": "NBA",
+      "kicker": "Sports newsletters",
+      "title": "Writing the NBA’s Weekly Newsletters for Asia-Pacific",
+      "summary": "Weekly newsletters and event copy for fans in Australia and New Zealand, Japan and the Philippines, each tuned to its market.",
+      "tags": [
+        "Copywriting",
+        "Localisation"
+      ],
+      "standfirst": "I wrote and adapted the newsletters for fans in Australia and New Zealand, Japan and the Philippines.",
+      "card": {
+        "image": "ads-nba.jpg",
+        "position": "50% 50%",
+        "alt": "A dramatic NBA promotional collage of San Antonio Spurs and New York Knicks players over city skylines, with a golden basketball."
+      },
+      "hero": {
+        "image": "ads-nba.jpg",
+        "position": "50% 50%",
+        "alt": "A dramatic NBA promotional collage of San Antonio Spurs and New York Knicks players over city skylines, with a golden basketball."
+      },
+      "body": [
+        "Each market gets its own angle: Rui Hachimura for Japan, Jordan Clarkson for the Philippines, British spelling for Australia. Otherwise the copy stays neutral on teams and players.",
+        "Beyond the weekly sends, I wrote copy for NBA House events in Japan, Australia and the Philippines, the Rising Stars Invitational and the league’s Finals."
+      ],
+      "inline": null,
+      "links": []
+    },
+    {
+      "order": 9,
+      "slug": "politics-in-esquire",
+      "url": "/work/politics-in-esquire/",
+      "name": "Politics in Esquire",
+      "kicker": "Political interviews",
+      "title": "Interviewing the Duterte Era",
+      "summary": "Interviews and features from the first years of the Duterte presidency, with Salvador Panelo, Richard Gordon and Mocha Uson.",
+      "tags": [
+        "Interviews",
+        "Politics"
+      ],
+      "standfirst": "As online culture wars took hold, I interviewed the people shaping Philippine politics for Esquire.",
+      "card": {
+        "image": "ph-politics-uson.jpg",
+        "position": "50% 8%",
+        "alt": "Mocha Uson in a black coat, her mouth covered with a strip of grey tape."
+      },
+      "hero": {
+        "image": "ph-politics-uson.jpg",
+        "position": "50% 14%",
+        "alt": "Mocha Uson in a black coat, her mouth covered with a strip of grey tape."
+      },
+      "body": [
+        "With Audrey Carpio, I interviewed Salvador Panelo, then Presidential Legal Counsel, on the drug war, the Marcos burial, the West Philippine Sea and the abolition of Congress.",
+        "Senator Richard Gordon, chairman of the Philippine Red Cross, gave me his “What I’ve Learned”: on egotism, cowboy movies, and why Lancelot beat Arthur.",
+        "The run also included Esquire’s December 2016 profile of Mocha Uson, the pro-Duterte blogger then drawing more clicks than the news outlets that covered her."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Salvador Panelo",
+          "url": "https://www.esquiremag.ph/long-reads/esqa/salvador-panelo-a1513-a1521-20160919-lfrm3"
+        },
+        {
+          "label": "Richard Gordon",
+          "url": "https://www.esquiremag.ph/long-reads/what-ive-learned/richard-gordon-what-i-ve-learned-a00207-20170717-lfrm"
+        },
+        {
+          "label": "Mocha Uson",
+          "url": "https://www.esquiremag.ph/long-reads/profiles/mocha-uson-full-text-a1521-20161202-lfrm4"
+        }
+      ]
+    },
+    {
+      "order": 10,
+      "slug": "tatler-asia",
+      "url": "/work/tatler-asia/",
+      "name": "Tatler Asia",
+      "kicker": "Profile series",
+      "title": "Asia’s Most Influential, in 100 Short Profiles",
+      "summary": "More than 100 microprofiles of honourees in Singapore and the Philippines for Tatler’s 2021 list, plus an op-ed in an honouree’s voice.",
+      "tags": [
+        "Profiles",
+        "Op-eds"
+      ],
+      "standfirst": "I profiled more than 100 honourees in Singapore and the Philippines for Tatler’s 2021 list.",
+      "card": {
+        "image": "editorial-tatler.jpg",
+        "position": "50% 50%",
+        "alt": "Tatler’s “Asia’s Most Influential” series title, set in white and gold serif lettering on black."
+      },
+      "hero": {
+        "image": "editorial-tatler.jpg",
+        "position": "50% 50%",
+        "alt": "Tatler’s “Asia’s Most Influential” series title, set in white and gold serif lettering on black."
+      },
+      "body": [
+        "I also wrote an as-told-to op-ed with the Hong Kong auctioneer Jonathan Crockett, on art, influence and the purveyor’s responsibility."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Read the Crockett op-ed",
+          "url": "https://www.tatlerasia.com/power-purpose/ideas-education/art-influence-and-the-purveyors-responsibility-according-to-top-auctioneer-jonathan-crockett"
+        }
+      ]
+    },
+    {
+      "order": 11,
+      "slug": "smile",
+      "url": "/work/smile/",
+      "name": "Smile",
+      "kicker": "Magazine cover story",
+      "title": "In Basketball Country, an Oasis for Football",
+      "summary": "A cover story for Cebu Pacific’s in-flight magazine on Barotac Nuevo, the Iloilo town that plays football in a country devoted to basketball.",
+      "tags": [
+        "Reporting",
+        "Travel"
+      ],
+      "standfirst": "For Cebu Pacific’s in-flight magazine, I wrote the cover story on Barotac Nuevo, a football town in Iloilo.",
+      "card": {
+        "image": "mag-smile-2020-02.jpg",
+        "position": "50% 50%",
+        "alt": "The February 2020 cover of Smile, Cebu Pacific Air’s in-flight magazine: a boy runs across tidal flats in Iloilo."
+      },
+      "hero": {
+        "image": "editorial-smile.jpg",
+        "position": "50% 50%",
+        "alt": "A football match on the town plaza pitch in front of the historic Barotac Nuevo church in Iloilo, for the Smile magazine cover story."
+      },
+      "body": [],
+      "inline": {
+        "kind": "contain",
+        "image": "mag-smile-2020-02.jpg",
+        "alt": "The February 2020 cover of Smile, Cebu Pacific Air’s in-flight magazine: a boy runs across tidal flats in Iloilo."
+      },
+      "links": [
+        {
+          "label": "Read the issue",
+          "url": "https://smile.ink-live.com/html5/reader/production/default.aspx?pubname=&edid=029443cb-cf76-46cf-a91b-5360ee2806f0"
+        }
+      ]
+    },
+    {
+      "order": 12,
+      "slug": "a-few-good-men",
+      "url": "/work/a-few-good-men/",
+      "name": "A Few Good Men",
+      "kicker": "Profile series",
+      "title": "A Few Good Men",
+      "summary": "Four profiles for Esquire’s “A Good Man” series: men building libraries, a school in Payatas, a guide to college and clean-water missions.",
+      "tags": [
+        "Profiles",
+        "Social enterprise"
+      ],
+      "standfirst": "For Esquire’s “A Good Man” series, I profiled four men building public goods.",
+      "card": {
+        "image": "work-goodmen-43.jpg",
+        "position": "50% 50%",
+        "alt": "A man in a blue shirt holds a stack of books in front of library shelves."
+      },
+      "hero": {
+        "image": "work-goodmen-43.jpg",
+        "position": "50% 50%",
+        "alt": "A man in a blue shirt holds a stack of books in front of library shelves."
+      },
+      "body": [
+        "Quintin Pastrana’s Library Renewal Partnership, founded in 2010 to build 200 libraries, was nearing its 1,000th. Roy Moore, a Briton, started a football club for the children of Payatas, then helped build a school.",
+        "Henry Motte-Muñoz’s Edukasyon matched students with courses and scholarships, and counted more than a million users in 18 months. Carlo Delantar had taken Waves For Water’s clean-water missions to more than 50 provinces."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Quintin Pastrana",
+          "url": "https://www.esquiremag.ph/long-reads/profiles/quintin-pastrana-is-building-the-public-libraries-we-should-already-have-a00207-20171020-lfrm2"
+        },
+        {
+          "label": "Roy Moore",
+          "url": "https://www.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2"
+        },
+        {
+          "label": "Henry Motte-Muñoz",
+          "url": "https://www.esquiremag.ph/long-reads/profiles/henry-motte-munoz-a-good-man-a00207-20171026-lfrm"
+        },
+        {
+          "label": "Carlo Delantar",
+          "url": "https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm"
+        }
+      ]
+    },
+    {
+      "order": 13,
+      "slug": "alcon",
+      "url": "/work/alcon/",
+      "name": "Alcon",
+      "kicker": "Brand campaign",
+      "title": "Film and Visuals for Alcon’s Contact Lenses",
+      "summary": "Film and visuals for PRECISION1™ and TOTAL1® lenses, developed for markets across the globe.",
+      "tags": [
+        "Brand film",
+        "Eye care"
+      ],
+      "standfirst": "For PRECISION1™ and TOTAL1® lenses, developed for markets across the globe.",
+      "card": {
+        "image": "ads-alcon.jpg",
+        "position": "50% 50%",
+        "alt": "A woman working at a laptop in a warm-lit, elegant dark-blue office with abstract art behind her, from an Alcon campaign."
+      },
+      "hero": {
+        "image": "ads-alcon.jpg",
+        "position": "50% 50%",
+        "alt": "A woman working at a laptop in a warm-lit, elegant dark-blue office with abstract art behind her, from an Alcon campaign."
+      },
+      "body": [],
+      "inline": null,
+      "links": []
+    },
+    {
+      "order": 14,
+      "slug": "leon-denim",
+      "url": "/work/leon-denim/",
+      "name": "Léon Denim",
+      "kicker": "Style feature",
+      "title": "The First Filipino-Made Raw Selvedge Jeans",
+      "summary": "How three denimheads built Léon Denim in a Cavite workshop, with Japanese fabric and machines from shuttered factories.",
+      "tags": [
+        "Reporting",
+        "Style"
+      ],
+      "standfirst": "For Esquire Philippines, I profiled the denimheads behind Léon Denim and their Cavite workshop.",
+      "card": {
+        "image": "work-denim-43.jpg",
+        "position": "50% 50%",
+        "alt": "Folded raw selvedge denim stacked in front of bolts of fabric."
+      },
+      "hero": {
+        "image": "work-denim-43.jpg",
+        "position": "50% 50%",
+        "alt": "Folded raw selvedge denim stacked in front of bolts of fabric."
+      },
+      "body": [
+        "Brothers Jake and Albert Antig started the brand with Raul Lejano in 2014. A former Levi’s tailor helped them make their first pair, on machines bought from closed factories and retiring tailors. Their fabric comes from Collect Mills, which also supplies Japan Blue and Momotaro."
+      ],
+      "inline": null,
+      "links": [
+        {
+          "label": "Read it on Esquire",
+          "url": "https://www.esquiremag.ph/style/fashion/local-denimheads-have-produced-the-first-filipino-made-raw-selvedge-jeans-a00207-20171024-lfrm2"
+        }
+      ]
+    }
+  ]
+}

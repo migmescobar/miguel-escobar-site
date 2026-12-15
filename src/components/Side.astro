@@ -1,0 +1,41 @@
+---
+// The grey pane (1024 and wider: the fixed left column; under 1024: Home's first
+// screen) and the masthead bar (under 1024 only). Structure as on the reference
+// pages in docs/redesign-2027/reference/. On Home the name is the page's <h1>
+// and the bar, which repeats it, is hidden from assistive tech and the tab
+// order; on articles the name is a plain link and the bar is the way home.
+import { BIO, CONTACT_LINKS } from '../consts';
+
+interface Props {
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const Mast = home ? 'h1' : 'div';
+---
+
+<aside class="side" aria-label="About Miguel Escobar">
+  <div class="side-top">
+    <Mast class="mast"><a class="mast-link" href="/" aria-label="Miguel Escobar, home"><span class="mast-name"><span class="mast-line">M<span class="k1">i</span><span class="k1">g</span>uel</span> <span class="mast-line"><span class="k15">E</span><span class="k1">s</span><span class="k2">c</span><span class="k2">o</span><span class="k3">b</span><span class="k15">a</span>r</span></span></a></Mast>
+    <div class="rule rule-bio" aria-hidden="true"></div>
+    <p class="bio">{BIO.text} <strong>{BIO.status}</strong></p>
+    <div class="rule rule-links" aria-hidden="true"></div>
+    <nav class="links mono" aria-label="Contact">
+      {
+        CONTACT_LINKS.map(({ label, href, newTab }) =>
+          newTab ? (
+            <a class="bl" href={href} target="_blank" rel="noopener">{label}</a>
+          ) : (
+            <a class="bl" href={href}>{label}</a>
+          ),
+        )
+      }
+    </nav>
+  </div>
+  {
+    home ? (
+      <div class="bar" aria-hidden="true"><a class="bar-link" href="/" aria-label="Miguel Escobar, home" tabindex="-1"><span class="bar-name"><span>Miguel Escobar</span></span></a></div>
+    ) : (
+      <div class="bar"><a class="bar-link" href="/" aria-label="Miguel Escobar, home"><span class="bar-name"><span>Miguel Escobar</span></span></a></div>
+    )
+  }
+</aside>
