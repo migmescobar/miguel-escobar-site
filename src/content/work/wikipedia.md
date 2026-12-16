@@ -3,7 +3,7 @@ order: 5
 name: "Wikipedia"
 kicker: "Investigative feature"
 title: "How to Whitewash a Dictator on Wikipedia"
-summary: "Edits to Ferdinand Marcos’s Wikipedia page surged around the time of his controversial burial in 2017. This ignited a war for truth, waged by volunteer editors online."
+summary: "Edits to Ferdinand Marcos’s Wikipedia page surged around the time of his controversial burial in 2016. This ignited a war for truth, waged by volunteer editors online."
 tags:
   - "Investigative journalism"
   - "Information integrity"
@@ -26,7 +26,7 @@ Read the story [here](https://www.esquiremag.ph/politics/opinion/fighting-for-hi
 
 Should Ferdinand Marcos’s Wikipedia page refer to him as a kleptocrat, as well as a former president of the Philippines? What language should be used when recounting a nation’s troubled history on a politically neutral repository of knowledge?
 
-These were the sort of questions that volunteer Wikipedia editors faced when, in 2017, there seemed to be a concerted effort to revise entries related to the late dictator. His family’s political resurgence had been stewing since their return to the Philippines in 1991, and came to a head in 2017, when then-president Rodrigo Duterte granted a hero’s burial for the family’s patriarch. Someone was trying to rewrite history, and Wikipedia was one of the platforms on their agenda.
+These were the sort of questions that volunteer Wikipedia editors faced when, in 2017, there seemed to be a concerted effort to revise entries related to the late dictator. His family’s political resurgence had been stewing since their return to the Philippines in 1991, and came to a head in 2016, when then-president Rodrigo Duterte granted a hero’s burial for the family’s patriarch. Someone was trying to rewrite history, and Wikipedia was one of the platforms on their agenda.
 
 The story drew on Carlos Nazareno, a programmer among the volunteer editors guarding the pages, and the historian Ambeth Ocampo, who urged readers to check Wikipedia and report what they found wrong.
 
