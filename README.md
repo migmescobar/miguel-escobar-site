@@ -206,9 +206,10 @@ the values in quotes. They show in the grey pane on every page.
 > formula is in `docs/redesign-2027/HANDOFF.md`, section 6. Then redraw the share
 > images (`npm run assets:og`): they set the bio too.
 
-**Your CV.** Your CV lives at `public/MiguelEscobar_2026_CV_Resume.pdf`. To update it later,
+**Your CV.** Your CV lives at `public/MiguelEscobar_2027_CV_Resume.pdf`. To update it later,
 replace that file with a new PDF, keeping the **same file name** — the "Download my CV" link
-then just works.
+then just works. (`MiguelEscobar_2026_CV_Resume.pdf`, the old address, holds a copy of the same CV,
+so links sent out before 2027 still get the current one.)
 
 ### Pictures
 

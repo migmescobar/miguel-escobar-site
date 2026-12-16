@@ -26,7 +26,7 @@ export const CONTACT = {
   phoneHref: 'https://wa.me/6598517897',
   linkedin: 'https://www.linkedin.com/in/mig-escobar',
   /** CV lives in /public. Replace the file there to update the download. */
-  cv: '/MiguelEscobar_2026_CV_Resume.pdf',
+  cv: '/MiguelEscobar_2027_CV_Resume.pdf',
 };
 
 /** The pane's contact links, in order: two columns, email and phone, then CV and LinkedIn. */
