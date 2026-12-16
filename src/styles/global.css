@@ -34,15 +34,15 @@ h1,h2,p,figure{margin:0}
 .mast-name,.mast-line{display:block}
 /* Optical kerning for the name: round and open capitals take a little less space beside their neighbours. */
 .k1{letter-spacing:-.01em}.k15{letter-spacing:-.015em}.k2{letter-spacing:-.02em}.k3{letter-spacing:-.03em}
-/* The rules: solid, 1px, white. The first runs 55 u (330) over the bio; the second spans the pane inside the margins, over the links. */
+/* The rules: solid, 1px, white. The first runs 55 u (330) over the bio; the second, over the links, reaches 22px past the margins on each side. */
 .rule{height:1px;background:var(--paper)}
 .rule-bio{grid-row:3;justify-self:end;width:calc(55 * var(--u));margin-right:var(--m)}
-.rule-links{grid-row:6;margin:0 var(--m)}
+.rule-links{grid-row:6;margin:0 calc(var(--m) - 22px)}
 /* The bio: 6 u leaded at 1.2, set left on the rule's 55 u. Geist Serif comes in one weight, so the second sentence is set in it too, not in a faked bold. On the 9.17 em measure it breaks into the same six lines at any width; a no-break space keeps "to work." together, as the bold did. Its capitals sit 4.5 u (27) below the rule, as the links' capitals do below theirs. (0.295 em of the first line sits above its capitals.) */
 .bio{grid-row:4;justify-self:end;width:calc(55 * var(--u));margin:calc(4.5 * var(--u) - .2947em) var(--m) 0 0;font-size:var(--bf);line-height:1.2;font-weight:400;text-align:left}
 .bio strong{font-weight:400}
-/* Contact links: Geist Mono, capitals, underlined, in two columns: email and phone, then CV and LinkedIn. Each column is as wide as its longest link and centres its links; the spare width goes evenly round the two, so the pair centres on the pane. Capitals 4.5 u below the rule, rows 5 u apart, and the last baseline 18.33 u (110) above the foot: the margin plus one row. Each link's target reaches halfway into the gap between rows. (On a 1.2 line, 0.276 em sits above the capitals and as much below the baseline.) */
-.links{grid-row:7;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:space-around;justify-items:center;row-gap:calc(var(--lp) - 1.2em);margin:calc(4.5 * var(--u) - .2759em) var(--m) calc(18.333 * var(--u) - .2759em);font-size:var(--lf);line-height:1.2;letter-spacing:.03em}
+/* Contact links: Geist Mono, capitals, underlined, in two columns: email and phone, then LinkedIn and CV. Each column is as wide as its longest link and centres its links; the two sit at the ends of their rule, with the spare width between them, so the pair centres on the pane. Capitals 4.5 u below the rule, rows 5 u apart, and the last baseline 18.33 u (110) above the foot: the margin plus one row. Each link's target reaches halfway into the gap between rows. (On a 1.2 line, 0.276 em sits above the capitals and as much below the baseline.) */
+.links{grid-row:7;display:grid;grid-template-columns:auto auto;grid-template-rows:auto auto;grid-auto-flow:column;justify-content:space-between;justify-items:center;row-gap:calc(var(--lp) - 1.2em);margin:calc(4.5 * var(--u) - .2759em) calc(var(--m) - 22px) calc(18.333 * var(--u) - .2759em);font-size:var(--lf);line-height:1.2;letter-spacing:.03em}
 .links a{position:relative;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.08em}
 .links a::after{content:"";position:absolute;inset:calc((var(--lp) - 1.2em) / -2) -6px}
 .bl{white-space:nowrap}
@@ -174,7 +174,7 @@ h1,h2,p,figure{margin:0}
 .car-nav button:disabled{color:var(--slot);cursor:default}
 .car-nav button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 /* Under 1024, on Home: a scroll cue in the grey below the contact links, a white
-   dot that bobs down and up, over and over; still for readers who ask for
+   dot that slides down like a swipe, rests, fades and starts again at the top; still for readers who ask for
    reduced motion. Centred in the space
    between the links and the foot of the first screen; a tap goes to the work. */
 .cue{display:none}
@@ -187,8 +187,8 @@ h1,h2,p,figure{margin:0}
 }
 /* A phone on its side leaves too little grey under the links for it. */
 @media (max-width:1023px) and (max-height:480px){.is-home .cue{display:none}}
-@keyframes cue-bob{50%{transform:translateY(9px)}}
-@media (prefers-reduced-motion:no-preference){.cue-dot{animation:cue-bob 1.6s ease-in-out infinite}}
+@keyframes cue-swipe{0%{opacity:0;transform:translateY(0)}8%{opacity:1}45%{opacity:1;transform:translateY(12px)}80%{opacity:1;transform:translateY(12px)}95%,100%{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:no-preference){.cue-dot{animation:cue-swipe 2.2s cubic-bezier(.45,0,.2,1) infinite}}
 /* A YouTube film in an article's body: its still and a play button, which load
    YouTube (privacy-enhanced) only when pressed; without script, a link to it. */
 .art-body .yt{margin-top:1.5em}

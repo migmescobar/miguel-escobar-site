@@ -33,8 +33,8 @@ export const CONTACT = {
 export const CONTACT_LINKS = [
   { label: CONTACT.email, href: `mailto:${CONTACT.email}`, newTab: false },
   { label: CONTACT.phoneDisplay, href: CONTACT.phoneHref, newTab: true },
-  { label: 'Download my CV', href: CONTACT.cv, newTab: true },
   { label: 'Connect on LinkedIn', href: CONTACT.linkedin, newTab: true },
+  { label: 'Download my CV', href: CONTACT.cv, newTab: true },
 ];
 
 // ── Analytics ───────────────────────────────────────────────────────────────
