@@ -2,11 +2,12 @@
 order: 4
 name: "Intimate Image Abuse"
 kicker: "Investigative feature"
-title: "Exposing the Facebook Groups Trading Intimate Images"
-summary: "An investigation into the “Pastor Hokage” groups, the largest with 2.9 million members, where men traded women’s photos without consent."
+title: "A Pulpit for Pastors of Porn: Exposing Illicit Facebook Groups in the Philippines"
+cardTitle: "Exposing Revenge Porn Groups on Facebook"
+summary: "An investigative article on illicit Facebook groups in the Philippines, where men traded women’s intimate images in plain view."
 tags:
-  - "Investigation"
-  - "Platform abuse"
+  - "Investigative journalism"
+  - "Platform safety"
 standfirst: "In 2017 I investigated Facebook groups, one with 2.9 million members, where men shared women’s intimate images without consent."
 card:
   image: ../../assets/images/home-pulpit.jpg
@@ -22,8 +23,6 @@ links:
     url: "https://www.esquiremag.ph/long-reads/notes-and-essays/the-rise-of-pastor-culture-and-why-it-must-end-a1513-20170629-lfrm"
 ---
 
-Most of the groups went by some version of “Bible Study ni Pastor Hokage”, after slang for a man who is good with women. Members were pressed to contribute original material, including photos of women they knew and, at worst, of girls who appeared to be underage.
+Read the article [here](https://www.esquiremag.ph/long-reads/notes-and-essays/the-rise-of-pastor-culture-and-why-it-must-end-a1513-20170629-lfrm).
 
-The story showed readers how to report the pages to Facebook, and closed groups to the cybercrime division of the National Bureau of Investigation. Within days, five of the six pages it named had been taken down.
-
-It drew national attention, and set off a reckoning over abuse that had been hiding in plain sight.
+When I was a writer and editor at Esquire Philippines, we received a tip about illicit Facebook groups that had been proliferating. I investigated the phenomenon and wrote about it. The article sparked a nationwide reckoning—it made national news and galvanised a wave of individual Facebook users to report those involved.
