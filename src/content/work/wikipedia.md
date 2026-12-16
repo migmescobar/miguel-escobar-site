@@ -3,11 +3,11 @@ order: 5
 name: "Wikipedia"
 kicker: "Investigative feature"
 title: "How to Whitewash a Dictator on Wikipedia"
-summary: "Edits to Ferdinand Marcos’s Wikipedia page surged around his burial in the Heroes’ Cemetery. I tracked the fight over how martial law is remembered."
+summary: "Edits to Ferdinand Marcos’s Wikipedia page surged around the time of his controversial burial in 2017. This ignited a war for truth, waged by volunteer editors online."
 tags:
-  - "Investigation"
+  - "Investigative journalism"
   - "Information integrity"
-standfirst: "After Ferdinand Marcos was buried in the Heroes’ Cemetery, I reported on the edit war over how Wikipedia remembers martial law."
+standfirst: "An investigation into historical revisionism in the digital age."
 card:
   image: ../../assets/images/home-whitewash.jpg
   position: "50% 25%"
@@ -22,8 +22,12 @@ links:
     url: "https://www.esquiremag.ph/politics/opinion/fighting-for-history-on-the-wikipedia-battlefield-a00207-20170817-lfrm2"
 ---
 
-The page was edited more than 1,500 times in 2016 and 2017, against fewer than 500 times between 2012 and 2014. More than 1,000 of those edits came in the year around the burial. One had cut the word “kleptocrat” from the article’s opening; it was reverted.
+Read the story [here](https://www.esquiremag.ph/politics/opinion/fighting-for-history-on-the-wikipedia-battlefield-a00207-20170817-lfrm2).
+
+Should Ferdinand Marcos’s Wikipedia page refer to him as a kleptocrat, as well as a former president of the Philippines? What language should be used when recounting a nation’s troubled history on a politically neutral repository of knowledge?
+
+These were the sort of questions that volunteer Wikipedia editors faced when, in 2017, there seemed to be a concerted effort to revise entries related to the late dictator. His family’s political resurgence had been stewing since their return to the Philippines in 1991, and came to a head in 2017, when then-president Rodrigo Duterte granted a hero’s burial for the family’s patriarch. Someone was trying to rewrite history, and Wikipedia was one of the platforms on their agenda.
 
 The story drew on Carlos Nazareno, a programmer among the volunteer editors guarding the pages, and the historian Ambeth Ocampo, who urged readers to check Wikipedia and report what they found wrong.
 
-It carried legal and political exposure, and drew national attention.
+The story carried legal and political exposure, and drew national attention.
