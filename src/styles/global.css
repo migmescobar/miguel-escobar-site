@@ -175,15 +175,16 @@ h1,h2,p,figure{margin:0}
 .car-nav button:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 /* Under 1024, on Home: a scroll cue in the grey below the contact links, a white
    dot that fades in, springs down like a swipe (a slight overshoot, then settles), rests, fades and starts again at the top; still for readers who ask for
-   reduced motion. Centred in the space
-   below the links, which sit 8px lower here to close the gap a little; a tap goes to the work. */
+   reduced motion. The rule and links are drawn
+   16px lower here (moved, not re-laid out, so the bio and the bar's fade keep
+   their places), and the cue centres in the grey left below them; a tap goes to the work. */
 .cue{display:none}
 @media (max-width:1023px){
 .is-home .side-top{position:relative}
-.is-home .links{margin-bottom:calc(18.333 * var(--u) - .2759em - 8px)}
-.is-home .cue{display:block;position:absolute;left:50%;bottom:calc(9.1667 * var(--u) - 12px);width:16px;height:24px;margin-left:-8px}
+.is-home .rule-links,.is-home .links{transform:translateY(16px)}
+.is-home .cue{display:block;position:absolute;left:50%;bottom:calc((18.333 * var(--u) - .2759 * var(--lf) - 16px - 21px) / 2);width:16px;height:21px;margin-left:-8px}
 .cue::after{content:"";position:absolute;inset:-12px -14px}
-.cue-dot{position:absolute;left:50%;top:5px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--paper)}
+.cue-dot{position:absolute;left:50%;top:0;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--paper)}
 #work{scroll-margin-top:calc(14px * .662 + 2 * var(--bpad) - 40px)}
 }
 /* A phone on its side leaves too little grey under the links for it. */
@@ -202,3 +203,12 @@ h1,h2,p,figure{margin:0}
 @media (hover:hover){.yt-link:hover .yt-play{background:var(--ink)}}
 .yt-link:focus-visible{outline:1px solid var(--ink);outline-offset:3px}
 .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+/* Under 1024, on Home: the grey first screen and the index snap. Let go past
+   halfway down the grey and the index springs up under the bar; past halfway
+   back up and the grey returns whole. Within the index, scrolling is free (its
+   snap area is taller than the screen). */
+@media (max-width:1023px){
+.app.is-home{scroll-snap-type:y mandatory}
+.is-home .side-top{scroll-snap-align:start}
+.is-home .main{scroll-snap-align:start;scroll-margin-top:calc(14px * .662 + 2 * var(--bpad))}
+}
