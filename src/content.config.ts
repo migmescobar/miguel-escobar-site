@@ -59,6 +59,10 @@ const work = defineCollection({
       // The index picture (5:7) and the article's top picture (7:5).
       card: picture(image),
       hero: picture(image),
+      // Optional: a YouTube film shown in the hero's place on the page, as a still
+      // with a play button (see .yt in global.css). The hero picture still makes
+      // the share card. poster: the still, a path in public/ from the site root.
+      heroVideo: z.object({ youtube: z.string(), title: z.string(), poster: z.string() }).optional(),
       // A second picture after the body: cover (7:5, cropped), contain (the
       // whole picture on light grey), or null for none.
       inline: picture(image)

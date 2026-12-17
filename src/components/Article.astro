@@ -16,6 +16,8 @@ interface Props {
   kicker: string;
   standfirst: string;
   hero?: Pic;
+  /** A YouTube film in the hero's place (the hero then only makes the share card). */
+  heroVideo?: { youtube: string; title: string; poster: string };
   inline?: (Pic & { kind: 'cover' | 'contain' }) | null;
   /** Pictures, carousels and videos after the body. */
   media?: Media[];
@@ -23,7 +25,7 @@ interface Props {
   hasBody?: boolean;
 }
 
-const { kicker, standfirst, hero, inline, media = [], hasBody = true } = Astro.props;
+const { kicker, standfirst, hero, heroVideo, inline, media = [], hasBody = true } = Astro.props;
 
 // The column is 840 at most; under 1024 it is the body's 30em (up to 600) plus gutters.
 const SIZES = '(max-width: 1023px) 100vw, 840px';
@@ -35,9 +37,18 @@ const WIDTHS = [480, 640, 840, 1280, 1680];
   <p class="art-kicker mono">{kicker}</p>
   <h1 class="art-title"><slot name="title" /></h1>
   <p class="art-intro">{standfirst}</p>
-  {hero && <div class="art-rule art-rule-intro" aria-hidden="true" />}
+  {(hero || heroVideo) && <div class="art-rule art-rule-intro" aria-hidden="true" />}
   {
-    hero && (
+    heroVideo ? (
+      <figure class="yt art-hero">
+        <a class="yt-link" href={`https://www.youtube.com/watch?v=${heroVideo.youtube}`} data-yt={heroVideo.youtube} data-title={heroVideo.title}>
+          <img src={heroVideo.poster} alt="" width="1280" height="720" loading="eager" fetchpriority="high" decoding="async" />
+          <span class="yt-play" aria-hidden="true"></span>
+          <span class="sr">Play the video “{heroVideo.title}”</span>
+        </a>
+        <figcaption class="art-cap mono"><span>{heroVideo.title}</span></figcaption>
+      </figure>
+    ) : hero && (
       <figure class="art-media art-hero">
         <Frame image={hero.image} alt={hero.alt} position={hero.position} sizes={SIZES} widths={WIDTHS} loading="eager" fetchpriority="high" />
       </figure>
