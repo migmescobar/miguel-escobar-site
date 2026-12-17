@@ -112,7 +112,7 @@ To put a link on a phrase, write it like this: [Read it on Esquire](https://www.
 | `tags` | The little pills under the card, one per line. |
 | `standfirst` | The opening paragraph on the project's page, under the title. |
 | `card` | The picture on Home, cropped tall (5:7). |
-| `hero` | The picture at the top of the project's page, cropped wide (7:5). |
+| `hero` | The picture at the top of the project's page, cropped wide (7:5). Add `fit: contain` to show the whole picture on light grey instead, as for a magazine cover (see `eddie-garcia.md`). |
 | `heroVideo` | Optional. A YouTube film in the hero's place on the page: `youtube:` (the video's id), `title:` and `poster:` (a 1280 × 720 still in `public/media/`, path starting `/media/`). The `hero` picture is still needed: it makes the share image. See `age-assurance.md`. |
 | `inline` | A second picture after the body: `kind: cover` (cropped 7:5), `kind: contain` (the whole picture on light grey, as for a magazine cover), or `inline: null` for none. |
 | `media` | Optional. Pictures, carousels and videos after the body, in order, each at its own shape (no crop). A picture is `- image:` plus `alt:`. A carousel is `- label:` (what the set is) and `carousel:`, a list of pictures. A video is `- video:`, `poster:` (a still shown before it plays) and `label:` (what it shows, for screen readers), with both files in `public/media/` and paths starting `/media/`; add `width:` and `height:` if it isn't 1920 × 1080. `autoplay: true` plays a video muted while it's on screen, with controls to unmute; `loop: true` also repeats it, with no controls, like a GIF. Any of them takes `credit:`, a line in small mono capitals underneath. See `trust-bank.md`. |
