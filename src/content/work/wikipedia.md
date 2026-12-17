@@ -13,9 +13,9 @@ card:
   position: "50% 25%"
   alt: "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator.”"
 hero:
-  image: ../../assets/images/home-whitewash.jpg
-  position: "50% 34%"
-  alt: "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator.”"
+  image: ../../assets/images/whitewash-red.jpg
+  position: "50% 50%"
+  alt: "Ferdinand Marcos collaged over a torn Wikipedia “Martial law” article, his face and the text struck through with black bars, on red."
 inline: null
 links:
   - label: "Read it on Esquire"
