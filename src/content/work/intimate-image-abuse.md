@@ -14,9 +14,9 @@ card:
   position: "50% 40%"
   alt: "Halftone hands reaching toward pixelated images inside retro computer windows, from the Esquire Philippines investigation."
 hero:
-  image: ../../assets/images/home-pulpit.jpg
-  position: "50% 46%"
-  alt: "Halftone hands reaching toward pixelated images inside retro computer windows, from the Esquire Philippines investigation."
+  image: ../../assets/images/pulpit-green.jpg
+  position: "50% 50%"
+  alt: "Three stacked retro computer windows on green; inside, halftone hands reach toward pixelated photos."
 inline: null
 links:
   - label: "Read it on Esquire"
