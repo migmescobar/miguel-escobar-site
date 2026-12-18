@@ -4,7 +4,7 @@ name: "Intimate Image Abuse"
 kicker: "Investigative feature"
 title: "A Pulpit for Pastors of Porn: Exposing Illicit Facebook Groups in the Philippines"
 cardTitle: "Exposing Revenge Porn Groups on Facebook"
-summary: "An investigative article on illicit Facebook groups in the Philippines, where men traded women’s intimate images in plain view."
+summary: "An investigative article on illicit Facebook groups in the Philippines, where men traded women’s intimate images in mostly plain view."
 tags:
   - "Investigative journalism"
   - "Platform safety"
