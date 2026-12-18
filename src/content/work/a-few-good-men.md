@@ -3,11 +3,11 @@ order: 12
 name: "A Few Good Men"
 kicker: "Profile series"
 title: "A Few Good Men"
-summary: "Four profiles for Esquire’s “A Good Man” series: men building libraries, a school in Payatas, a guide to college and clean-water missions."
+summary: "Profiles for Esquire’s “A Good Man” series: men building libraries, a school in Payatas, and clean-water missions."
 tags:
-  - "Profiles"
-  - "Social enterprise"
-standfirst: "For Esquire’s “A Good Man” series, I profiled four men building public goods."
+  - "Feature writing"
+  - "Feature production"
+standfirst: "I created a series for Esquire called “A Good Man”, profiling men with inspiring initiatives for social good."
 card:
   image: ../../assets/images/work-goodmen-43.jpg
   position: "50% 50%"
@@ -21,13 +21,13 @@ links:
   - label: "Quintin Pastrana"
     url: "https://www.esquiremag.ph/long-reads/profiles/quintin-pastrana-is-building-the-public-libraries-we-should-already-have-a00207-20171020-lfrm2"
   - label: "Roy Moore"
-    url: "https://www.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2"
-  - label: "Henry Motte-Muñoz"
-    url: "https://www.esquiremag.ph/long-reads/profiles/henry-motte-munoz-a-good-man-a00207-20171026-lfrm"
+    url: "https://old.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2"
   - label: "Carlo Delantar"
     url: "https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm"
 ---
 
-Quintin Pastrana’s Library Renewal Partnership, founded in 2010 to build 200 libraries, was nearing its 1,000th. Roy Moore, a Briton, started a football club for the children of Payatas, then helped build a school.
+Quintin Pastrana builds libraries in communities most in need of third spaces and education. Read [here](https://www.esquiremag.ph/long-reads/profiles/quintin-pastrana-is-building-the-public-libraries-we-should-already-have-a00207-20171020-lfrm2).
 
-Henry Motte-Muñoz’s Edukasyon matched students with courses and scholarships, and counted more than a million users in 18 months. Carlo Delantar had taken Waves For Water’s clean-water missions to more than 50 provinces.
+Roy Moore is a British national who started a football club for the children of Payatas, a slum area known for its abject poverty. He went on to build a school there, and has become a pillar of the community. Read [here](https://old.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2).
+
+Carlo Delantar had taken Waves For Water’s clean-water missions to more than 50 provinces. Read [here](https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm).
