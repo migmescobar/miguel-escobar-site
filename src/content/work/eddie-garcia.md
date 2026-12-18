@@ -8,7 +8,6 @@ summary: "I initiated, wrote, and produced Esquire Philippines’ feature of Edd
 tags:
   - "Video production"
   - "Creative direction"
-  - "Interviewing"
 standfirst: "I wrote and produced the interview, which became Esquire Philippines’ most-viewed editorial original."
 card:
   image: ../../assets/images/home-editorial.jpg
@@ -18,11 +17,7 @@ hero:
   image: ../../assets/images/esquire-eddie-garcia-cover.jpg
   fit: contain
   alt: "Esquire Philippines cover: a close, low-lit portrait of Eddie Garcia, grey-haired and bearded, with the line “Eddie Garcia won’t go quietly”."
-inline:
-  kind: cover
-  image: ../../assets/images/home-editorial.jpg
-  position: "50% 34%"
-  alt: "A dramatic, low-key editorial portrait of actor Eddie Garcia against a black background."
+inline: null
 links:
   - label: "Watch on YouTube"
     url: "https://www.youtube.com/watch?v=yY4LLYrMHt8"
