@@ -1,11 +1,11 @@
 ---
 order: 8
 name: "NBA"
-kicker: "Sports newsletters"
+kicker: "CRM newsletter"
 title: "Writing the NBA’s Weekly Newsletters for Asia-Pacific"
 summary: "Weekly newsletters and event copy for fans in Australia and New Zealand, Japan and the Philippines, each tuned to its market."
 tags:
-  - "Copywriting"
+  - "Content writing"
   - "Localisation"
 standfirst: "I wrote and adapted the newsletters for fans in Australia and New Zealand, Japan and the Philippines."
 card:
