@@ -122,6 +122,12 @@ For each picture: `image` is the file in `src/assets/images/`; `position` says w
 the picture the crop keeps (`"50% 50%"` is the centre; `"50% 25%"` keeps more of the top); and
 `alt` describes the picture for people using screen readers.
 
+**A credit for a licensed picture.** For a picture used under a licence that asks for credit (such as one from Wikimedia Commons), add a line at the very end of the project's body, as in `nba.md`:
+
+```html
+<p class="art-credit mono">Home page photo: <a href="LINK TO THE FILE">TITLE</a> by AUTHOR, <a href="LINK TO THE LICENCE">LICENCE</a>, cropped.</p>
+```
+
 **A YouTube film inside the body.** Save its still (1280 × 720) as `public/media/<project>/<video id>.jpg`, then paste this between two paragraphs, with the id and title filled in (see `age-assurance.md`). The page shows the still and a play button; YouTube loads, from its privacy-enhanced address, only when someone presses play.
 
 ```html
