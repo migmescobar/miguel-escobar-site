@@ -4,7 +4,7 @@ name: "Age Assurance"
 kicker: "Government policy launch"
 title: "Explaining Age Checks in Singapore’s App Stores"
 cardTitle: "Introducing Age Assurance Measures in App Stores"
-summary: "A campaign for Singapore’s IMDA, which introduced a new policy requiring app stores to implement age verifications."
+summary: "A campaign for Singapore’s IMDA, which introduced a new policy requiring app stores to implement age verification."
 tags:
   - "Copywriting"
   - "Creative direction"
@@ -34,8 +34,8 @@ In 2026, Singapore joined the growing tide of nation-states enacting policies to
 
 Why was this policy being enacted, and what are its implications for the everyday people of Singapore? How could we kindle support for age assurance, rather than scepticism?
 
-To explain these, we developed a short film (split into a series of three videos), digital banners, and social posts likening age verification in app stores to age checks in real-life, brick-and-mortar settings. This type of age-gating was already well within the Overton window in Singapore culture: we accept them as necessary and commonsensical. Juxtaposing app store age verification with such scenarios helped us start the conversation in a favourable position.
+To explain these, we developed a short film (split into a series of three videos), digital banners and social posts likening age verification in app stores to age checks in real-life, bricks-and-mortar settings. This type of age-gating was already well within the Overton window in Singapore culture: we accept them as necessary and commonsensical. Juxtaposing app store age verification with such scenarios helped us start the conversation in a favourable position.
 
-This was cut down into three 15sec videos (“[Night clubs have age checks. Why not app stores?](https://www.youtube.com/watch?v=iis097tD9fQ)”, “[Liquor stores have age checks. Why not app stores?](https://www.youtube.com/watch?v=4DL-nJ4jBdA)”, “[Game stores have age checks. Why not app stores?](https://www.youtube.com/watch?v=RXMY4-_vW80)”) and accompanied by an explainer.
+This was cut down into three 15-second videos (“[Night clubs have age checks. Why not app stores?](https://www.youtube.com/watch?v=iis097tD9fQ)”, “[Liquor stores have age checks. Why not app stores?](https://www.youtube.com/watch?v=4DL-nJ4jBdA)”, “[Game stores have age checks. Why not app stores?](https://www.youtube.com/watch?v=RXMY4-_vW80)”) and accompanied by an explainer.
 
 <figure class="yt"><a class="yt-link" href="https://www.youtube.com/watch?v=viJZGJUggTo" data-yt="viJZGJUggTo" data-title="Online age checks, explained"><img src="/media/age-assurance/viJZGJUggTo.jpg" alt="" width="1280" height="720" loading="lazy" decoding="async"><span class="yt-play" aria-hidden="true"></span><span class="sr">Play the video “Online age checks, explained”</span></a><figcaption class="art-cap mono"><span>Online age checks, explained</span></figcaption></figure>

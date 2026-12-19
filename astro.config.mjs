@@ -3,6 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import pruneAssets from './integrations/prune-assets.mjs';
 import rehypeKeepCompounds from './integrations/rehype-keep-compounds.mjs';
+import rehypeNoOrphans from './integrations/rehype-no-orphans.mjs';
 
 // https://astro.build/config
 export default defineConfig({
@@ -24,7 +25,7 @@ export default defineConfig({
     '/thoughts': '/',
   },
   markdown: {
-    rehypePlugins: [rehypeKeepCompounds],
+    rehypePlugins: [rehypeKeepCompounds, rehypeNoOrphans],
   },
   integrations: [
     sitemap({

@@ -1,4 +1,5 @@
 ---
+import { noOrphan } from '../lib/text';
 // The article template (board ATrustBank): back link, kicker, title,
 // standfirst, hero, body, inline picture. Used by every project, the Thoughts
 // post and the 404. The body is the default slot; it is left out when empty.
@@ -36,7 +37,7 @@ const WIDTHS = [480, 640, 840, 1280, 1680];
   <a class="back mono hit" href="/">← Some work</a>
   <p class="art-kicker mono">{kicker}</p>
   <h1 class="art-title"><slot name="title" /></h1>
-  <p class="art-intro">{standfirst}</p>
+  <p class="art-intro">{noOrphan(standfirst)}</p>
   {(hero || heroVideo) && <div class="art-rule art-rule-intro" aria-hidden="true" />}
   {
     heroVideo ? (

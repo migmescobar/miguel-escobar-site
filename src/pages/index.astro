@@ -1,4 +1,5 @@
 ---
+import { noOrphan } from '../lib/text';
 // Home (board Main / MainPhone): the grey pane, then the index of projects.
 // Every card's words and picture come from src/content/work/.
 import { getCollection } from 'astro:content';
@@ -42,7 +43,7 @@ const SIZES =
           </span>
           <span class="kicker mono">{data.kicker}</span>
           <h2 class="card-title">{data.cardTitle ?? data.title}</h2>
-          <p class="card-desc">{data.summary}</p>
+          <p class="card-desc">{noOrphan(data.summary)}</p>
           <span class="tags">
             {data.tags.map((t) => (
               <span class="tag mono">{t}</span>

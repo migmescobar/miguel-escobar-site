@@ -20,7 +20,7 @@ inline: null
 links: []
 ---
 
-Iris Singapore (now Cheil Singapore) is the NBA’s agency partner for CRM in Asia-Pacific. This meant that as the lead writer on the Iris team, I wrote the NBA’s weekly newsletters and direct-mailers for the Philippines, Japan, Australia-New Zealand, and Korea.
+Iris Singapore (now Cheil Singapore) is the NBA’s agency partner for CRM in Asia-Pacific. This meant that as the lead writer on the Iris team, I wrote the NBA’s weekly newsletters and direct mailers for the Philippines, Japan, Australia and New Zealand, and Korea.
 
 This was primarily content writing work: I followed basketball news and culture so I always had the right context with which to write announcements from the perspective of the league. Emailers would typically contain news and updates, promotions for League Pass, and local event and activation announcements. And since our readers were League Pass subscribers and NBA.com users, all copy had to come from an informed, in-group voice.
 
