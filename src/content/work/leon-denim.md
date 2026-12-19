@@ -8,9 +8,9 @@ tags:
   - "Feature writing"
 standfirst: "For Esquire Philippines, I profiled the founders of Léon Denim."
 card:
-  image: ../../assets/images/work-denim-43.jpg
+  image: ../../assets/images/leon-denim-stack.jpg
   position: "50% 50%"
-  alt: "Folded raw selvedge denim stacked in front of bolts of fabric."
+  alt: "Folded raw selvedge denim and chinos stacked on a workbench in front of rolls of grey and indigo fabric."
 hero:
   image: ../../assets/images/leon-denim-stack.jpg
   fit: natural
