@@ -73,6 +73,8 @@ h1,h2,p,figure{margin:0}
 .art-media{display:block;width:100%;aspect-ratio:840/600;overflow:hidden;background:var(--slot)}
 .art-media.is-contain{background:var(--mount)}
 .art-media.is-contain img{object-fit:contain;padding:6% 0}
+.art-media.is-natural{aspect-ratio:auto}
+.art-media.is-natural img{height:auto}
 .art-hero{margin-top:clamp(28px,2.0833vw,40px)}
 /* Body copy holds to 30 em, about 70 characters a line; the title, standfirst and pictures keep the full column. */
 .art-body{max-width:30em;margin-top:clamp(40px,3.9063vw,75px);font-size:var(--body);line-height:1.5;line-height:round(1.5em,1px);letter-spacing:.02em}

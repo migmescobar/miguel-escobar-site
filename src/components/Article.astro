@@ -15,7 +15,7 @@ interface Pic {
 interface Props {
   kicker: string;
   standfirst: string;
-  hero?: Pic & { fit?: 'cover' | 'contain' };
+  hero?: Pic & { fit?: 'cover' | 'contain' | 'natural' };
   /** A YouTube film in the hero's place (the hero then only makes the share card). */
   heroVideo?: { youtube: string; title: string; poster: string };
   inline?: (Pic & { kind: 'cover' | 'contain' }) | null;
@@ -49,7 +49,7 @@ const WIDTHS = [480, 640, 840, 1280, 1680];
         <figcaption class="art-cap mono"><span>{heroVideo.title}</span></figcaption>
       </figure>
     ) : hero && (
-      <figure class:list={['art-media art-hero', { 'is-contain': hero.fit === 'contain' }]}>
+      <figure class:list={['art-media art-hero', { 'is-contain': hero.fit === 'contain', 'is-natural': hero.fit === 'natural' }]}>
         <Frame image={hero.image} alt={hero.alt} position={hero.position} sizes={SIZES} widths={WIDTHS} loading="eager" fetchpriority="high" />
       </figure>
     )

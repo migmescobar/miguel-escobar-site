@@ -58,8 +58,9 @@ const work = defineCollection({
       standfirst: z.string(),
       // The index picture (5:7) and the article's top picture (7:5).
       card: picture(image),
-      // fit: contain shows the whole picture on light grey (for a magazine cover).
-      hero: picture(image).extend({ fit: z.enum(['cover', 'contain']).default('cover') }),
+      // fit: contain shows the whole picture on light grey (for a magazine cover);
+      // fit: natural shows the whole picture at its own shape, full column width.
+      hero: picture(image).extend({ fit: z.enum(['cover', 'contain', 'natural']).default('cover') }),
       // Optional: a YouTube film shown in the hero's place on the page, as a still
       // with a play button (see .yt in global.css). The hero picture still makes
       // the share card. poster: the still, a path in public/ from the site root.
