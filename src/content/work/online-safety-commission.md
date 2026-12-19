@@ -26,7 +26,7 @@ In 2026 the Singapore government launched its Online Safety Commission (OSC) und
 
 The commission acts on five harms: intimate image abuse, image-based child abuse, doxxing, online harassment and online stalking. The launch had to explain each one plainly and give clear next steps for victims.
 
-The OSC contracted Iris Singapore for the creative arm of its launch, with myself as lead copy editor. I worked with the client to sharpen messaging, mainly for the OSC website, but also for leaflets and other explainers developed specifically for the journalists covering the launch.
+The OSC contracted Iris Singapore for the creative arm of its launch, with me as lead copy editor. I worked with the client to sharpen messaging, mainly for the OSC website, but also for leaflets and other explainers developed specifically for the journalists covering the launch.
 
 The challenge for this project was maximising clarity while writing in a register that balances institutionality with warmth and empathy for victims. We developed the language and calibrated each line of copy carefully to meet these standards.
 

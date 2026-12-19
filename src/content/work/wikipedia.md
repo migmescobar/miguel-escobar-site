@@ -11,7 +11,7 @@ standfirst: "An investigation into historical revisionism in the digital age."
 card:
   image: ../../assets/images/home-whitewash.jpg
   position: "50% 25%"
-  alt: "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator.”"
+  alt: "Ferdinand Marcos collaged over a redacted Wikipedia “Martial law” article, for “How to Whitewash a Dictator”."
 hero:
   image: ../../assets/images/whitewash-red.jpg
   position: "50% 50%"

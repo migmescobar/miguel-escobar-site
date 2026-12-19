@@ -23,4 +23,4 @@ links:
 
 Brothers Jake and Albert Antig started the brand with Raul Lejano in 2014. A former Levi’s tailor helped them make their first pair, on machines bought from closed factories and retiring tailors. Their fabric comes from Collect Mills, which also supplies Japan Blue and Momotaro.
 
-Read [here](https://old.esquiremag.ph/style/fashion/local-denimheads-have-produced-the-first-filipino-made-raw-selvedge-jeans-a00207-20171024-lfrm2).
+Read it [here](https://old.esquiremag.ph/style/fashion/local-denimheads-have-produced-the-first-filipino-made-raw-selvedge-jeans-a00207-20171024-lfrm2).

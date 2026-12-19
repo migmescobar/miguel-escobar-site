@@ -4,11 +4,11 @@ name: "Trust Bank"
 kicker: "Fintech GTM campaign"
 title: "What Would You Do If You Won a Million Dollars?"
 cardTitle: "Trust Bank’s Cashback Card Launch"
-summary: "I led copy and creative for the award-winning launch of a new cashback credit card. Executions spanned film, out-of-home, and on-ground, even involving a mobile cash chamber."
+summary: "I led copy and creative for the award-winning launch of a new cashback credit card. Executions spanned film, out-of-home and on-ground, even involving a mobile cash chamber."
 tags:
   - "Copywriting"
-  - "Creative Direction"
-  - "Communications Strategy"
+  - "Creative direction"
+  - "Communications strategy"
 standfirst: "To launch its new Cashback card, Trust Bank put S$1 million up for grabs. I led the copy for the award-winning campaign."
 card:
   image: ../../assets/images/home-advertising.jpg
@@ -58,8 +58,8 @@ links: []
 
 As a creative at Iris Singapore, I led a campaign for one of our top clients: Trust Bank, a Singapore-based, Standard Chartered-backed digital bank.
 
-In 2024, Trust launched its first cashback card. The client had decided that the centrepiece of the launch campaign would be a giveaway of S$1 million in cash, up for grabs for anyone who signed up for the card. As Trust’s creative agency, our challenge was primarily one about messaging strategy: how could we communicate the million-dollar giveaway and its mechanics, the card’s newness, and the card’s rewards features, while remaining distinct from competitor brands?
+In 2024, Trust launched its first cashback card. The client had decided that the centrepiece of the launch campaign would be a giveaway of S$1 million in cash, up for grabs for anyone who signed up for the card. As Trust’s creative agency, our challenge was primarily one about messaging strategy: how could we communicate the million-dollar giveaway and its mechanics, the card’s newness and the card’s rewards features, while remaining distinct from competitor brands?
 
 We worked with the client closely to divide the messaging into tiers, hash out priorities, and roll it all out effectively as the product went to market.
 
-I was directly in charge of copy and involved in the development of campaign materials across every touchpoint: video, social, out-of-home, radio, and on-ground. Among these were a short film, several MRT station takeovers, a 3D billboard, and most memorably, a mobile cash chamber.
+I was directly in charge of copy and involved in the development of campaign materials across every touchpoint: video, social, out-of-home, radio and on-ground. Among these were a short film, several MRT station takeovers, a 3D billboard, and most memorably, a mobile cash chamber.

@@ -3,7 +3,7 @@ order: 12
 name: "A Few Good Men"
 kicker: "Profile series"
 title: "A Few Good Men"
-summary: "Profiles for Esquire’s “A Good Man” series: men building libraries, a school in Payatas, and clean-water missions."
+summary: "Profiles for Esquire’s “A Good Man” series: men building libraries, a school in Payatas and clean-water missions."
 tags:
   - "Feature writing"
   - "Feature production"
@@ -26,8 +26,8 @@ links:
     url: "https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm"
 ---
 
-Quintin Pastrana builds libraries in communities most in need of third spaces and education. Read [here](https://www.esquiremag.ph/long-reads/profiles/quintin-pastrana-is-building-the-public-libraries-we-should-already-have-a00207-20171020-lfrm2).
+Quintin Pastrana builds libraries in communities most in need of third spaces and education. Read it [here](https://www.esquiremag.ph/long-reads/profiles/quintin-pastrana-is-building-the-public-libraries-we-should-already-have-a00207-20171020-lfrm2).
 
-Roy Moore is a British national who started a football club for the children of Payatas, a slum area known for its abject poverty. He went on to build a school there, and has become a pillar of the community. Read [here](https://old.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2).
+Roy Moore is a British national who started a football club for the children of Payatas, a slum area known for its abject poverty. He went on to build a school there, and has become a pillar of the community. Read it [here](https://old.esquiremag.ph/long-reads/profiles/a-good-man-roy-moore-a00207-20171117-lfrm2).
 
-Carlo Delantar had taken Waves For Water’s clean-water missions to more than 50 provinces. Read [here](https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm).
+Carlo Delantar had taken Waves For Water’s clean-water missions to more than 50 provinces. Read it [here](https://www.esquiremag.ph/long-reads/profiles/carlo-delantar-turns-travel-and-adventure-into-humanitarian-missions-for-clean-water-a00207-20171006-lfrm).

@@ -27,7 +27,7 @@ links:
     url: "https://www.youtube.com/watch?v=yBnokrkGRbM"
 ---
 
-GoTyme Bank prides itself in the human quality of its products and services. It wanted its customers to know that they didn’t have to compromise: they could enjoy the conveniences of digital banking as well as a human touch across customer service and the entire user experience. Simultaneously, they needed an undercurrent of tactical communications about rewards, transparency, and speed of service.
+GoTyme Bank prides itself on the human quality of its products and services. It wanted its customers to know that they didn’t have to compromise: they could enjoy the conveniences of digital banking as well as a human touch across customer service and the entire user experience. At the same time, it needed an undercurrent of tactical communications about rewards, transparency and speed of service.
 
 Iris Singapore delivered on these, with me as lead for copy. My role involved writing and editing scripts, then pitching them internally and to the client. We then worked with a production studio in Malaysia to bring the stories to life.
 
