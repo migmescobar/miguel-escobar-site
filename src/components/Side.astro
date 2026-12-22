@@ -102,10 +102,10 @@ const Mast = home ? 'h1' : 'div';
         on.textContent += ch;
         on.after(caret);
         // Quick and even, a touch uneven like a hand; a beat after a stop.
-        const delay = ch === '.' ? 180 : ch === ',' ? 90 : 22 + Math.random() * 16;
+        const delay = ch === '.' ? 80 : ch === ',' ? 40 : 10 + Math.random() * 7;
         setTimeout(step, delay);
       };
-      document.fonts.ready.then(() => setTimeout(step, 250));
+      document.fonts.ready.then(() => setTimeout(step, 120));
     }
   }
 
